@@ -35,7 +35,12 @@
 					'div',
 					{ className: 'padlx-enquiry-form__card padlx-form' },
 					el( 'div', { className: 'padlx-form__row' }, field( __( 'Name', D ), __( 'Your full name', D ) ), field( __( 'Mobile', D ), '04XX XXX XXX' ) ),
-					field( __( 'Email (optional)', D ), 'you@email.com' ),
+					el(
+						'div',
+						{ className: a.companyLabel ? 'padlx-form__row' : 'padlx-form__single' },
+						field( a.emailRequired ? __( 'Email', D ) : __( 'Email (optional)', D ), 'you@email.com' ),
+						a.companyLabel ? field( a.companyLabel, __( 'Company name', D ) ) : null
+					),
 					words( a.locations ).length ? el(
 						'div',
 						{ className: 'padlx-form__field' },
@@ -56,6 +61,23 @@
 						el( 'div', { className: 'padlx-form__cards' }, words( a.choices ).map( function ( choice, i ) {
 							return el( 'span', { key: i, className: 'padlx-form__choice' }, el( 'span', { className: 'padlx-form__choice-title' }, choice.title ), el( 'span', { className: 'padlx-form__choice-hint' }, choice.hint ) );
 						} ) )
+					) : null,
+					words( a.groupSizes ).length || a.dateLabel ? el(
+						'div',
+						{ className: words( a.groupSizes ).length && a.dateLabel ? 'padlx-form__row' : 'padlx-form__single' },
+						words( a.groupSizes ).length ? el(
+							'div',
+							{ className: 'padlx-form__field' },
+							el( 'span', { className: 'padlx-form__label' }, a.groupLabel || __( 'Group size', D ) ),
+							el( 'span', { className: 'padlx-form__input padlx-form__select' }, __( 'Select group size', D ) )
+						) : null,
+						a.dateLabel ? field( a.dateLabel, 'DD / MM / YYYY' ) : null
+					) : null,
+					a.messageLabel ? el(
+						'div',
+						{ className: 'padlx-form__field' },
+						el( 'span', { className: 'padlx-form__label' }, a.messageLabel ),
+						el( 'span', { className: 'padlx-form__input padlx-form__textarea' }, a.messagePlaceholder || '' )
 					) : null,
 					el(
 						'div',
@@ -95,8 +117,23 @@
 					{ key: 'levelHelp', label: __( 'Help under the level question', D ), multiline: true },
 					{ key: 'choiceLabel', label: __( 'Programme question', D ) },
 				] ),
+				p.fieldsPanel( props, __( 'Event questions', D ), [
+					{ key: 'companyLabel', label: __( 'Company question, e.g. Company (optional)', D ), help: __( 'Leave a question empty to leave it off the form.', D ) },
+					{ key: 'groupLabel', label: __( 'Group size question', D ), help: __( 'Shown once group sizes are added below.', D ) },
+					{ key: 'dateLabel', label: __( 'Date question, e.g. Preferred date', D ) },
+					{ key: 'messageLabel', label: __( 'Message question, e.g. Tell us about your event', D ) },
+					{ key: 'messagePlaceholder', label: __( 'Hint inside the message box', D ) },
+				] ),
+				el( wp.components.PanelBody, { title: __( 'Email address', D ), initialOpen: false }, el( wp.components.ToggleControl, {
+					__nextHasNoMarginBottom: true,
+					label: __( 'Email is required', D ),
+					help: __( 'On for events, so options and pricing can be sent.', D ),
+					checked: !! a.emailRequired,
+					onChange: function ( v ) { props.setAttributes( { emailRequired: v } ); },
+				} ) ),
 				wordList( 'locations', __( 'Locations', D ), __( 'Location', D ) ),
 				wordList( 'levels', __( 'Levels', D ), __( 'Level', D ) ),
+				wordList( 'groupSizes', __( 'Group sizes', D ), __( 'Group size', D ) ),
 				p.blockList( props, 'choices', {
 					label: __( 'Programmes', D ),
 					itemLabel: __( 'Programme', D ),

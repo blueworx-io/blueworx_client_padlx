@@ -60,10 +60,22 @@ function enquiry_settings( array $attributes ) {
 		'locations' => Blocks::words( $attributes['locations'] ?? array() ),
 		'levels'    => Blocks::words( $attributes['levels'] ?? array() ),
 		'choices'   => array_values( array_filter( wp_list_pluck( $choices, 'title' ) ) ),
+		'groups'    => Blocks::words( $attributes['groupSizes'] ?? array() ),
+		// The event questions are asked only once they have a name.
+		'email_required' => ! empty( $attributes['emailRequired'] ),
+		'ask'       => array(
+			'company' => '' !== Blocks::text( $attributes['companyLabel'] ?? '' ),
+			'date'    => '' !== Blocks::text( $attributes['dateLabel'] ?? '' ),
+			'message' => '' !== Blocks::text( $attributes['messageLabel'] ?? '' ),
+		),
 		'labels'    => array(
 			'location' => Blocks::text( $attributes['locationLabel'] ?? '' ),
 			'level'    => Blocks::text( $attributes['levelLabel'] ?? '' ),
 			'choice'   => Blocks::text( $attributes['choiceLabel'] ?? '' ),
+			'company'  => Blocks::text( $attributes['companyLabel'] ?? '' ),
+			'group'    => Blocks::text( $attributes['groupLabel'] ?? '' ),
+			'date'     => Blocks::text( $attributes['dateLabel'] ?? '' ),
+			'message'  => Blocks::text( $attributes['messageLabel'] ?? '' ),
 		),
 	);
 }
@@ -90,7 +102,9 @@ function clean_enquiry( array $raw, array $settings ) {
 	if ( strlen( preg_replace( '/\D+/', '', $values['mobile'] ) ) < 8 ) {
 		$errors['mobile'] = 'Please enter a mobile number we can call or text.';
 	}
-	if ( '' !== $email_raw && ! is_email( $values['email'] ) ) {
+	if ( '' === $email_raw && ! empty( $settings['email_required'] ) ) {
+		$errors['email'] = 'Please enter your email, so we can send you options.';
+	} elseif ( '' !== $email_raw && ! is_email( $values['email'] ) ) {
 		$errors['email'] = 'Please enter a valid email address, or leave it empty.';
 		// Give back what they typed, so they can correct it rather than start again.
 		$values['email'] = sanitize_text_field( $email_raw );
@@ -100,6 +114,7 @@ function clean_enquiry( array $raw, array $settings ) {
 		'location' => 'locations',
 		'level'    => 'levels',
 		'choice'   => 'choices',
+		'group'    => 'groups',
 	) as $key => $options ) {
 		$value          = sanitize_text_field( wp_unslash( (string) ( $raw[ $key ] ?? '' ) ) );
 		$values[ $key ] = in_array( $value, $settings[ $options ], true ) ? $value : '';
@@ -108,7 +123,56 @@ function clean_enquiry( array $raw, array $settings ) {
 		}
 	}
 
+	$ask               = $settings['ask'] ?? array();
+	$values['company'] = ! empty( $ask['company'] ) ? sanitize_text_field( wp_unslash( (string) ( $raw['company'] ?? '' ) ) ) : '';
+	$values['message'] = ! empty( $ask['message'] ) ? mb_substr( sanitize_textarea_field( wp_unslash( (string) ( $raw['message'] ?? '' ) ) ), 0, 2000 ) : '';
+	$values['date']    = '';
+	$date              = ! empty( $ask['date'] ) ? sanitize_text_field( wp_unslash( (string) ( $raw['date'] ?? '' ) ) ) : '';
+	if ( '' !== $date ) {
+		$values['date'] = $date;
+		$day            = \DateTime::createFromFormat( '!Y-m-d', $date, wp_timezone() );
+		if ( ! $day || $day->format( 'Y-m-d' ) !== $date ) {
+			$errors['date'] = 'Please choose a date, or leave it empty.';
+		} elseif ( $date < wp_date( 'Y-m-d' ) ) {
+			$errors['date'] = 'That date has passed. Please choose one coming up.';
+		}
+	}
+
 	return array( $values, $errors );
+}
+
+/**
+ * The answers beyond name, mobile and email, as label => answer, for emails and the enquiries list.
+ *
+ * @param array $values   Cleaned answers.
+ * @param array $settings The section's settings, for the question names. Defaults are used without it.
+ * @return array
+ */
+function enquiry_answers( array $values, array $settings = array() ) {
+	$defaults = array(
+		'location' => 'Location',
+		'level'    => 'Level',
+		'choice'   => 'Choice',
+		'company'  => 'Company',
+		'group'    => 'Group size',
+		'date'     => 'Preferred date',
+		'message'  => 'About the event',
+		'details'  => 'Details',
+	);
+	$lines    = array();
+	foreach ( $defaults as $key => $default ) {
+		$value = (string) ( $values[ $key ] ?? '' );
+		if ( '' === $value ) {
+			continue;
+		}
+		if ( 'date' === $key ) {
+			$day   = \DateTime::createFromFormat( '!Y-m-d', $value, wp_timezone() );
+			$value = $day ? $day->format( 'l j F Y' ) : $value;
+		}
+		$label           = $settings['labels'][ $key ] ?? '';
+		$lines[ preg_replace( '/\s*\(optional\)$/i', '', '' !== $label ? $label : $default ) ] = $value;
+	}
+	return $lines;
 }
 
 /**
@@ -140,11 +204,8 @@ function save_enquiry( array $values, array $settings, $post_id ) {
 		'Mobile: ' . $values['mobile'],
 		'Email: ' . ( '' !== $values['email'] ? $values['email'] : 'not given' ),
 	);
-	foreach ( array( 'location', 'level', 'choice' ) as $key ) {
-		if ( '' !== $values[ $key ] ) {
-			$label   = '' !== $settings['labels'][ $key ] ? $settings['labels'][ $key ] : ucfirst( $key );
-			$lines[] = $label . ': ' . $values[ $key ];
-		}
+	foreach ( enquiry_answers( $values, $settings ) as $label => $value ) {
+		$lines[] = $label . ': ' . $value;
 	}
 
 	$headers = array();
@@ -172,10 +233,11 @@ function save_enquiry( array $values, array $settings, $post_id ) {
 		$values['email'],
 		sprintf( 'Thanks for your %s', strtolower( $form ) ),
 		sprintf(
-			"Hi %s,\n\nThanks for getting in touch with PADLX. %s will be in touch within 24 hours.\n\nHaven't got a Playtomic level yet? Book a Playtomic session and we'll help you find where you fit: %s\n\nSee you on court,\nThe PADLX team\n",
+			"Hi %s,\n\nThanks for getting in touch with PADLX. %s will be in touch within 24 hours.\n\n%sSee you on court,\nThe PADLX team\n",
 			$first ? $first : $values['name'],
 			$who,
-			'https://playtomic.com/clubs/padlx-burleigh'
+			// The Playtomic level tip only suits forms that ask about levels, not event enquiries.
+			$settings['levels'] ? "Haven't got a Playtomic level yet? Book a Playtomic session and we'll help you find where you fit: https://playtomic.com/clubs/padlx-burleigh\n\n" : ''
 		),
 		array( 'Reply-To: PADLX <' . $settings['send_to'] . '>' )
 	);
@@ -279,7 +341,7 @@ function render_enquiries_admin() {
 	$list = enquiries();
 	?>
 	<h2 id="bwpx-enquiries"><?php esc_html_e( 'Enquiries', 'blueworx-client-padlx' ); ?></h2>
-	<p><?php esc_html_e( 'Sent from the enquiry forms on the Coaching and other pages. Each one is also emailed to the address set on its form.', 'blueworx-client-padlx' ); ?></p>
+	<p><?php esc_html_e( 'Sent from the enquiry and gift voucher forms on the Coaching, events and other pages. Each one is also emailed to the address set on its form.', 'blueworx-client-padlx' ); ?></p>
 	<?php if ( ! $list ) : ?>
 		<p><?php esc_html_e( 'No enquiries yet.', 'blueworx-client-padlx' ); ?></p>
 	<?php else : ?>
@@ -304,7 +366,13 @@ function render_enquiries_admin() {
 							<a href="mailto:<?php echo esc_attr( $row['email'] ); ?>"><?php echo esc_html( $row['email'] ); ?></a>
 						<?php endif; ?>
 					</td>
-					<td><?php echo esc_html( implode( ' · ', array_filter( array( $row['location'] ?? '', $row['level'] ?? '', $row['choice'] ?? '' ) ) ) ); ?></td>
+					<td>
+							<?php
+							foreach ( enquiry_answers( $row ) as $padlx_label => $padlx_answer ) {
+								printf( '<div><strong>%s:</strong> %s</div>', esc_html( $padlx_label ), nl2br( esc_html( $padlx_answer ) ) );
+							}
+							?>
+						</td>
 				</tr>
 			<?php endforeach; ?>
 			</tbody>

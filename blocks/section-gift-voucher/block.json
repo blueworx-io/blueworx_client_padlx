@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "padlx/section-gift-voucher",
+	"title": "Gift voucher section",
+	"category": "design",
+	"icon": "tickets-alt",
+	"description": "A voucher preview beside a form to send a gift voucher: amount, recipient, message and when to send it. Requests are emailed to the team, who take payment and send the voucher.",
+	"keywords": [ "gift", "voucher", "form", "section" ],
+	"textdomain": "blueworx-client-padlx",
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"anchor": { "type": "string", "default": "voucher" },
+		"cardLabel": { "type": "string", "default": "" },
+		"cardText": { "type": "string", "default": "" },
+		"note": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"amounts": { "type": "array", "default": [] },
+		"defaultAmount": { "type": "string", "default": "" },
+		"submitLabel": { "type": "string", "default": "" },
+		"finePrint": { "type": "string", "default": "" },
+		"formName": { "type": "string", "default": "" },
+		"sendTo": { "type": "string", "default": "" },
+		"thanksHeading": { "type": "string", "default": "" },
+		"thanksText": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "full" ],
+		"color": false,
+		"typography": false,
+		"spacing": false,
+		"multiple": false
+	},
+	"editorScript": "file:./edit.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

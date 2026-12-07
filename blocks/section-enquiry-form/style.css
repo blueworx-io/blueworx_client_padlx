@@ -88,6 +88,13 @@
 	background-position: right var(--space-4) center;
 }
 
+/* The event message box. */
+.padlx-enquiry-form textarea.padlx-form__input,
+.padlx-enquiry-form .padlx-form__textarea {
+	min-height: 104px;
+	resize: vertical;
+}
+
 /* Single-choice pills and cards: the radio button is hidden and the whole label is the choice. */
 .padlx-enquiry-form .padlx-form__chips,
 .padlx-enquiry-form .padlx-form__cards {
@@ -179,7 +186,7 @@
 .padlx-enquiry-form .padlx-form__error,
 .padlx-enquiry-form .padlx-form__notice {
 	margin: 0;
-	color: var(--color-primary);
+	color: var(--color-text);
 	font-size: var(--text-small);
 	font-weight: 500;
 	line-height: 1.45;
@@ -187,7 +194,7 @@
 
 .padlx-enquiry-form .padlx-form__notice {
 	padding: var(--space-3) var(--space-4);
-	border-left: 3px solid var(--color-primary);
+	border-left: 3px solid var(--color-text);
 	background: var(--color-bg);
 }
 

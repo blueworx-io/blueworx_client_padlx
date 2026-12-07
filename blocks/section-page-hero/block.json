@@ -11,6 +11,7 @@
 	"attributes": {
 		"align": { "type": "string", "default": "full" },
 		"anchor": { "type": "string", "default": "" },
+		"accent": { "type": "string", "default": "" },
 		"tag": { "type": "string", "default": "" },
 		"heading": { "type": "string", "default": "" },
 		"text": { "type": "string", "default": "" },

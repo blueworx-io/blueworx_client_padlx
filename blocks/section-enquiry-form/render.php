@@ -26,6 +26,12 @@ $padlx_groups  = array(
 	'choice'   => array( Blocks::text( $attributes['choiceLabel'] ?? '' ), Blocks::items( $attributes['choices'] ?? array(), array( 'title', 'hint' ) ) ),
 );
 $padlx_levels  = Blocks::words( $attributes['levels'] ?? array() );
+// The event questions: each shows only once it has a name (or, for group size, its sizes).
+$padlx_email_req = ! empty( $attributes['emailRequired'] );
+$padlx_company   = Blocks::text( $attributes['companyLabel'] ?? '' );
+$padlx_sizes     = Blocks::words( $attributes['groupSizes'] ?? array() );
+$padlx_date      = Blocks::text( $attributes['dateLabel'] ?? '' );
+$padlx_message   = Blocks::text( $attributes['messageLabel'] ?? '' );
 
 /**
  * The problem with one answer, for under its field.
@@ -40,7 +46,7 @@ $padlx_value = static function ( $key ) use ( $padlx_values ) {
 	return isset( $padlx_values[ $key ] ) ? (string) $padlx_values[ $key ] : '';
 };
 ?>
-<section <?php echo Blocks::wrapper( 'padlx-enquiry-form', $attributes['anchor'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>>
+<section <?php echo Blocks::wrapper( 'padlx-enquiry-form', $attributes['anchor'] ?? '', $attributes['accent'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>>
 	<div class="padlx-section__inner padlx-enquiry-form__inner" id="bwpx-enquiry">
 		<div class="padlx-enquiry-form__intro">
 			<?php if ( '' !== $padlx_eyebrow ) : ?>
@@ -87,10 +93,18 @@ $padlx_value = static function ( $key ) use ( $padlx_values ) {
 					</div>
 				</div>
 
-				<div class="padlx-form__field">
-					<label class="padlx-form__label" for="bwpx-enquiry-email"><?php esc_html_e( 'Email (optional)', 'blueworx-client-padlx' ); ?></label>
-					<input class="padlx-form__input" id="bwpx-enquiry-email" type="email" name="bwpx[email]" autocomplete="email" placeholder="you@email.com" value="<?php echo esc_attr( $padlx_value( 'email' ) ); ?>"<?php echo isset( $padlx_errors['email'] ) ? ' aria-invalid="true" aria-describedby="bwpx-enquiry-email-error"' : ''; ?>>
-					<?php echo $padlx_error( 'email', 'bwpx-enquiry-email-error' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the helper. ?>
+				<div class="<?php echo '' !== $padlx_company ? 'padlx-form__row' : 'padlx-form__single'; ?>">
+					<div class="padlx-form__field">
+						<label class="padlx-form__label" for="bwpx-enquiry-email"><?php echo esc_html( $padlx_email_req ? __( 'Email', 'blueworx-client-padlx' ) : __( 'Email (optional)', 'blueworx-client-padlx' ) ); ?></label>
+						<input class="padlx-form__input" id="bwpx-enquiry-email" type="email" name="bwpx[email]" autocomplete="email"<?php echo $padlx_email_req ? ' required' : ''; ?> placeholder="you@email.com" value="<?php echo esc_attr( $padlx_value( 'email' ) ); ?>"<?php echo isset( $padlx_errors['email'] ) ? ' aria-invalid="true" aria-describedby="bwpx-enquiry-email-error"' : ''; ?>>
+						<?php echo $padlx_error( 'email', 'bwpx-enquiry-email-error' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the helper. ?>
+					</div>
+					<?php if ( '' !== $padlx_company ) : ?>
+						<div class="padlx-form__field">
+							<label class="padlx-form__label" for="bwpx-enquiry-company"><?php echo esc_html( $padlx_company ); ?></label>
+							<input class="padlx-form__input" id="bwpx-enquiry-company" type="text" name="bwpx[company]" autocomplete="organization" placeholder="<?php esc_attr_e( 'Company name', 'blueworx-client-padlx' ); ?>" value="<?php echo esc_attr( $padlx_value( 'company' ) ); ?>">
+						</div>
+					<?php endif; ?>
 				</div>
 
 				<?php if ( $padlx_groups['location'][1] ) : ?>
@@ -140,6 +154,37 @@ $padlx_value = static function ( $key ) use ( $padlx_values ) {
 						</div>
 						<?php echo $padlx_error( 'choice', 'bwpx-enquiry-choice-error' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the helper. ?>
 					</fieldset>
+				<?php endif; ?>
+
+				<?php if ( $padlx_sizes || '' !== $padlx_date ) : ?>
+					<div class="<?php echo $padlx_sizes && '' !== $padlx_date ? 'padlx-form__row' : 'padlx-form__single'; ?>">
+						<?php if ( $padlx_sizes ) : ?>
+							<div class="padlx-form__field">
+								<label class="padlx-form__label" for="bwpx-enquiry-group"><?php echo esc_html( Blocks::text( $attributes['groupLabel'] ?? '' ) ?: __( 'Group size', 'blueworx-client-padlx' ) ); ?></label>
+								<select class="padlx-form__input padlx-form__select" id="bwpx-enquiry-group" name="bwpx[group]" required<?php echo isset( $padlx_errors['group'] ) ? ' aria-invalid="true" aria-describedby="bwpx-enquiry-group-error"' : ''; ?>>
+									<option value=""><?php esc_html_e( 'Select group size', 'blueworx-client-padlx' ); ?></option>
+									<?php foreach ( $padlx_sizes as $padlx_option ) : ?>
+										<option value="<?php echo esc_attr( $padlx_option ); ?>"<?php selected( $padlx_value( 'group' ), $padlx_option ); ?>><?php echo esc_html( $padlx_option ); ?></option>
+									<?php endforeach; ?>
+								</select>
+								<?php echo $padlx_error( 'group', 'bwpx-enquiry-group-error' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the helper. ?>
+							</div>
+						<?php endif; ?>
+						<?php if ( '' !== $padlx_date ) : ?>
+							<div class="padlx-form__field">
+								<label class="padlx-form__label" for="bwpx-enquiry-date"><?php echo esc_html( $padlx_date ); ?></label>
+								<input class="padlx-form__input" id="bwpx-enquiry-date" type="date" name="bwpx[date]" min="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>" value="<?php echo esc_attr( $padlx_value( 'date' ) ); ?>"<?php echo isset( $padlx_errors['date'] ) ? ' aria-invalid="true" aria-describedby="bwpx-enquiry-date-error"' : ''; ?>>
+								<?php echo $padlx_error( 'date', 'bwpx-enquiry-date-error' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the helper. ?>
+							</div>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
+
+				<?php if ( '' !== $padlx_message ) : ?>
+					<div class="padlx-form__field">
+						<label class="padlx-form__label" for="bwpx-enquiry-message"><?php echo esc_html( $padlx_message ); ?></label>
+						<textarea class="padlx-form__input" id="bwpx-enquiry-message" name="bwpx[message]" rows="4" maxlength="2000" placeholder="<?php echo esc_attr( Blocks::text( $attributes['messagePlaceholder'] ?? '' ) ); ?>"><?php echo esc_textarea( $padlx_value( 'message' ) ); ?></textarea>
+					</div>
 				<?php endif; ?>
 
 				<?php \BlueWorx\PadlX\human_check_fields(); ?>

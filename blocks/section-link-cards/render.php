@@ -26,7 +26,7 @@ $padlx_cards   = Blocks::items( $attributes['cards'] ?? array(), array( 'tone', 
 		<?php if ( $padlx_cards ) : ?>
 			<ul class="padlx-link-cards__cards" role="list">
 				<?php foreach ( $padlx_cards as $padlx_card ) : ?>
-					<?php $padlx_tone = in_array( $padlx_card['tone'], array( 'terracotta', 'olive', 'navy', 'charcoal' ), true ) ? $padlx_card['tone'] : 'olive'; ?>
+					<?php $padlx_tone = in_array( $padlx_card['tone'], array( 'terracotta', 'olive', 'navy', 'charcoal', 'tan' ), true ) ? $padlx_card['tone'] : 'olive'; ?>
 					<li class="padlx-link-card padlx-tone--<?php echo esc_attr( $padlx_tone ); ?>">
 						<?php if ( '' !== $padlx_card['imageUrl'] ) : ?>
 							<img class="padlx-link-card__photo" src="<?php echo esc_url( $padlx_card['imageUrl'] ); ?>" alt="<?php echo esc_attr( $padlx_card['imageAlt'] ); ?>" loading="lazy" decoding="async">

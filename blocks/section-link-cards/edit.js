@@ -49,7 +49,7 @@
 					min: 1,
 					max: 2,
 					fields: [
-						{ key: 'tone', label: __( 'Panel colour', D ), options: p.tones.slice( 1 ).concat( [ p.tones[ 0 ] ] ) },
+						{ key: 'tone', label: __( 'Panel colour', D ), options: p.tones.slice( 1 ).concat( [ p.tones[ 0 ], { label: __( 'Tan', D ), value: 'tan' } ] ) },
 						{ key: 'title', label: __( 'Title', D ) },
 						{ key: 'text', label: __( 'Text', D ), type: 'textarea' },
 						{ key: 'linkLabel', label: __( 'Link words', D ) },

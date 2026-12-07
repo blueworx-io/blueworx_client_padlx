@@ -15,7 +15,7 @@ $padlx_heading = Blocks::inline( $attributes['heading'] ?? '' );
 $padlx_text    = Blocks::inline( $attributes['text'] ?? '' );
 $padlx_cards   = Blocks::items( $attributes['cards'] ?? array(), array( 'title', 'text', 'detail' ), array( 'links' => array( 'label', 'url' ) ) );
 ?>
-<section <?php echo Blocks::wrapper( 'padlx-programme-grid', $attributes['anchor'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>>
+<section <?php echo Blocks::wrapper( 'padlx-programme-grid', $attributes['anchor'] ?? '', $attributes['accent'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>>
 	<div class="padlx-section__inner">
 		<?php if ( '' !== $padlx_heading . $padlx_text ) : ?>
 			<div class="padlx-programme-grid__intro">

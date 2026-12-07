@@ -15,7 +15,7 @@
 		function ( props ) {
 			var a = props.attributes;
 			return [
-				el( 'img', { key: 'wave', className: 'padlx-cta-band__wave', src: window.padlxBlocksData.assets + 'wave.png', alt: '' } ),
+				el( 'span', { key: 'wave', className: 'padlx-cta-band__wave', 'aria-hidden': true } ),
 				el(
 					'div',
 					{ key: 'inner', className: 'padlx-section__inner padlx-cta-band__inner' },
