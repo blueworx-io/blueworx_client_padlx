@@ -83,12 +83,12 @@
 
 .padlx-coaches .padlx-coach__role,
 .padlx-coaches .padlx-coach__facts dt {
-	color: var(--color-highlight);
+	color: var(--color-border-strong);
 }
 
 .padlx-coaches .padlx-coach__name {
 	padding-bottom: var(--space-3);
-	border-bottom: 1px solid var(--color-highlight);
+	border-bottom: 1px solid var(--color-border-strong);
 	text-transform: uppercase;
 }
 

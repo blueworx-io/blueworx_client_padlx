@@ -24,7 +24,7 @@
 
 .padlx-section__inner {
 	position: relative;
-	max-width: var(--width-content);
+	max-width: var(--width-page);
 	margin: 0 auto;
 }
 
@@ -101,7 +101,7 @@
 	margin: 0;
 	font-family: var(--font-heading);
 	font-weight: 400;
-	font-size: var(--text-eyebrow);
+	font-size: var(--text-small);
 	line-height: 1.2;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -114,10 +114,10 @@
 	margin: 0;
 	padding: var(--space-1) var(--space-3);
 	border-radius: var(--radius-full);
-	background: var(--color-highlight);
+	background: var(--color-border-strong);
 	color: var(--color-on-primary);
 	font-family: var(--font-heading);
-	font-size: var(--text-tag);
+	font-size: var(--text-caption);
 	line-height: 1.2;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
@@ -143,7 +143,7 @@
 	color: var(--color-on-primary);
 	font-family: var(--font-heading);
 	font-weight: 400;
-	font-size: var(--text-button);
+	font-size: var(--text-small);
 	line-height: 1;
 	letter-spacing: 0.04em;
 	text-transform: uppercase;
@@ -181,7 +181,7 @@
 	gap: var(--space-3);
 	color: inherit;
 	font-family: var(--font-heading);
-	font-size: var(--text-eyebrow);
+	font-size: var(--text-small);
 	line-height: 1.2;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
