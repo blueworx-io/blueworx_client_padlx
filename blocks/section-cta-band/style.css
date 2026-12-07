@@ -1,0 +1,59 @@
+/* Call-to-action band: a coloured panel with the brand wave sweeping in from the right. */
+
+.padlx-cta-band.padlx-section {
+	overflow: hidden;
+	padding-top: var(--gutter);
+	padding-bottom: var(--gutter);
+	background: var(--color-tone-terracotta);
+	color: var(--color-on-primary);
+}
+
+.padlx-cta-band.padlx-tone--olive {
+	background: var(--color-tone-olive);
+}
+
+.padlx-cta-band.padlx-tone--navy {
+	background: var(--color-tone-navy);
+}
+
+.padlx-cta-band.padlx-tone--charcoal {
+	background: var(--color-tone-charcoal);
+}
+
+.padlx-cta-band .padlx-cta-band__wave {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: right center;
+	pointer-events: none;
+}
+
+.padlx-cta-band .padlx-cta-band__inner {
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-6);
+}
+
+.padlx-cta-band .padlx-cta-band__inner .padlx-body {
+	max-width: 560px;
+}
+
+@media (max-width: 640px) {
+	.padlx-cta-band.padlx-section {
+		padding-top: var(--space-16);
+		padding-bottom: var(--space-16);
+	}
+
+	.padlx-cta-band .padlx-cta-band__wave {
+		opacity: 0.35;
+	}
+
+	.padlx-cta-band .padlx-cta-band__inner .padlx-buttons {
+		align-self: stretch;
+	}
+}

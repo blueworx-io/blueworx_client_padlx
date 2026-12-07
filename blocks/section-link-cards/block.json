@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "padlx/section-link-cards",
+	"title": "Link cards section",
+	"category": "design",
+	"icon": "excerpt-view",
+	"description": "A heading and two cards, each a photo beside a coloured panel linking to another page.",
+	"keywords": [ "links", "more ways to play", "cards", "section" ],
+	"textdomain": "blueworx-client-padlx",
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"anchor": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"cards": { "type": "array", "default": [] }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "full" ],
+		"color": false,
+		"typography": false,
+		"spacing": false
+	},
+	"editorScript": "file:./edit.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

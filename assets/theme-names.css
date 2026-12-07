@@ -1,0 +1,97 @@
+/*
+ * The theme's named colours, fonts, sizes and spaces, for as long as the site is not yet on the
+ * BlueWorx theme. Sections only ever use these names (var(--color-primary) and friends) and never
+ * type a colour, font or size of their own, so moving the site to the theme means deleting this file.
+ *
+ * It is the only place in the plugin that defines them. Scoped to the sections themselves (and
+ * :where keeps specificity at zero) so nothing reaches the rest of the site, and the theme's own
+ * values win once it is installed. Values come from the PadlX Figma file's Design system
+ * (aRj6y9KTB7HLUxyggpKc2J). Names marked "not yet in Figma" are ones the designs use as fixed
+ * values; the theme needs them too.
+ */
+:where([class*="wp-block-padlx-section-"]) {
+	--color-primary: #612b16;
+	--color-on-primary: #f3ede1;
+	--color-text: #612b16;
+	--color-text-muted: #835c3a;
+	--color-bg: #f3ede1;
+	--color-surface: #efe7d8;
+	--color-accent: #d9b48f;
+	--color-accent-tint: #efe6d8;
+	--color-highlight: #a0734c;
+	--color-border: #612b16;
+	--color-placeholder-ink: #835c3a;
+	--color-dark-raised: #221f20;
+	--color-on-photo: #fff;
+
+	/* Not yet in Figma: the panel colours of the link cards and call-to-action bands. */
+	--color-tone-terracotta: #612b16;
+	--color-tone-olive: #647042;
+	--color-tone-navy: #1f2f50;
+	--color-tone-charcoal: #221f20;
+
+	/* Not yet in Figma: the shading laid over photos so words on them stay readable. */
+	--color-shade-strong: rgba(0, 0, 0, 0.78);
+	--color-shade: rgba(0, 0, 0, 0.25);
+	--color-shade-faint: rgba(0, 0, 0, 0.08);
+
+	--font-heading: "Aero Matics", "Rubik", sans-serif;
+	--font-body: "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--font-lede: "Exo 2", "Rubik", sans-serif;
+
+	--text-display: 48px;
+	--text-h1: 48px;
+	--text-h2: 48px;
+	--text-h3: 28px;
+	--text-lead: 24px;
+	--text-intro: 18px;
+	--text-body: 16px;
+	--text-small: 14px;
+	--text-label: 13px;
+	--text-button: 14px;
+	--text-eyebrow: 14px;
+	--text-tag: 11px;
+
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-6: 24px;
+	--space-8: 32px;
+	--space-12: 48px;
+	--space-16: 64px;
+	--space-24: 96px;
+
+	--radius-sm: 5px;
+	--radius-md: 10px;
+	--radius-lg: 15px;
+	--radius-full: 999px;
+
+	--width-content: 1200px;
+	--gutter: 120px;
+	--section-space: 96px;
+}
+
+/* Smaller screens: the page edges and the gap between sections shrink, and so do the big headings. */
+@media (max-width: 1024px) {
+	:where([class*="wp-block-padlx-section-"]) {
+		--gutter: 48px;
+		--section-space: 72px;
+		--text-display: 44px;
+		--text-h1: 44px;
+		--text-h2: 40px;
+	}
+}
+
+@media (max-width: 640px) {
+	:where([class*="wp-block-padlx-section-"]) {
+		--gutter: 20px;
+		--section-space: 56px;
+		--text-display: 36px;
+		--text-h1: 36px;
+		--text-h2: 32px;
+		--text-h3: 24px;
+		--text-lead: 20px;
+		--text-intro: 16px;
+	}
+}
