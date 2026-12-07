@@ -47,6 +47,24 @@ test.beforeAll(() => {
 test.beforeEach(() => clearEnquiries());
 test.afterAll(() => clearEnquiries());
 
+test('the BlueWorx Enhance theme is told to leave its page title off a page of sections, and only that', () => {
+  const titleShown = (slug) => wpPhp(`
+    $page = get_page_by_path(${JSON.stringify(slug)});
+    $GLOBALS['wp_query'] = new WP_Query( array( 'page_id' => $page->ID ) );
+    $GLOBALS['wp_the_query'] = $GLOBALS['wp_query'];
+    $GLOBALS['wp_query']->the_post();
+    echo apply_filters( 'blueworx_page_title_shown', true ) ? 'shown' : 'hidden';
+  `);
+  wpPhp(`
+    if ( ! get_page_by_path('plain-words') ) {
+      wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Plain words', 'post_name' => 'plain-words', 'post_content' => '<!-- wp:paragraph --><p>Just words.</p><!-- /wp:paragraph -->' ) );
+    }
+  `);
+
+  expect(titleShown('christmas-parties')).toBe('hidden');
+  expect(titleShown('plain-words')).toBe('shown');
+});
+
 test('the Christmas parties page shows every section in olive, with one main heading', async ({ page }) => {
   await page.goto(christmasUrl);
 

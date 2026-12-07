@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.1
+
+- The BlueWorx Enhance theme no longer prints the page name above the hero on pages built from sections.
+
 ## 1.16.0
 
 - New Christmas parties and Corporate events pages, built from locked page sections, in olive and navy. Start one from Pages → Add New and pick it under "PadlX pages".
