@@ -4,7 +4,7 @@
 	overflow: hidden;
 	padding-top: var(--gutter);
 	padding-bottom: var(--gutter);
-	background: var(--color-tone-terracotta);
+	background: var(--color-primary);
 	color: var(--color-on-primary);
 }
 
@@ -17,7 +17,7 @@
 }
 
 .padlx-cta-band.padlx-tone--charcoal {
-	background: var(--color-tone-charcoal);
+	background: var(--color-dark-raised);
 }
 
 .padlx-cta-band .padlx-cta-band__wave {

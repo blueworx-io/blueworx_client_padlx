@@ -25,10 +25,8 @@
 	--color-on-photo: #fff;
 
 	/* Not yet in Figma: the panel colours of the link cards and call-to-action bands. */
-	--color-tone-terracotta: #612b16;
 	--color-tone-olive: #647042;
 	--color-tone-navy: #1f2f50;
-	--color-tone-charcoal: #221f20;
 
 	/* Not yet in Figma: the shading laid over photos so words on them stay readable. */
 	--color-shade-strong: rgba(0, 0, 0, 0.78);

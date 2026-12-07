@@ -27,7 +27,7 @@
 }
 
 .padlx-link-cards .padlx-link-card.padlx-tone--terracotta {
-	background: var(--color-tone-terracotta);
+	background: var(--color-primary);
 }
 
 .padlx-link-cards .padlx-link-card.padlx-tone--navy {
@@ -35,7 +35,7 @@
 }
 
 .padlx-link-cards .padlx-link-card.padlx-tone--charcoal {
-	background: var(--color-tone-charcoal);
+	background: var(--color-dark-raised);
 }
 
 .padlx-link-cards .padlx-link-card__photo {
