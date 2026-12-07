@@ -18,7 +18,7 @@ $padlx_buttons = Blocks::link( $attributes['buttonLabel'] ?? '', $attributes['bu
 	. Blocks::link( $attributes['buttonTwoLabel'] ?? '', $attributes['buttonTwoUrl'] ?? '', 'padlx-button padlx-button--light' );
 ?>
 <section <?php echo Blocks::wrapper( 'padlx-cta-band padlx-tone--' . $padlx_tone, $attributes['anchor'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>>
-	<img class="padlx-cta-band__wave" src="<?php echo esc_url( Blocks::photo( 'wave.png' ) ); ?>" alt="" loading="lazy" decoding="async">
+	<span class="padlx-cta-band__wave" aria-hidden="true"></span>
 	<div class="padlx-section__inner padlx-cta-band__inner">
 		<?php if ( '' !== $padlx_heading ) : ?>
 			<h2 class="padlx-display"><?php echo $padlx_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered by wp_kses. ?></h2>

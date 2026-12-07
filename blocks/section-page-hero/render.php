@@ -18,7 +18,7 @@ $padlx_text    = Blocks::inline( $attributes['text'] ?? '' );
 $padlx_buttons = Blocks::link( $attributes['buttonLabel'] ?? '', $attributes['buttonUrl'] ?? '', 'padlx-button' )
 	. Blocks::link( $attributes['buttonTwoLabel'] ?? '', $attributes['buttonTwoUrl'] ?? '', 'padlx-button padlx-button--light' );
 ?>
-<section <?php echo Blocks::wrapper( 'padlx-page-hero', $attributes['anchor'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>>
+<section <?php echo Blocks::wrapper( 'padlx-page-hero', $attributes['anchor'] ?? '', $attributes['accent'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>>
 	<?php if ( '' !== $padlx_image ) : ?>
 		<img class="padlx-page-hero__photo" src="<?php echo esc_url( $padlx_image ); ?>" alt="<?php echo esc_attr( Blocks::text( $attributes['imageAlt'] ?? '' ) ); ?>" fetchpriority="high" decoding="async">
 	<?php endif; ?>

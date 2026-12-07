@@ -243,15 +243,32 @@
 
 	// Registers a section: edit( props ) draws it, sidebar( props ) returns its sidebar panels.
 	// className is the section's classes, or a function of props returning them.
+	// The colour a section's buttons, cards and chosen answers take, for sections that offer one
+	// (an "accent" attribute): olive on the Christmas page, navy on the Corporate page.
+	var accents = [
+		{ label: __( 'Terracotta', D ), value: '' },
+		{ label: __( 'Olive', D ), value: 'olive' },
+		{ label: __( 'Navy', D ), value: 'navy' },
+		{ label: __( 'Charcoal', D ), value: 'charcoal' },
+	];
+
 	function section( name, className, edit, sidebar ) {
 		wp.blocks.registerBlockType( name, {
 			edit: function ( props ) {
 				var classes = 'function' === typeof className ? className( props ) : className;
+				var hasAccent = 'accent' in props.attributes;
+				if ( hasAccent && props.attributes.accent ) {
+					classes += ' padlx-accent--' + props.attributes.accent;
+				}
 				var blockProps = be.useBlockProps( { className: 'padlx-section ' + classes } );
+				var panels = sidebar ? sidebar( props ) : [];
+				if ( hasAccent ) {
+					panels = [ fieldsPanel( props, __( 'Colour', D ), [ { key: 'accent', label: __( 'Button and card colour', D ), options: accents } ] ) ].concat( panels );
+				}
 				return el(
 					wp.element.Fragment,
 					null,
-					el.apply( null, [ be.InspectorControls, null ].concat( sidebar ? sidebar( props ) : [] ) ),
+					el.apply( null, [ be.InspectorControls, null ].concat( panels ) ),
 					el( 'section', blockProps, edit( props ) )
 				);
 			},

@@ -18,7 +18,7 @@ $padlx_text    = Blocks::inline( $attributes['text'] ?? '' );
 $padlx_rows    = Blocks::items( $attributes['rows'] ?? array(), array( 'label', 'value' ) );
 $padlx_button  = Blocks::link( $attributes['buttonLabel'] ?? '', $attributes['buttonUrl'] ?? '', 'padlx-button' );
 ?>
-<section <?php echo Blocks::wrapper( 'padlx-feature-split', $attributes['anchor'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>>
+<section <?php echo Blocks::wrapper( 'padlx-feature-split', $attributes['anchor'] ?? '', $attributes['accent'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>>
 	<div class="padlx-section__inner padlx-feature-split__inner">
 		<?php if ( '' !== $padlx_image ) : ?>
 			<img class="padlx-feature-split__photo" src="<?php echo esc_url( $padlx_image ); ?>" alt="<?php echo esc_attr( Blocks::text( $attributes['imageAlt'] ?? '' ) ); ?>" loading="lazy" decoding="async">

@@ -124,6 +124,19 @@
 	white-space: nowrap;
 }
 
+/* A section's accent: its buttons, cards and chosen answers in olive, navy or charcoal instead of brown. */
+.padlx-section.padlx-accent--olive {
+	--color-primary: var(--color-tone-olive);
+}
+
+.padlx-section.padlx-accent--navy {
+	--color-primary: var(--color-tone-navy);
+}
+
+.padlx-section.padlx-accent--charcoal {
+	--color-primary: var(--color-dark-raised);
+}
+
 /* Buttons: Primary is a brown fill, Secondary a brown outline, On photo a cream fill. */
 .padlx-section .padlx-buttons {
 	display: flex;

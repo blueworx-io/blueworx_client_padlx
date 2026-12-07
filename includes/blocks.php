@@ -45,6 +45,7 @@ class Blocks {
 		'section-pass-cards',
 		'section-photo-strip',
 		'section-newsletter',
+		'section-gift-voucher',
 	);
 
 	/**
@@ -187,6 +188,18 @@ class Blocks {
 			'ways-to-play' => array(
 				'label' => __( 'Ways to play page', 'blueworx-client-padlx' ),
 				'title' => __( 'Ways to play', 'blueworx-client-padlx' ),
+			),
+			'christmas-parties' => array(
+				'label' => __( 'Christmas parties page', 'blueworx-client-padlx' ),
+				'title' => __( 'Christmas Parties', 'blueworx-client-padlx' ),
+			),
+			'corporate-events'  => array(
+				'label' => __( 'Corporate events page', 'blueworx-client-padlx' ),
+				'title' => __( 'Corporate Events', 'blueworx-client-padlx' ),
+			),
+			'gift-vouchers'     => array(
+				'label' => __( 'Gift vouchers page', 'blueworx-client-padlx' ),
+				'title' => __( 'Gift Vouchers', 'blueworx-client-padlx' ),
 			),
 		);
 	}
@@ -407,9 +420,13 @@ class Blocks {
 	 *
 	 * @param string $classes The section's classes.
 	 * @param mixed  $anchor  The anchor attribute.
+	 * @param mixed  $accent  The accent attribute, for sections whose buttons and cards can change colour.
 	 * @return string
 	 */
-	public static function wrapper( $classes, $anchor = '' ) {
+	public static function wrapper( $classes, $anchor = '', $accent = '' ) {
+		if ( in_array( $accent, array( 'olive', 'navy', 'charcoal' ), true ) ) {
+			$classes .= ' padlx-accent--' . $accent;
+		}
 		$extra = array( 'class' => 'padlx-section ' . $classes );
 		$id    = sanitize_title( self::text( $anchor ) );
 		if ( '' !== $id ) {

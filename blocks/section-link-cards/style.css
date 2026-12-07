@@ -38,6 +38,10 @@
 	background: var(--color-dark-raised);
 }
 
+.padlx-link-cards .padlx-link-card.padlx-tone--tan {
+	background: var(--color-border-strong);
+}
+
 .padlx-link-cards .padlx-link-card__photo {
 	flex: 0 0 220px;
 	width: 220px;

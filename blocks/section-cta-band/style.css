@@ -20,15 +20,18 @@
 	background: var(--color-dark-raised);
 }
 
+/* The wave is a see-through shape filled with the stripe colour: tan on terracotta, cream on the rest. */
 .padlx-cta-band .padlx-cta-band__wave {
 	position: absolute;
 	inset: 0;
-	width: 100%;
-	height: 100%;
-	max-width: none;
-	object-fit: cover;
-	object-position: right center;
+	background: var(--color-bg);
+	-webkit-mask: url("../../assets/img/pages/wave-mask.png") right center / cover no-repeat;
+	mask: url("../../assets/img/pages/wave-mask.png") right center / cover no-repeat;
 	pointer-events: none;
+}
+
+.padlx-cta-band.padlx-tone--terracotta .padlx-cta-band__wave {
+	background: var(--color-border-strong);
 }
 
 .padlx-cta-band .padlx-cta-band__inner {
@@ -43,14 +46,17 @@
 	max-width: 560px;
 }
 
+/* Tablets and phones: the wave reaches behind the words, so it fades back. */
+@media (max-width: 1024px) {
+	.padlx-cta-band .padlx-cta-band__wave {
+		opacity: 0.35;
+	}
+}
+
 @media (max-width: 640px) {
 	.padlx-cta-band.padlx-section {
 		padding-top: var(--space-16);
 		padding-bottom: var(--space-16);
-	}
-
-	.padlx-cta-band .padlx-cta-band__wave {
-		opacity: 0.35;
 	}
 
 	.padlx-cta-band .padlx-cta-band__inner .padlx-buttons {

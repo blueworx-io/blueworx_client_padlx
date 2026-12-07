@@ -1,7 +1,7 @@
 === BlueWorx Client | PadlX ===
 Requires at least: 6.3
 Requires PHP: 7.4
-Stable tag: 1.15.0
+Stable tag: 1.16.0
 
 PadlX founding member sign-up and welcome pages, founding renewal dates, the checkout schedule, the under-18 pop-up and the documents email.
 
@@ -17,6 +17,12 @@ Founding members can be filtered on the Users screen. Checkout links, the notifi
 Membership start date (same screen): founding members who pay before the start date have their first renewal moved to one month or one year after it, so they are not billed again until a full period after opening. Nobody is charged extra. Existing founding members can be previewed and moved with one button, and every change is logged.
 
 == Changelog ==
+
+= 1.16.0 =
+* New Christmas parties and Corporate events pages, built from locked page sections, in olive and navy. Start one from Pages → Add New and pick it under "PadlX pages".
+* Their enquiry form asks for company, group size, preferred date and a message, and needs an email so the team can send options. Enquiries are emailed to the team and listed under Users → Founding Members.
+* A new Gift vouchers page. Vouchers can't be paid for online yet, so the form sends the request to the team to take payment and send the voucher, and thanks the buyer by email.
+* Call-to-action bands now show in olive, navy and charcoal as well as terracotta.
 
 = 1.15.0 =
 * A new Home page, built from locked page sections: hero, centres that turn over to show hours and prices, Premier (coming soon), XPass and Family passes, FAQs and a newsletter sign-up.
