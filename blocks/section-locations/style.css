@@ -1,0 +1,208 @@
+/*
+ * Locations: a dark band with a centred intro and a row of photo cards. On wide screens that can
+ * point, a card with details turns over to show them; everywhere else the details sit under the photo.
+ */
+
+.padlx-locations {
+	background: var(--color-dark-raised);
+	color: var(--color-on-primary);
+}
+
+.padlx-locations .padlx-locations__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-12);
+}
+
+.padlx-locations .padlx-locations__intro {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-4);
+	text-align: center;
+}
+
+.padlx-locations .padlx-locations__intro .padlx-buttons {
+	justify-content: center;
+	margin-top: var(--space-4);
+}
+
+.padlx-locations .padlx-locations__cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-6);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.padlx-locations .padlx-location {
+	margin: 0;
+	border-radius: var(--radius-md);
+}
+
+.padlx-locations .padlx-location:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+.padlx-locations .padlx-location__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.padlx-locations .padlx-location__front {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	min-height: 420px;
+	padding: 28px;
+	overflow: hidden;
+	border-radius: var(--radius-md);
+	background: var(--color-primary);
+	color: var(--color-on-photo);
+	isolation: isolate;
+}
+
+.padlx-locations .padlx-location__photo {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+/* The fade at the foot of the photo so the name stays readable. */
+.padlx-locations .padlx-location__front::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(180deg, transparent 40%, var(--color-shade-strong) 100%);
+}
+
+.padlx-locations .padlx-location__words {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-3);
+}
+
+.padlx-locations .padlx-location__status {
+	padding: var(--space-1) var(--space-3);
+	border-radius: var(--radius-full);
+	background: var(--color-text-muted);
+	color: var(--color-on-primary);
+	white-space: nowrap;
+}
+
+.padlx-locations .padlx-location__back {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: 28px;
+	border-radius: 0 0 var(--radius-md) var(--radius-md);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+}
+
+.padlx-locations .padlx-location--turns .padlx-location__front {
+	border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.padlx-locations .padlx-location__rows {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	margin: 0;
+}
+
+.padlx-locations .padlx-location__address {
+	font-weight: 500;
+}
+
+.padlx-locations .padlx-location__row {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.padlx-locations .padlx-location__row dd {
+	margin: 0;
+}
+
+/* Wide screens with a pointer: the card turns over. */
+@media (min-width: 1025px) and (hover: hover) {
+	.padlx-locations .padlx-location {
+		perspective: 1600px;
+	}
+
+	.padlx-locations .padlx-location__card {
+		display: block;
+		height: 520px;
+		transition: transform 0.6s ease;
+		transform-style: preserve-3d;
+	}
+
+	.padlx-locations .padlx-location__front,
+	.padlx-locations .padlx-location__back {
+		position: absolute;
+		inset: 0;
+		backface-visibility: hidden;
+		border-radius: var(--radius-md);
+	}
+
+	.padlx-locations .padlx-location--turns .padlx-location__front {
+		border-radius: var(--radius-md);
+	}
+
+	.padlx-locations .padlx-location__front {
+		min-height: 0;
+	}
+
+	.padlx-locations .padlx-location__back {
+		overflow-y: auto;
+		transform: rotateY(180deg);
+	}
+
+	.padlx-locations .padlx-location--turns:hover .padlx-location__card,
+	.padlx-locations .padlx-location--turns:focus-within .padlx-location__card {
+		transform: rotateY(180deg);
+	}
+}
+
+@media (min-width: 1025px) and (hover: hover) and (prefers-reduced-motion: reduce) {
+	.padlx-locations .padlx-location__card {
+		transition: none;
+	}
+}
+
+@media (max-width: 1024px) {
+	.padlx-locations .padlx-locations__cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-locations .padlx-locations__inner {
+		gap: var(--space-8);
+	}
+
+	.padlx-locations .padlx-locations__cards {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-4);
+	}
+
+	.padlx-locations .padlx-location__front {
+		min-height: 340px;
+		padding: var(--space-6);
+	}
+
+	.padlx-locations .padlx-location__back {
+		padding: var(--space-6);
+	}
+}

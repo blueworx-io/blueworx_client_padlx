@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.15.0
+
+- A new Home page, built from locked page sections: hero, centres that turn over to show hours and prices, Premier (coming soon), XPass and Family passes, FAQs and a newsletter sign-up.
+- Newsletter sign-ups go to the Klaviyo list set on the section. Until a list is set, each sign-up is emailed to the team.
+- The sign-up page now sells XPass and Family passes, peak or off-peak, with Premier shown as coming soon. The founding wording and the waiting list are gone. Set each pass's checkout link under Users → Founding Members; until then people are asked to email.
+- The welcome page greets people for the pass they bought, without the founding wording or the three phases. Its WhatsApp button goes to the main PADLX community.
+
 ## 1.14.0
 
 - New Coaching and Ways to play pages, built from locked page sections instead of Elementor. Start one from Pages → Add New and pick it under "PadlX pages".

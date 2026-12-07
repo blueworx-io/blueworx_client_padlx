@@ -1,0 +1,19 @@
+/* Photo band: one photo, edge to edge, in the design's wide shape. */
+
+.padlx-image-band {
+	padding: 0;
+	background: var(--color-dark-raised);
+}
+
+.padlx-image-band .padlx-image-band__photo {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1440 / 664;
+	object-fit: cover;
+}
+
+@media (max-width: 640px) {
+	.padlx-image-band .padlx-image-band__photo {
+		aspect-ratio: 4 / 3;
+	}
+}

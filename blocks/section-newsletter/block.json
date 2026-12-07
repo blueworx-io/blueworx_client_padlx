@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "padlx/section-newsletter",
+	"title": "Newsletter section",
+	"category": "design",
+	"icon": "email-alt",
+	"description": "A heading and line, a first name and email sign-up that adds people to a Klaviyo list, then a row of buttons.",
+	"keywords": [ "newsletter", "klaviyo", "sign up", "email", "section" ],
+	"textdomain": "blueworx-client-padlx",
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"anchor": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"text": { "type": "string", "default": "" },
+		"listId": { "type": "string", "default": "" },
+		"submitLabel": { "type": "string", "default": "" },
+		"thanks": { "type": "string", "default": "" },
+		"links": { "type": "array", "default": [] }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "full" ],
+		"color": false,
+		"typography": false,
+		"spacing": false,
+		"multiple": false
+	},
+	"editorScript": "file:./edit.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

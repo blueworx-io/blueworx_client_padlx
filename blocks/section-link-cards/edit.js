@@ -18,6 +18,7 @@
 				'div',
 				{ className: 'padlx-section__inner' },
 				p.text( props, 'heading', { tag: 'h2', className: 'padlx-h2', placeholder: __( 'Heading', D ) } ),
+				p.text( props, 'text', { className: 'padlx-lede', placeholder: __( 'A line under the heading (optional)', D ) } ),
 				el(
 					'ul',
 					{ className: 'padlx-link-cards__cards' },

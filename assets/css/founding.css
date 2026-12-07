@@ -1086,3 +1086,56 @@ body.bwpx-body {
 		flex-wrap: wrap;
 	}
 }
+
+/* Membership sign-up: Premier (coming soon) beside the passes, peak or off-peak, and the summary for the pass chosen. */
+
+.bwpx .bwpx-plans--three {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bwpx .bwpx-plan--soon {
+	cursor: default;
+}
+
+.bwpx .bwpx-plan--soon .bwpx-plan__box {
+	border-style: dashed;
+	background: transparent;
+}
+
+.bwpx .bwpx-cards--two {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.bwpx .bwpx-terms a {
+	color: inherit;
+}
+
+.bwpx .bwpx-sumpass {
+	display: none;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.bwpx:has(#bwpx-membership-xpass:checked):has(#bwpx-times-peak:checked) .bwpx-sumpass--xpass-peak,
+.bwpx:has(#bwpx-membership-xpass:checked):has(#bwpx-times-off-peak:checked) .bwpx-sumpass--xpass-off-peak,
+.bwpx:has(#bwpx-membership-family:checked):has(#bwpx-times-peak:checked) .bwpx-sumpass--family-peak,
+.bwpx:has(#bwpx-membership-family:checked):has(#bwpx-times-off-peak:checked) .bwpx-sumpass--family-off-peak {
+	display: flex;
+}
+
+.bwpx .bwpx-sumpass .bwpx-sumplan {
+	padding: 15px;
+	border: 2px solid var(--c-highlight);
+}
+
+@media (max-width: 760px) {
+	.bwpx .bwpx-plans--three {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 420px) {
+	.bwpx .bwpx-cards--two {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

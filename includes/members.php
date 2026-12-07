@@ -14,6 +14,11 @@ const META_DATE     = 'bwpx_founding_date';
 const META_WELCOMED = 'bwpx_founding_welcomed';
 const META_NUMBER   = 'bwpx_member_number';
 
+// Pass buyers (XPass, Family), kept apart from the founding members.
+const META_JOIN_ANSWERS = 'bwpx_join';
+const META_JOIN_CHOICE  = 'bwpx_join_choice';
+const META_JOIN_DATE    = 'bwpx_join_date';
+
 function format_number( $number ) {
 	return 'No. ' . str_pad( (string) absint( $number ), 3, '0', STR_PAD_LEFT );
 }
@@ -46,9 +51,49 @@ function is_founding_member( $user_id ) {
 }
 
 /**
- * Finds the account for the sign-up email, or creates one, then saves the answers to it.
+ * Whether someone has filled in the sign-up form for a pass.
+ */
+function is_joiner( $user_id ) {
+	return (bool) get_user_meta( $user_id, META_JOIN_DATE, true );
+}
+
+/**
+ * Saves a pass sign-up to the account for its email, making the account if there is none.
+ *
+ * @return int|\WP_Error
+ */
+function save_join( array $values ) {
+	$user_id = member_account( $values );
+	if ( is_wp_error( $user_id ) ) {
+		return $user_id;
+	}
+	update_user_meta( $user_id, META_JOIN_ANSWERS, $values );
+	update_user_meta( $user_id, META_JOIN_CHOICE, $values['membership'] . '-' . $values['times'] );
+	update_user_meta( $user_id, META_JOIN_DATE, time() );
+	return $user_id;
+}
+
+/**
+ * Finds the account for the sign-up email, or creates one, then saves the founding answers to it.
  */
 function save_member( array $values ) {
+	$user_id = member_account( $values );
+	if ( is_wp_error( $user_id ) ) {
+		return $user_id;
+	}
+	update_user_meta( $user_id, META_ANSWERS, $values );
+	update_user_meta( $user_id, META_PLAN, $values['plan'] );
+	update_user_meta( $user_id, META_DATE, time() );
+	assign_number_from_list( $user_id, strtolower( $values['email'] ) );
+	return $user_id;
+}
+
+/**
+ * The account for the sign-up email, made if there is none.
+ *
+ * @return int|\WP_Error
+ */
+function member_account( array $values ) {
 	$email = strtolower( $values['email'] );
 	$user  = get_user_by( 'email', $email );
 
@@ -76,11 +121,6 @@ function save_member( array $values ) {
 			return $user_id;
 		}
 	}
-
-	update_user_meta( $user_id, META_ANSWERS, $values );
-	update_user_meta( $user_id, META_PLAN, $values['plan'] );
-	update_user_meta( $user_id, META_DATE, time() );
-	assign_number_from_list( $user_id, $email );
 	return $user_id;
 }
 
@@ -91,10 +131,19 @@ function answer_lines( array $values ) {
 	$lines = array();
 	foreach ( fields() as $key => $field ) {
 		$value = $values[ $key ] ?? '';
-		if ( 'plan' === $key ) {
-			$value = plan_label( $value );
+		if ( 'membership' === $key || 'times' === $key ) {
+			// Founding sign-ups were never asked these.
+			if ( '' === $value ) {
+				continue;
+			}
+			$names = 'membership' === $key ? wp_list_pluck( passes(), 'name' ) : wp_list_pluck( pass_times(), 0 );
+			$value = $names[ $value ] ?? $value;
 		}
 		$lines[ $field['label'] ] = '' === $value ? '—' : $value;
+	}
+	// Founding sign-ups chose a payment plan, which the form no longer asks.
+	if ( isset( $values['plan'] ) ) {
+		$lines['Payment plan'] = plan_label( $values['plan'] );
 	}
 	return $lines;
 }
@@ -171,6 +220,25 @@ function render_profile_section( $user ) {
 }
 add_action( 'show_user_profile', __NAMESPACE__ . '\render_profile_section' );
 add_action( 'edit_user_profile', __NAMESPACE__ . '\render_profile_section' );
+
+// "Sign-up" section on the profile of anyone who filled in the form for a pass.
+function render_join_section( $user ) {
+	if ( ! current_user_can( 'list_users' ) || ! is_joiner( $user->ID ) ) {
+		return;
+	}
+	$values = get_user_meta( $user->ID, META_JOIN_ANSWERS, true );
+	?>
+	<h2><?php esc_html_e( 'Sign-up', 'blueworx-client-padlx' ); ?></h2>
+	<table class="form-table" role="presentation"><tbody>
+		<tr><th><?php esc_html_e( 'Signed up', 'blueworx-client-padlx' ); ?></th><td><?php echo esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) get_user_meta( $user->ID, META_JOIN_DATE, true ) ) ); ?></td></tr>
+		<?php foreach ( answer_lines( is_array( $values ) ? $values : array() ) as $label => $value ) : ?>
+			<tr><th><?php echo esc_html( $label ); ?></th><td><?php echo nl2br( esc_html( $value ) ); ?></td></tr>
+		<?php endforeach; ?>
+	</tbody></table>
+	<?php
+}
+add_action( 'show_user_profile', __NAMESPACE__ . '\render_join_section' );
+add_action( 'edit_user_profile', __NAMESPACE__ . '\render_join_section' );
 
 // "Founding member" column and filter on the Users list.
 add_filter(

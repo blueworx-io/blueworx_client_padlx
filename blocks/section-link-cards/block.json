@@ -12,6 +12,7 @@
 		"align": { "type": "string", "default": "full" },
 		"anchor": { "type": "string", "default": "" },
 		"heading": { "type": "string", "default": "" },
+		"text": { "type": "string", "default": "" },
 		"cards": { "type": "array", "default": [] }
 	},
 	"supports": {

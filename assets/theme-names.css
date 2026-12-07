@@ -28,6 +28,9 @@
 	--color-tone-olive: #647042;
 	--color-tone-navy: #1f2f50;
 
+	/* The flat shade over the homepage hero photo: the theme's "overlay". */
+	--overlay: rgba(20, 15, 13, 0.42);
+
 	/* Not yet in Figma: the shading laid over photos so words on them stay readable. */
 	--color-shade-strong: rgba(0, 0, 0, 0.78);
 	--color-shade: rgba(0, 0, 0, 0.25);

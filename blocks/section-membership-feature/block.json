@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "padlx/section-membership-feature",
+	"title": "Membership feature section",
+	"category": "design",
+	"icon": "id-alt",
+	"description": "One membership: a photo with its price on the left, then its name, what is included and two buttons.",
+	"keywords": [ "membership", "premier", "pricing", "section" ],
+	"textdomain": "blueworx-client-padlx",
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"anchor": { "type": "string", "default": "" },
+		"priceTitle": { "type": "string", "default": "" },
+		"priceNote": { "type": "string", "default": "" },
+		"photoNote": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"text": { "type": "string", "default": "" },
+		"listHeading": { "type": "string", "default": "" },
+		"features": { "type": "array", "default": [] },
+		"moreLabel": { "type": "string", "default": "" },
+		"moreFeatures": { "type": "array", "default": [] },
+		"buttonLabel": { "type": "string", "default": "" },
+		"buttonUrl": { "type": "string", "default": "" },
+		"buttonTwoLabel": { "type": "string", "default": "" },
+		"buttonTwoUrl": { "type": "string", "default": "" },
+		"imageId": { "type": "number", "default": 0 },
+		"imageUrl": { "type": "string", "default": "" },
+		"imageAlt": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "full" ],
+		"color": false,
+		"typography": false,
+		"spacing": false
+	},
+	"editorScript": "file:./edit.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

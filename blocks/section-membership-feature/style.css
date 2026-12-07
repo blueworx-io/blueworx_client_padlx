@@ -1,0 +1,155 @@
+/* Membership feature: the photo with its price on the left, the membership on the right. Stacks on smaller screens. */
+
+.padlx-membership-feature .padlx-membership-feature__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+	align-items: center;
+	gap: var(--space-16);
+}
+
+.padlx-membership-feature .padlx-membership-feature__media {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: var(--space-6);
+	min-height: 700px;
+	padding: var(--space-8);
+	overflow: hidden;
+	border-radius: var(--radius-md);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+	isolation: isolate;
+}
+
+.padlx-membership-feature .padlx-membership-feature__photo {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+/* The fade towards the foot of the photo, under the small print. */
+.padlx-membership-feature .padlx-membership-feature__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(180deg, transparent 0%, var(--color-shade-faint) 55%, var(--color-shade-strong) 100%);
+}
+
+.padlx-membership-feature .padlx-membership-feature__price {
+	display: flex;
+	flex-direction: column;
+	align-self: flex-start;
+	gap: var(--space-2);
+	padding: 20px;
+	border: 1px solid var(--color-on-primary);
+	border-radius: var(--radius-sm);
+	background: var(--color-primary);
+}
+
+.padlx-membership-feature .padlx-membership-feature__note {
+	max-width: 420px;
+}
+
+.padlx-membership-feature .padlx-membership-feature__words {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-4);
+}
+
+.padlx-membership-feature .padlx-membership-feature__words .padlx-h3 {
+	margin-top: var(--space-4);
+}
+
+.padlx-membership-feature .padlx-membership-feature__list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.padlx-membership-feature .padlx-membership-feature__list li {
+	position: relative;
+	margin: 0;
+	padding-left: 30px;
+}
+
+/* The round tick before each line. */
+.padlx-membership-feature .padlx-membership-feature__list li::before {
+	content: "\2713";
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	border-radius: var(--radius-full);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+	font-size: var(--text-caption);
+	line-height: 1;
+}
+
+.padlx-membership-feature .padlx-membership-feature__more {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+.padlx-membership-feature .padlx-membership-feature__more summary {
+	cursor: pointer;
+	list-style: none;
+}
+
+.padlx-membership-feature .padlx-membership-feature__more summary::-webkit-details-marker {
+	display: none;
+}
+
+.padlx-membership-feature .padlx-membership-feature__more summary::after {
+	content: " +";
+}
+
+.padlx-membership-feature .padlx-membership-feature__more[open] summary::after {
+	content: " \2212";
+}
+
+.padlx-membership-feature .padlx-membership-feature__more[open] summary {
+	margin-bottom: var(--space-3);
+}
+
+.padlx-membership-feature .padlx-membership-feature__more summary:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+.padlx-membership-feature .padlx-buttons {
+	margin-top: var(--space-4);
+}
+
+@media (max-width: 1024px) {
+	.padlx-membership-feature .padlx-membership-feature__inner {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-8);
+	}
+
+	.padlx-membership-feature .padlx-membership-feature__media {
+		min-height: 520px;
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-membership-feature .padlx-membership-feature__media {
+		min-height: 440px;
+		padding: var(--space-6);
+	}
+}

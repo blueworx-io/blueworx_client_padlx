@@ -36,6 +36,15 @@ class Blocks {
 		'section-faq',
 		'section-cta-band',
 		'section-link-cards',
+		'section-brand-hero',
+		'section-intro-split',
+		'section-image-band',
+		'section-benefit-cards',
+		'section-locations',
+		'section-membership-feature',
+		'section-pass-cards',
+		'section-photo-strip',
+		'section-newsletter',
 	);
 
 	/**
@@ -167,6 +176,10 @@ class Blocks {
 	 */
 	public static function layouts() {
 		return array(
+			'home'         => array(
+				'label' => __( 'Home page', 'blueworx-client-padlx' ),
+				'title' => __( 'Home', 'blueworx-client-padlx' ),
+			),
 			'coaching'     => array(
 				'label' => __( 'Coaching page', 'blueworx-client-padlx' ),
 				'title' => __( 'Coaching', 'blueworx-client-padlx' ),

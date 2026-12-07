@@ -33,6 +33,17 @@ add_filter( 'pre_wp_mail', function ( $pre, $atts ) {
 	update_option( 'bwpx_test_mail', $mail, false );
 	return true;
 }, 10, 2 );
+
+// A stand-in for the BlueWorx theme's Klaviyo connection, when the test switches it on.
+// Keeps each sign-up it is handed instead of sending it.
+if ( get_option( 'bwpx_test_klaviyo' ) && ! function_exists( 'blueworx_klaviyo_subscribe' ) ) {
+	function blueworx_klaviyo_subscribe( $email, $list_id, $args = array() ) {
+		$kept   = get_option( 'bwpx_test_klaviyo_calls', array() );
+		$kept[] = array( 'email' => $email, 'list' => $list_id, 'args' => $args );
+		update_option( 'bwpx_test_klaviyo_calls', $kept, false );
+		return true;
+	}
+}
 `;
 
 module.exports = async () => {

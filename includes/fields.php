@@ -72,13 +72,78 @@ function fields() {
 			'required' => true,
 			'options'  => array( 'Coffee', 'Smoothie or juice', 'Kombucha', 'Soft drink', 'Cold beer', 'Wine or spritz', 'Water, thanks', 'Other' ),
 		),
-		'plan'            => array(
-			'label'    => 'Payment plan',
+		'membership'      => array(
+			'label'    => 'Membership',
 			'type'     => 'choice',
 			'required' => true,
-			'options'  => array( 'annual', 'monthly' ),
+			'options'  => array_keys( passes() ),
+		),
+		'times'           => array(
+			'label'    => 'Peak or off-peak',
+			'type'     => 'choice',
+			'required' => true,
+			'options'  => array_keys( pass_times() ),
 		),
 	);
+}
+
+/**
+ * What can be bought on the sign-up page, with the words and prices it shows. Premier is not
+ * here: it is shown as coming soon until its prices are set.
+ */
+function passes() {
+	return array(
+		'xpass'  => array(
+			'name'   => 'XPass',
+			'blurb'  => 'Buy 10 one-hour court slots, get 12. Peak $1,000 or off-peak $800. Use them at Burleigh Heads, and at Arundel once it opens.',
+			'hours'  => 12,
+			'rows'   => array(
+				'Valid at' => 'Burleigh Heads & Arundel (once open)',
+				'Expires'  => '12 months after purchase',
+			),
+			'note'   => 'No refunds. Transferable. Book up to 7 days in advance.',
+			'prices' => array(
+				'peak'     => array( '$1,000', 'normally $1,200' ),
+				'off-peak' => array( '$800', 'normally $960' ),
+			),
+		),
+		'family' => array(
+			'name'   => 'Family',
+			'blurb'  => 'Buy 5 hours of family court time, get 6. Peak $500 or off-peak $400.',
+			'hours'  => 6,
+			'rows'   => array(
+				'Valid at' => 'Burleigh Heads',
+				'Term'     => '[Fixed period TBC]',
+			),
+			'note'   => '[Family terms placeholder: who’s included, booking period, term, cancellations.]',
+			'prices' => array(
+				'peak'     => array( '$500', 'pay for 5' ),
+				'off-peak' => array( '$400', 'pay for 5' ),
+			),
+		),
+	);
+}
+
+/**
+ * Peak and off-peak: their names and when they apply.
+ */
+function pass_times() {
+	return array(
+		'peak'     => array( 'Peak', 'Weekdays 6am – 9am and 4pm – 10pm. Weekends and public holidays 9am – 10pm.' ),
+		'off-peak' => array( 'Off-peak', 'Every other time: weekdays 5am – 6am and 9am – 4pm, weekend and public holiday mornings 5am – 9am.' ),
+	);
+}
+
+/**
+ * A pass and its times as one name, e.g. "XPass · Off-peak", or '' when either is unknown.
+ */
+function pass_label( $membership, $times ) {
+	$passes = passes();
+	$all    = pass_times();
+	if ( ! isset( $passes[ $membership ], $all[ $times ] ) ) {
+		return '';
+	}
+	return $passes[ $membership ]['name'] . ' · ' . $all[ $times ][0];
 }
 
 function plan_label( $plan ) {

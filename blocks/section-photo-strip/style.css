@@ -1,0 +1,48 @@
+/* Photo strip: photos sharing one row on a dark band. On phones the row scrolls sideways. */
+
+.padlx-photo-strip {
+	padding: 28px;
+	background: var(--color-dark-raised);
+}
+
+.padlx-photo-strip .padlx-photo-strip__row {
+	display: flex;
+	gap: var(--space-4);
+}
+
+.padlx-photo-strip .padlx-photo-strip__row:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+.padlx-photo-strip .padlx-photo-strip__photo {
+	flex: 1 1 0;
+	min-width: 0;
+	height: 368px;
+	object-fit: cover;
+}
+
+@media (max-width: 1024px) {
+	.padlx-photo-strip .padlx-photo-strip__photo {
+		height: 260px;
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-photo-strip {
+		padding: var(--space-4) 0;
+	}
+
+	.padlx-photo-strip .padlx-photo-strip__row {
+		padding: 0 var(--space-4);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding: 0 var(--space-4);
+	}
+
+	.padlx-photo-strip .padlx-photo-strip__photo {
+		flex: 0 0 75%;
+		height: 280px;
+		scroll-snap-align: start;
+	}
+}

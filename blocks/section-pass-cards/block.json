@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "padlx/section-pass-cards",
+	"title": "Pass cards section",
+	"category": "design",
+	"icon": "tickets-alt",
+	"description": "An intro on the left and up to three price cards on the right, for packs such as XPass and Family.",
+	"keywords": [ "xpass", "family", "pass", "pricing", "section" ],
+	"textdomain": "blueworx-client-padlx",
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"anchor": { "type": "string", "default": "" },
+		"tone": { "type": "string", "default": "surface", "enum": ["bg", "surface"] },
+		"eyebrow": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"text": { "type": "string", "default": "" },
+		"note": { "type": "string", "default": "" },
+		"cards": { "type": "array", "default": [] }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "full" ],
+		"color": false,
+		"typography": false,
+		"spacing": false
+	},
+	"editorScript": "file:./edit.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}
