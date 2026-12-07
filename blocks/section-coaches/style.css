@@ -1,0 +1,155 @@
+/* Coaches: one card per coach, the brand panel on the left and their details on the right. */
+
+.padlx-coaches .padlx-section__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+.padlx-coaches .padlx-coaches__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--space-6);
+	margin-bottom: var(--space-6);
+}
+
+.padlx-coaches .padlx-coach {
+	display: grid;
+	grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+	overflow: hidden;
+	border-radius: var(--radius-md);
+	background: var(--color-surface);
+}
+
+.padlx-coaches .padlx-coach__visual {
+	position: relative;
+	min-height: 460px;
+	overflow: hidden;
+	background: var(--color-primary);
+	color: var(--color-on-photo);
+}
+
+.padlx-coaches .padlx-coach__wave {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: center;
+}
+
+.padlx-coaches .padlx-coach__logo {
+	position: absolute;
+	top: 36px;
+	left: var(--space-8);
+	width: 170px;
+	height: auto;
+}
+
+.padlx-coaches .padlx-coach__label {
+	position: absolute;
+	top: 40px;
+	right: var(--space-8);
+}
+
+.padlx-coaches .padlx-coach__quote {
+	position: absolute;
+	top: 176px;
+	left: var(--space-8);
+	z-index: 1;
+	width: 240px;
+	text-transform: uppercase;
+}
+
+.padlx-coaches .padlx-coach__photo {
+	position: absolute;
+	right: var(--space-8);
+	bottom: 0;
+	width: 46%;
+	height: 85%;
+	object-fit: contain;
+	object-position: bottom center;
+}
+
+.padlx-coaches .padlx-coach__info {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: var(--space-3);
+	padding: 40px var(--space-12);
+}
+
+.padlx-coaches .padlx-coach__role,
+.padlx-coaches .padlx-coach__facts dt {
+	color: var(--color-border-strong);
+}
+
+.padlx-coaches .padlx-coach__name {
+	padding-bottom: var(--space-3);
+	border-bottom: 1px solid var(--color-border-strong);
+	text-transform: uppercase;
+}
+
+.padlx-coaches .padlx-coach__facts {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-4);
+	margin: 0;
+	padding-top: var(--space-2);
+}
+
+.padlx-coaches .padlx-coach__facts dd {
+	margin: var(--space-1) 0 0;
+}
+
+@media (max-width: 1024px) {
+	.padlx-coaches .padlx-coach {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.padlx-coaches .padlx-coach__info {
+		padding: var(--space-8);
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-coaches .padlx-coaches__head {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.padlx-coaches .padlx-coach__visual {
+		min-height: 380px;
+	}
+
+	.padlx-coaches .padlx-coach__logo {
+		left: var(--space-6);
+		width: 120px;
+	}
+
+	.padlx-coaches .padlx-coach__label {
+		display: none;
+	}
+
+	.padlx-coaches .padlx-coach__quote {
+		top: 96px;
+		left: var(--space-6);
+		width: 45%;
+		font-size: var(--text-intro);
+	}
+
+	.padlx-coaches .padlx-coach__photo {
+		right: 0;
+		width: 55%;
+	}
+
+	.padlx-coaches .padlx-coach__info {
+		padding: var(--space-6);
+	}
+
+	.padlx-coaches .padlx-coach__facts {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

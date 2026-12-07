@@ -1,0 +1,54 @@
+/* Page hero: a full-width photo, shaded from the left so the words stay readable. */
+
+.padlx-page-hero.padlx-section {
+	display: flex;
+	align-items: flex-end;
+	min-height: 640px;
+	padding-top: 160px;
+	padding-bottom: var(--space-24);
+	overflow: hidden;
+	background: var(--color-dark-raised);
+	color: var(--color-on-photo);
+}
+
+.padlx-page-hero .padlx-page-hero__photo {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+.padlx-page-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(90deg, var(--color-shade-strong) 0%, var(--color-shade) 65%, var(--color-shade-faint) 100%);
+	pointer-events: none;
+}
+
+.padlx-page-hero .padlx-page-hero__inner {
+	z-index: 2;
+	width: 100%;
+}
+
+.padlx-page-hero .padlx-page-hero__content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+	max-width: 640px;
+}
+
+@media (max-width: 640px) {
+	.padlx-page-hero.padlx-section {
+		min-height: 560px;
+		padding-top: 128px;
+		padding-bottom: var(--space-12);
+	}
+
+	.padlx-page-hero::before {
+		background: linear-gradient(0deg, var(--color-shade-strong) 0%, var(--color-shade) 70%, var(--color-shade-faint) 100%);
+	}
+}

@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "padlx/section-cta-band",
+	"title": "CTA band section",
+	"category": "design",
+	"icon": "megaphone",
+	"description": "A coloured band with the brand wave, a big heading, a line of text and two buttons.",
+	"keywords": [ "call to action", "band", "section" ],
+	"textdomain": "blueworx-client-padlx",
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"anchor": { "type": "string", "default": "" },
+		"tone": { "type": "string", "enum": [ "terracotta", "olive", "navy", "charcoal" ], "default": "terracotta" },
+		"heading": { "type": "string", "default": "" },
+		"text": { "type": "string", "default": "" },
+		"buttonLabel": { "type": "string", "default": "" },
+		"buttonUrl": { "type": "string", "default": "" },
+		"buttonTwoLabel": { "type": "string", "default": "" },
+		"buttonTwoUrl": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "full" ],
+		"color": false,
+		"typography": false,
+		"spacing": false
+	},
+	"editorScript": "file:./edit.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

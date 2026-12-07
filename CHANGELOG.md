@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.14.0
+
+- New Coaching and Ways to play pages, built from locked page sections instead of Elementor. Start one from Pages → Add New and pick it under "PadlX pages".
+- A register-interest form for coaching. Each enquiry is emailed to the coach, listed under Users → Founding Members, and the person gets a thank-you email.
+
 ## 1.13.0
 
 - When all 150 founding spots are taken, the Founding Membership page becomes a waitlist sign-up. Each sign-up is emailed to the team and listed under Users → Founding Members.

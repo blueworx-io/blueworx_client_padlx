@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "padlx/section-faq",
+	"title": "FAQ section",
+	"category": "design",
+	"icon": "editor-help",
+	"description": "A heading and a line beside a list of questions that open to show their answers.",
+	"keywords": [ "faq", "questions", "section" ],
+	"textdomain": "blueworx-client-padlx",
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"anchor": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"lede": { "type": "string", "default": "" },
+		"items": { "type": "array", "default": [] }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "full" ],
+		"color": false,
+		"typography": false,
+		"spacing": false
+	},
+	"editorScript": "file:./edit.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

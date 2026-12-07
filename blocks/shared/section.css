@@ -1,0 +1,220 @@
+/*
+ * What every PadlX section shares: the page edges, the heading and text styles, buttons, tags and
+ * arrow links. Loaded ahead of each section's own stylesheet. Only the theme's names are used here
+ * (assets/theme-names.css until the site is on the BlueWorx theme).
+ */
+
+.padlx-section {
+	box-sizing: border-box;
+	position: relative;
+	margin-block: 0;
+	padding: var(--section-space) var(--gutter);
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--text-body);
+	line-height: 1.5;
+}
+
+.padlx-section *,
+.padlx-section *::before,
+.padlx-section *::after {
+	box-sizing: border-box;
+}
+
+.padlx-section__inner {
+	position: relative;
+	max-width: var(--width-page);
+	margin: 0 auto;
+}
+
+/* Text styles, named after the Figma text styles. */
+.padlx-section .padlx-display,
+.padlx-section .padlx-h1,
+.padlx-section .padlx-h2,
+.padlx-section .padlx-h3 {
+	margin: 0;
+	font-family: var(--font-heading);
+	font-weight: 400;
+	letter-spacing: 0;
+	color: inherit;
+	text-transform: none;
+}
+
+.padlx-section .padlx-display {
+	font-size: var(--text-display);
+	line-height: 1.05;
+}
+
+.padlx-section .padlx-h1 {
+	font-size: var(--text-h1);
+	line-height: 1.1;
+}
+
+.padlx-section .padlx-h2 {
+	font-size: var(--text-h2);
+	line-height: 1.15;
+}
+
+.padlx-section .padlx-h3 {
+	font-size: var(--text-h3);
+	line-height: 1.25;
+}
+
+.padlx-section .padlx-body,
+.padlx-section .padlx-small,
+.padlx-section .padlx-intro {
+	margin: 0;
+	font-family: var(--font-body);
+	font-weight: 400;
+}
+
+.padlx-section .padlx-body {
+	font-size: var(--text-body);
+	line-height: 1.5;
+}
+
+.padlx-section .padlx-intro {
+	font-size: var(--text-intro);
+	line-height: 1.5;
+}
+
+.padlx-section .padlx-small {
+	font-size: var(--text-small);
+	line-height: 1.45;
+}
+
+.padlx-section .padlx-lede {
+	margin: 0;
+	font-family: var(--font-lede);
+	font-style: italic;
+	font-weight: 400;
+	font-size: var(--text-lead);
+	line-height: 1.4;
+}
+
+.padlx-section .padlx-muted {
+	color: var(--color-text-muted);
+}
+
+.padlx-section .padlx-eyebrow {
+	margin: 0;
+	font-family: var(--font-heading);
+	font-weight: 400;
+	font-size: var(--text-small);
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* A small rounded label, as on photos ("NOW OPEN"). */
+.padlx-section .padlx-tag {
+	display: inline-flex;
+	align-self: flex-start;
+	margin: 0;
+	padding: var(--space-1) var(--space-3);
+	border-radius: var(--radius-full);
+	background: var(--color-border-strong);
+	color: var(--color-on-primary);
+	font-family: var(--font-heading);
+	font-size: var(--text-caption);
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* Buttons: Primary is a brown fill, Secondary a brown outline, On photo a cream fill. */
+.padlx-section .padlx-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-4);
+	margin: 0;
+}
+
+.padlx-section .padlx-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--space-3) var(--space-6);
+	border: 1px solid var(--color-primary);
+	border-radius: var(--radius-md);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+	font-family: var(--font-heading);
+	font-weight: 400;
+	font-size: var(--text-small);
+	line-height: 1;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: opacity 0.15s ease;
+}
+
+.padlx-section .padlx-button:hover,
+.padlx-section .padlx-button:focus-visible {
+	opacity: 0.88;
+}
+
+.padlx-section .padlx-button:focus-visible,
+.padlx-section .padlx-arrow-link:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+.padlx-section .padlx-button--outline {
+	background: transparent;
+	color: var(--color-text);
+}
+
+.padlx-section .padlx-button--light {
+	border-color: var(--color-on-primary);
+	background: var(--color-on-primary);
+	color: var(--color-text);
+}
+
+/* "BOOK ON PLAYTOMIC →" links on cards. */
+.padlx-section .padlx-arrow-link {
+	display: inline-flex;
+	gap: var(--space-3);
+	color: inherit;
+	font-family: var(--font-heading);
+	font-size: var(--text-small);
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
+.padlx-section .padlx-arrow-link::after {
+	content: "\2192";
+	transition: transform 0.15s ease;
+}
+
+.padlx-section .padlx-arrow-link:hover::after {
+	transform: translateX(3px);
+}
+
+.padlx-section img {
+	display: block;
+	max-width: 100%;
+}
+
+/* Words for screen readers only. */
+.padlx-section .padlx-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+	.padlx-section .padlx-buttons {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}

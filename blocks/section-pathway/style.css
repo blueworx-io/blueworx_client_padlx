@@ -1,0 +1,73 @@
+/* Pathway: dark band, three numbered levels with a rule above each, and an outlined note. */
+
+.padlx-pathway.padlx-section {
+	background: var(--color-dark-raised);
+	color: var(--color-on-primary);
+}
+
+.padlx-pathway .padlx-section__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-12);
+}
+
+.padlx-pathway .padlx-pathway__intro {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+.padlx-pathway .padlx-pathway__eyebrow,
+.padlx-pathway .padlx-pathway__number {
+	color: var(--color-accent);
+}
+
+.padlx-pathway .padlx-pathway__text {
+	max-width: 640px;
+}
+
+.padlx-pathway .padlx-pathway__steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-8);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.padlx-pathway .padlx-pathway__step {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	margin: 0;
+	padding-top: var(--space-6);
+	border-top: 1px solid var(--color-on-primary);
+}
+
+.padlx-pathway .padlx-pathway__note {
+	display: flex;
+	align-items: center;
+	gap: var(--space-6);
+	padding: var(--space-6) var(--space-8);
+	border: 1px solid var(--color-on-primary);
+	border-radius: var(--radius-md);
+}
+
+.padlx-pathway .padlx-pathway__note .padlx-body {
+	flex: 1 1 auto;
+}
+
+@media (max-width: 1024px) {
+	.padlx-pathway .padlx-pathway__steps {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-6);
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-pathway .padlx-pathway__note {
+		flex-direction: column;
+		align-items: stretch;
+		padding: var(--space-6);
+	}
+}

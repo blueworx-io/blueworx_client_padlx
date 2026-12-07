@@ -52,4 +52,4 @@ function readMail() {
   return JSON.parse(wpPhp("echo wp_json_encode( array_values( get_option('bwpx_test_mail', array()) ) );"));
 }
 
-module.exports = { setSpots, setClosed, ensureSignupPage, clearWaitlist, readWaitlist, readMail };
+module.exports = { wpPhp, setSpots, setClosed, ensureSignupPage, clearWaitlist, readWaitlist, readMail };
