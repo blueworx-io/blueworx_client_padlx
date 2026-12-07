@@ -14,8 +14,8 @@ const COOKIE           = 'bwpx_fm';
 
 function templates() {
 	return array(
-		TEMPLATE_SIGNUP  => __( 'PadlX – Founding member sign-up', 'blueworx-client-padlx' ),
-		TEMPLATE_WELCOME => __( 'PadlX – Founding member welcome', 'blueworx-client-padlx' ),
+		TEMPLATE_SIGNUP  => __( 'PadlX – Membership sign-up', 'blueworx-client-padlx' ),
+		TEMPLATE_WELCOME => __( 'PadlX – Membership welcome', 'blueworx-client-padlx' ),
 	);
 }
 
@@ -77,7 +77,7 @@ add_filter(
 	function ( $template ) {
 		$slug = current_template();
 		if ( TEMPLATE_SIGNUP === $slug ) {
-			return DIR . ( waitlist_showing() ? 'templates/waitlist.php' : 'templates/signup.php' );
+			return DIR . 'templates/signup.php';
 		}
 		if ( TEMPLATE_WELCOME === $slug ) {
 			return DIR . 'templates/welcome.php';
@@ -173,7 +173,7 @@ function member_from_cookie() {
 		return 0;
 	}
 	$id = absint( $parts[0] );
-	if ( ! $id || ! hash_equals( wp_hash( 'bwpx_fm_' . $id ), $parts[1] ) || ! is_founding_member( $id ) ) {
+	if ( ! $id || ! hash_equals( wp_hash( 'bwpx_fm_' . $id ), $parts[1] ) || ! ( is_founding_member( $id ) || is_joiner( $id ) ) ) {
 		return 0;
 	}
 	return $id;
@@ -184,7 +184,7 @@ function member_from_cookie() {
  */
 function welcome_member() {
 	$id = member_from_cookie();
-	if ( ! $id && is_user_logged_in() && is_founding_member( get_current_user_id() ) ) {
+	if ( ! $id && is_user_logged_in() && ( is_founding_member( get_current_user_id() ) || is_joiner( get_current_user_id() ) ) ) {
 		$id = get_current_user_id();
 	}
 	return $id ? get_userdata( $id ) : false;
@@ -201,7 +201,9 @@ add_action(
 		$user_id  = member_from_cookie();
 		$welcome  = page_url( 'welcome' );
 		$pages    = get_option( PAGES_OPTION, array() );
-		if ( ! $user_id || ! $welcome || get_user_meta( $user_id, META_WELCOMED, true ) || 'publish' !== get_post_status( $pages['welcome'] ?? 0 ) ) {
+		// Welcomed once per sign-up: a founding member who later buys a pass is welcomed again.
+		$signed_up = max( (int) get_user_meta( $user_id, META_DATE, true ), (int) get_user_meta( $user_id, META_JOIN_DATE, true ) );
+		if ( ! $user_id || ! $welcome || (int) get_user_meta( $user_id, META_WELCOMED, true ) >= $signed_up || 'publish' !== get_post_status( $pages['welcome'] ?? 0 ) ) {
 			return;
 		}
 

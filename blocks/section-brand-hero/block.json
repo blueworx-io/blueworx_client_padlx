@@ -1,0 +1,34 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "padlx/section-brand-hero",
+	"title": "Brand hero section",
+	"category": "design",
+	"icon": "cover-image",
+	"description": "The homepage hero: a full photo with the PadlX logo, the page heading, a short line and two buttons.",
+	"keywords": [ "hero", "home", "banner", "section" ],
+	"textdomain": "blueworx-client-padlx",
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"anchor": { "type": "string", "default": "" },
+		"heading": { "type": "string", "default": "" },
+		"tag": { "type": "string", "default": "" },
+		"buttonLabel": { "type": "string", "default": "" },
+		"buttonUrl": { "type": "string", "default": "" },
+		"buttonTwoLabel": { "type": "string", "default": "" },
+		"buttonTwoUrl": { "type": "string", "default": "" },
+		"imageId": { "type": "number", "default": 0 },
+		"imageUrl": { "type": "string", "default": "" },
+		"imageAlt": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "full" ],
+		"color": false,
+		"typography": false,
+		"spacing": false
+	},
+	"editorScript": "file:./edit.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

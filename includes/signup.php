@@ -57,18 +57,6 @@ function handle_signup() {
 		back_to_form( $back, $values, $problem, '#bwpx-form' );
 	}
 
-	// The last spot went, or sales closed, while they were filling in the form: keep them as a lead instead.
-	if ( founding_full() || founding_closed() ) {
-		list( $lead, $lead_errors ) = clean_waitlist( $raw );
-		if ( $lead_errors ) {
-			wp_safe_redirect( $back . '#bwpx-waitlist' );
-			exit;
-		}
-		add_to_waitlist( $lead );
-		wp_safe_redirect( add_query_arg( 'bwpx', 'waitlisted', $back ) . '#bwpx-waitlist' );
-		exit;
-	}
-
 	if ( $errors ) {
 		$token = strtolower( wp_generate_password( 16, false ) );
 		set_transient( 'bwpx_form_' . $token, array( 'values' => $values, 'errors' => $errors ), 30 * MINUTE_IN_SECONDS );
@@ -76,7 +64,18 @@ function handle_signup() {
 		exit;
 	}
 
-	$user_id = save_member( $values );
+	// Until a pass has a checkout link, nobody can pay for it here: say so rather than lose them at a dead end.
+	$checkout = pass_checkout_url( $values['membership'], $values['times'] );
+	if ( '' === $checkout ) {
+		back_to_form(
+			$back,
+			$values,
+			sprintf( "Sorry, %s can't be bought online just yet. Email info@padlx.com.au and we'll sort it out for you.", pass_label( $values['membership'], $values['times'] ) ),
+			'#bwpx-form'
+		);
+	}
+
+	$user_id = save_join( $values );
 	if ( is_wp_error( $user_id ) ) {
 		wp_safe_redirect( add_query_arg( 'bwpx', 'failed', $back ) . '#bwpx-form' );
 		exit;
@@ -90,7 +89,7 @@ function handle_signup() {
 			'first_name' => rawurlencode( $values['first_name'] ),
 			'last_name'  => rawurlencode( $values['last_name'] ),
 		),
-		checkout_url( $values['plan'] )
+		$checkout
 	);
 
 	wp_redirect( $checkout ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- checkout link is set by an admin.
@@ -190,11 +189,31 @@ function notify_team( $customer, $plan ) {
 }
 
 /**
+ * The pass a link to the page asked for (?membership=xpass-off-peak, as the Home page's buttons do), or none.
+ *
+ * @return array
+ */
+function linked_choice() {
+	$asked = isset( $_GET['membership'] ) ? sanitize_key( wp_unslash( $_GET['membership'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only picks which option starts ticked.
+	foreach ( array_keys( passes() ) as $membership ) {
+		foreach ( array_keys( pass_times() ) as $times ) {
+			if ( $membership . '-' . $times === $asked ) {
+				return array( 'membership' => $membership, 'times' => $times );
+			}
+		}
+		if ( $membership === $asked ) {
+			return array( 'membership' => $membership );
+		}
+	}
+	return array();
+}
+
+/**
  * What to show when the form comes back: earlier answers and any problems with them.
  */
 function form_state() {
 	$state = array(
-		'values'  => array( 'plan' => 'annual' ),
+		'values'  => array_merge( array( 'membership' => 'xpass', 'times' => 'peak' ), linked_choice() ),
 		'errors'  => array(),
 		'message' => '',
 	);

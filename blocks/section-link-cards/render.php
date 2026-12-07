@@ -12,12 +12,16 @@ use BlueWorx\PadlX\Blocks;
 defined( 'ABSPATH' ) || exit;
 
 $padlx_heading = Blocks::inline( $attributes['heading'] ?? '' );
+$padlx_text    = Blocks::inline( $attributes['text'] ?? '' );
 $padlx_cards   = Blocks::items( $attributes['cards'] ?? array(), array( 'tone', 'imageUrl', 'imageAlt', 'title', 'text', 'linkLabel', 'linkUrl' ) );
 ?>
 <section <?php echo Blocks::wrapper( 'padlx-link-cards', $attributes['anchor'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by core. ?>>
 	<div class="padlx-section__inner">
 		<?php if ( '' !== $padlx_heading ) : ?>
 			<h2 class="padlx-h2"><?php echo $padlx_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered by wp_kses. ?></h2>
+		<?php endif; ?>
+		<?php if ( '' !== $padlx_text ) : ?>
+			<p class="padlx-lede"><?php echo $padlx_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered by wp_kses. ?></p>
 		<?php endif; ?>
 		<?php if ( $padlx_cards ) : ?>
 			<ul class="padlx-link-cards__cards" role="list">

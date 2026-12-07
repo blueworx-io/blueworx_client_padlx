@@ -1,7 +1,7 @@
 === BlueWorx Client | PadlX ===
 Requires at least: 6.3
 Requires PHP: 7.4
-Stable tag: 1.14.0
+Stable tag: 1.15.0
 
 PadlX founding member sign-up and welcome pages, founding renewal dates, the checkout schedule, the under-18 pop-up and the documents email.
 
@@ -17,6 +17,12 @@ Founding members can be filtered on the Users screen. Checkout links, the notifi
 Membership start date (same screen): founding members who pay before the start date have their first renewal moved to one month or one year after it, so they are not billed again until a full period after opening. Nobody is charged extra. Existing founding members can be previewed and moved with one button, and every change is logged.
 
 == Changelog ==
+
+= 1.15.0 =
+* A new Home page, built from locked page sections: hero, centres that turn over to show hours and prices, Premier (coming soon), XPass and Family passes, FAQs and a newsletter sign-up.
+* Newsletter sign-ups go to the Klaviyo list set on the section. Until a list is set, each sign-up is emailed to the team.
+* The sign-up page now sells XPass and Family passes, peak or off-peak, with Premier shown as coming soon. The founding wording and the waiting list are gone. Set each pass's checkout link under Users → Founding Members; until then people are asked to email.
+* The welcome page greets people for the pass they bought, without the founding wording or the three phases. Its WhatsApp button goes to the main PADLX community.
 
 = 1.14.0 =
 * New Coaching and Ways to play pages, built from locked page sections instead of Elementor. Start one from Pages → Add New and pick it under "PadlX pages".

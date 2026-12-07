@@ -16,6 +16,10 @@ function settings() {
 		array(
 			'annual_checkout_url'  => '',
 			'monthly_checkout_url' => '',
+			'checkout_xpass_peak'           => '',
+			'checkout_xpass_off-peak'       => '',
+			'checkout_family_peak'          => '',
+			'checkout_family_off-peak'      => '',
 			'notify_email'         => 'info@padlx.com.au',
 			'whatsapp_url'         => '',
 			'playtomic_url'        => '',
@@ -31,7 +35,7 @@ function settings() {
 	);
 	// The PADLX WhatsApp community, unless a different link has been saved on the settings screen.
 	if ( '' === $all['whatsapp_url'] ) {
-		$all['whatsapp_url'] = 'https://chat.whatsapp.com/H15Yc88y7Dn94N2h68ICot';
+		$all['whatsapp_url'] = 'https://chat.whatsapp.com/HIqvYY8YDAf2bwqwizfzaC';
 	}
 	return $all;
 }
@@ -47,6 +51,13 @@ function checkout_url( $plan ) {
 		return $saved;
 	}
 	return 'monthly' === $plan ? CHECKOUT_MONTHLY : CHECKOUT_ANNUAL;
+}
+
+/**
+ * The SureCart checkout link for a pass and its times, or '' until one is saved on the settings screen.
+ */
+function pass_checkout_url( $membership, $times ) {
+	return setting( 'checkout_' . $membership . '_' . $times );
 }
 
 add_action(
@@ -69,6 +80,10 @@ function sanitize_settings( $input ) {
 	return array(
 		'annual_checkout_url'  => esc_url_raw( trim( $input['annual_checkout_url'] ?? '' ) ),
 		'monthly_checkout_url' => esc_url_raw( trim( $input['monthly_checkout_url'] ?? '' ) ),
+		'checkout_xpass_peak'           => esc_url_raw( trim( $input['checkout_xpass_peak'] ?? '' ) ),
+		'checkout_xpass_off-peak'       => esc_url_raw( trim( $input['checkout_xpass_off-peak'] ?? '' ) ),
+		'checkout_family_peak'          => esc_url_raw( trim( $input['checkout_family_peak'] ?? '' ) ),
+		'checkout_family_off-peak'      => esc_url_raw( trim( $input['checkout_family_off-peak'] ?? '' ) ),
 		'notify_email'         => sanitize_email( $input['notify_email'] ?? '' ),
 		'whatsapp_url'         => esc_url_raw( trim( $input['whatsapp_url'] ?? '' ) ),
 		'playtomic_url'        => esc_url_raw( trim( $input['playtomic_url'] ?? '' ) ),
@@ -132,6 +147,17 @@ function render_settings_page() {
 				<?php
 				$field( 'annual_checkout_url', __( 'Annual checkout link', 'blueworx-client-padlx' ), 'url', __( 'Leave blank to use the $2,519 annual Founding price.', 'blueworx-client-padlx' ) );
 				$field( 'monthly_checkout_url', __( 'Monthly checkout link', 'blueworx-client-padlx' ), 'url', __( 'Leave blank to use the $229 monthly Founding price.', 'blueworx-client-padlx' ) );
+				foreach ( passes() as $pass_key => $pass ) {
+					foreach ( pass_times() as $times_key => $times ) {
+						$field(
+							'checkout_' . $pass_key . '_' . $times_key,
+							/* translators: %s: a pass and its times, e.g. XPass · Peak */
+							sprintf( __( '%s checkout link', 'blueworx-client-padlx' ), pass_label( $pass_key, $times_key ) ),
+							'url',
+							__( 'The SureCart checkout for this pass. Until it is set, the sign-up page asks people to email instead of taking them to pay.', 'blueworx-client-padlx' )
+						);
+					}
+				}
 				$field( 'notify_email', __( 'Send new sign-ups to', 'blueworx-client-padlx' ), 'email' );
 				$field( 'playtomic_url', __( 'Playtomic app link', 'blueworx-client-padlx' ), 'url', __( 'The "Download the Playtomic app" button on the welcome page is hidden until this is set.', 'blueworx-client-padlx' ) );
 				$field( 'whatsapp_url', __( 'WhatsApp group link', 'blueworx-client-padlx' ), 'url', __( 'The "Join on WhatsApp" button on the welcome page is hidden until this is set.', 'blueworx-client-padlx' ) );
