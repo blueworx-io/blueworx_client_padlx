@@ -22,6 +22,16 @@
 	background: var(--color-surface);
 }
 
+/*
+ * The theme centres anything inside an <article> at reading width with auto side margins. In a grid
+ * that shrinks the brand panel, which only holds absolutely placed pictures, to nothing.
+ */
+.padlx-coaches .padlx-coach > .padlx-coach__visual,
+.padlx-coaches .padlx-coach > .padlx-coach__info {
+	max-width: none;
+	margin: 0;
+}
+
 .padlx-coaches .padlx-coach__visual {
 	position: relative;
 	min-height: 460px;

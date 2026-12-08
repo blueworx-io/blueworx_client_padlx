@@ -127,16 +127,7 @@ add_action(
 		wp_enqueue_style( 'bwpx-rubik', 'https://fonts.googleapis.com/css2?family=Rubik:wght@400&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		wp_enqueue_style( 'bwpx-founding', URL . 'assets/css/founding.css', array( 'bwpx-rubik' ), VERSION );
 
-		// Aero Matics is already in the site's media library; reuse those files.
-		$fonts = trailingslashit( wp_get_upload_dir()['baseurl'] ) . '2026/08/';
-		wp_add_inline_style(
-			'bwpx-founding',
-			sprintf(
-				"@font-face{font-family:'Aero Matics';src:url('%1\$sAeroMaticsRegular.woff2') format('woff2'),url('%1\$sAeroMaticsRegular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}" .
-				"@font-face{font-family:'Aero Matics';src:url('%1\$sAeroMaticsItalic.woff2') format('woff2'),url('%1\$sAeroMaticsItalic.woff') format('woff');font-weight:400;font-style:italic;font-display:swap}",
-				esc_url_raw( $fonts )
-			)
-		);
+		wp_add_inline_style( 'bwpx-founding', font_face_css( true ) );
 
 		if ( TEMPLATE_SIGNUP === current_template() ) {
 			wp_enqueue_script( 'bwpx-founding', URL . 'assets/js/founding.js', array(), VERSION, true );

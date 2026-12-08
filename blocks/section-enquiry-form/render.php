@@ -62,9 +62,13 @@ $padlx_value = static function ( $key ) use ( $padlx_values ) {
 
 		<?php if ( $padlx_state['sent'] ) : ?>
 			<div class="padlx-enquiry-form__card padlx-enquiry-form__thanks" role="status" tabindex="-1">
+				<svg class="padlx-enquiry-form__tick" width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="24"/><path d="M14 24L21 31L34 16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
 				<h3 class="padlx-h3"><?php echo esc_html( Blocks::text( $attributes['thanksHeading'] ?? '' ) ?: __( "Thanks, we've got your details", 'blueworx-client-padlx' ) ); ?></h3>
 				<?php if ( '' !== Blocks::text( $attributes['thanksText'] ?? '' ) ) : ?>
 					<p class="padlx-body padlx-muted"><?php echo Blocks::inline( $attributes['thanksText'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered by wp_kses. ?></p>
+				<?php endif; ?>
+				<?php if ( '' !== Blocks::text( $attributes['thanksNote'] ?? '' ) ) : ?>
+					<p class="padlx-body padlx-muted"><?php echo Blocks::inline( $attributes['thanksNote'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered by wp_kses. ?></p>
 				<?php endif; ?>
 				<?php echo Blocks::link( $attributes['thanksButtonLabel'] ?? '', $attributes['thanksButtonUrl'] ?? '', 'padlx-button' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Blocks::link(). ?>
 			</div>

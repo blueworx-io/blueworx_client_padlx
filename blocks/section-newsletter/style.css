@@ -4,6 +4,11 @@
 	background: var(--color-surface);
 }
 
+/* A slimmer band than other sections: 64px above and below in the design. */
+.padlx-section.padlx-newsletter {
+	padding-block: min(var(--space-16), var(--section-space));
+}
+
 .padlx-newsletter .padlx-newsletter__inner {
 	display: flex;
 	flex-direction: column;
@@ -29,13 +34,20 @@
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
-	align-items: flex-end;
-	gap: var(--space-6);
+	align-items: center;
+	gap: var(--space-4);
 }
 
+/* The theme styles every label, input and button; these keep the design's slim underline fields. */
 .padlx-newsletter .padlx-newsletter__field {
 	display: block;
 	margin: 0;
+	font-size: inherit;
+	font-weight: 400;
+}
+
+.padlx-newsletter .padlx-newsletter__fields .padlx-button {
+	min-height: 0;
 }
 
 .padlx-newsletter .padlx-newsletter__field--name {
@@ -50,15 +62,17 @@
 .padlx-newsletter .padlx-newsletter__input {
 	display: block;
 	width: 100%;
-	padding: var(--space-2) 0;
+	height: 36px;
+	min-height: 0;
+	padding: 0;
 	border: 0;
 	border-bottom: 1px solid var(--color-border);
 	border-radius: 0;
 	background: transparent;
 	color: var(--color-text);
 	font-family: var(--font-body);
-	font-size: var(--text-body);
-	line-height: 1.5;
+	font-size: var(--text-small);
+	line-height: 1.45;
 	text-align: left;
 }
 
@@ -87,7 +101,7 @@ span.padlx-newsletter__input {
 
 .padlx-newsletter .padlx-newsletter__links {
 	justify-content: center;
-	margin-top: var(--space-6);
+	margin-top: 0;
 }
 
 @media (max-width: 640px) {
@@ -100,5 +114,10 @@ span.padlx-newsletter__input {
 	.padlx-newsletter .padlx-newsletter__field--name,
 	.padlx-newsletter .padlx-newsletter__field--email {
 		width: 100%;
+	}
+
+	/* 16px on phones so the browser does not zoom in when the field is tapped. */
+	.padlx-newsletter .padlx-newsletter__input {
+		font-size: var(--text-body);
 	}
 }

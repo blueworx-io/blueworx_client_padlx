@@ -36,6 +36,7 @@
 		"finePrint": { "type": "string", "default": "" },
 		"thanksHeading": { "type": "string", "default": "" },
 		"thanksText": { "type": "string", "default": "" },
+		"thanksNote": { "type": "string", "default": "" },
 		"thanksButtonLabel": { "type": "string", "default": "" },
 		"thanksButtonUrl": { "type": "string", "default": "" }
 	},

@@ -21,7 +21,7 @@ part( 'document-start', array( 'secure' => true ) );
 ?>
 
 <div class="bwpx-photo">
-	<img src="<?php echo esc_url( asset( 'signup-photo.jpg' ) ); ?>" alt="" style="object-position: 50% 40%">
+	<img src="<?php echo esc_url( asset( 'signup-photo.jpg' ) ); ?>" alt="" style="object-position: 50% 50%">
 </div>
 
 <section class="bwpx-intro">
@@ -167,7 +167,7 @@ part( 'document-start', array( 'secure' => true ) );
 				<?php Form\input( $state, 'rating', array( 'label' => 'Know your Playtomic rating? (optional)', 'placeholder' => 'e.g. 2.5', 'inputmode' => 'decimal' ) ); ?>
 			</div>
 			<?php Form\choices( $state, 'shot', 'card' ); ?>
-			<?php Form\choices( $state, 'tshirt', 'chip', 'For your welcome box.' ); ?>
+			<?php Form\choices( $state, 'tshirt', 'chip', 'For your member welcome pack.' ); ?>
 			<?php Form\choices( $state, 'drink', 'chip', 'So the bar team knows your order.' ); ?>
 		</section>
 

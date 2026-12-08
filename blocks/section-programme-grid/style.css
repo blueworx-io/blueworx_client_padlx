@@ -54,6 +54,16 @@
 	color: var(--color-accent);
 }
 
+/* On the olive cards the design lightens the links to the cream tint. */
+.padlx-programme-grid.padlx-accent--olive .padlx-programme-card__links {
+	color: var(--color-accent-tint);
+}
+
+/* Regular weight, as in the design: the theme makes every link medium. */
+.padlx-programme-grid .padlx-programme-card__links .padlx-arrow-link {
+	font-weight: 400;
+}
+
 @media (max-width: 1024px) {
 	.padlx-programme-grid .padlx-programme-grid__intro {
 		grid-template-columns: minmax(0, 1fr);

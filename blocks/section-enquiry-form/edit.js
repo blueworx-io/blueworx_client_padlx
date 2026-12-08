@@ -147,6 +147,7 @@
 				p.fieldsPanel( props, __( 'After sending', D ), [
 					{ key: 'thanksHeading', label: __( 'Thank-you heading', D ) },
 					{ key: 'thanksText', label: __( 'Thank-you text', D ), multiline: true },
+					{ key: 'thanksNote', label: __( 'Second paragraph (optional)', D ), multiline: true },
 				] ),
 				p.linkControl( { label: __( 'Thank-you button', D ), text: a.thanksButtonLabel, url: a.thanksButtonUrl, onChange: function ( v ) { props.setAttributes( { thanksButtonLabel: v.text, thanksButtonUrl: v.url } ); } } ),
 			];

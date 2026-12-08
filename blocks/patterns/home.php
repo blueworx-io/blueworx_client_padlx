@@ -36,6 +36,14 @@ $padlx_pass_rows = static function ( $valid, $times_label, $times, $last_label, 
 
 return array(
 	array(
+		'section-intro-split',
+		array(
+			'heading' => 'The home of padel on the Gold Coast',
+			'text'    => 'PADLX is the Gold Coast’s first dedicated padel and lifestyle destination. With premium indoor and outdoor courts, inviting hospitality and wellness facilities, genuine coaching pathways, and a community of people brought together by the love of the game, PADLX offers the complete padel experience, on and off the court.',
+			'note'    => 'Made by padel players, for players of all levels.',
+		),
+	),
+	array(
 		'section-brand-hero',
 		array(
 			'heading'        => 'For the love of the game.',
@@ -46,14 +54,6 @@ return array(
 			'buttonTwoUrl'   => '#premier',
 			'imageUrl'       => Blocks::photo( 'home-hero.jpg' ),
 			'imageAlt'       => 'Players on a padel court at PADLX',
-		),
-	),
-	array(
-		'section-intro-split',
-		array(
-			'heading' => 'The home of padel on the Gold Coast',
-			'text'    => 'PADLX is the Gold Coast’s first dedicated padel and lifestyle destination. With premium indoor and outdoor courts, inviting hospitality and wellness facilities, genuine coaching pathways, and a community of people brought together by the love of the game, PADLX offers the complete padel experience, on and off the court.',
-			'note'    => 'Made by padel players, for players of all levels.',
 		),
 	),
 	array(
@@ -186,7 +186,7 @@ return array(
 		'section-pass-cards',
 		array(
 			'anchor'  => 'family',
-			'tone'    => 'bg',
+			'tone'    => 'surface',
 			'eyebrow' => 'FOR THE WHOLE FAMILY',
 			'heading' => 'Family court time: buy 5, get 6',
 			'text'    => 'Court time for the whole family at Burleigh Heads. Buy 5 hours and we’ll add a 6th on us.',

@@ -100,10 +100,11 @@
 	white-space: nowrap;
 }
 
+/* The back: the address as a small capitals label, then even 16px steps all the way down. */
 .padlx-locations .padlx-location__back {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-3);
+	gap: var(--space-4);
 	padding: 28px;
 	border-radius: 0 0 var(--radius-md) var(--radius-md);
 	background: var(--color-primary);
@@ -117,18 +118,18 @@
 .padlx-locations .padlx-location__rows {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-3);
+	gap: var(--space-4);
 	margin: 0;
 }
 
 .padlx-locations .padlx-location__address {
-	font-weight: 500;
+	font-weight: 400;
 }
 
 .padlx-locations .padlx-location__row {
 	display: flex;
 	flex-direction: column;
-	gap: 2px;
+	gap: var(--space-4);
 }
 
 .padlx-locations .padlx-location__row dd {
