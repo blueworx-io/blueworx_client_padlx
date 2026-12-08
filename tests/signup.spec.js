@@ -133,5 +133,5 @@ test('a sign-up goes on to its checkout, and the welcome page greets them for th
   await expect(page.getByText('10% OFF', { exact: true })).toBeVisible();
   await expect(page.getByText('Welcome to the 150')).toHaveCount(0);
   await expect(page.getByText('Three phases')).toHaveCount(0);
-  await expect(page.locator('a', { hasText: 'Join on WhatsApp' })).toHaveAttribute('href', 'https://chat.whatsapp.com/HIqvYY8YDAf2bwqwizfzaC');
+  await expect(page.locator('a', { hasText: 'Join on WhatsApp' })).toHaveAttribute('href', 'https://chat.whatsapp.com/H15Yc88y7Dn94N2h68ICot');
 });

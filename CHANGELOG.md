@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.2
+
+- The WhatsApp link on the sign-up welcome page, and on new Home and Ways to play pages, now goes to the working PADLX group.
+
 ## 1.16.1
 
 - The BlueWorx Enhance theme no longer prints the page name above the hero on pages built from sections.

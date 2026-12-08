@@ -11,7 +11,7 @@ use BlueWorx\PadlX\Blocks;
 defined( 'ABSPATH' ) || exit;
 
 $padlx_playtomic = 'https://playtomic.com/clubs/padlx-burleigh';
-$padlx_whatsapp  = 'https://chat.whatsapp.com/HIqvYY8YDAf2bwqwizfzaC';
+$padlx_whatsapp  = 'https://chat.whatsapp.com/H15Yc88y7Dn94N2h68ICot';
 $padlx_signup    = \BlueWorx\PadlX\page_url( 'signup' );
 $padlx_signup    = '' !== $padlx_signup ? $padlx_signup : home_url( '/founding-membership/' );
 $padlx_join      = static function ( $choice ) use ( $padlx_signup ) {
