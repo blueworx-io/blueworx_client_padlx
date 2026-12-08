@@ -61,6 +61,7 @@ class Blocks {
 		add_filter( 'default_title', array( __CLASS__, 'title_new_page' ), 10, 2 );
 		// The hero already has the page's main heading, so the theme's own page title is switched off.
 		add_filter( 'hello_elementor_page_title', array( __CLASS__, 'hide_theme_title' ) );
+		add_filter( 'blueworx_page_title_shown', array( __CLASS__, 'hide_theme_title' ) );
 		add_filter( 'render_block_core/post-title', array( __CLASS__, 'hide_block_theme_title' ), 10, 2 );
 	}
 

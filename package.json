@@ -1,6 +1,6 @@
 {
   "name": "blueworx-client-padlx",
-  "version": "1.16.0",
+  "version": "1.16.1",
   "private": true,
   "description": "BlueWorx Client | PadlX — founding member sign-up and waitlist plugin.",
   "scripts": {
