@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.17.0
+
+- The live pages now match the signed-off Figma design: form labels, choice pills and FAQs no longer pick up the theme's bold text and boxes, the coach panel shows again, and the Home, pass, Premier, newsletter and "More ways to play" sections are laid out as designed.
+- On updating, the Home page puts the intro above the photo hero and gives the Family passes the darker cream, and the Coaching form uses the signed-off level hint and thank-you message. Anything already changed by hand is left alone, and each page's old content is kept.
+- The thank-you card on enquiry forms has a tick and can take a second paragraph.
+- The Aero Matics heading font is found wherever it is uploaded in the media library, and administrators can now upload .woff and .woff2 files.
+- The sign-up page uses the signed-off photo and wording for the T-shirt question, and the Home Ways to play photos are the right way round.
+
+## 1.16.2
+
+- The WhatsApp link on the sign-up welcome page, and on new Home and Ways to play pages, now goes to the working PADLX group.
+
 ## 1.16.1
 
 - The BlueWorx Enhance theme no longer prints the page name above the hero on pages built from sections.

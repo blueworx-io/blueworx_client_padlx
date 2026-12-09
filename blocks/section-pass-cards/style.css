@@ -7,7 +7,7 @@
 .padlx-pass-cards .padlx-pass-cards__inner {
 	display: grid;
 	grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
-	align-items: start;
+	align-items: center;
 	gap: var(--space-16);
 }
 
@@ -15,6 +15,12 @@
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-4);
+}
+
+/* The eyebrow and the words under the heading are in the lighter brown. */
+.padlx-pass-cards .padlx-pass-cards__intro .padlx-eyebrow,
+.padlx-pass-cards .padlx-pass-cards__intro .padlx-body {
+	color: var(--color-text-muted);
 }
 
 .padlx-pass-cards .padlx-pass-cards__cards {
@@ -29,6 +35,7 @@
 .padlx-pass-cards .padlx-pass-card {
 	display: flex;
 	flex-direction: column;
+	align-items: flex-start;
 	gap: var(--space-4);
 	margin: 0;
 	padding: var(--space-8);
@@ -41,28 +48,41 @@
 	background: var(--color-surface);
 }
 
+/* The price with its note beside it, the note wrapping in the space left over. */
 .padlx-pass-cards .padlx-pass-card__price {
 	display: flex;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	align-items: baseline;
-	gap: var(--space-2);
+	align-self: stretch;
+	gap: var(--space-3);
 	margin: 0;
+}
+
+.padlx-pass-cards .padlx-pass-card__price > .padlx-h2 {
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+.padlx-pass-cards .padlx-pass-card__price > .padlx-small {
+	flex: 1 1 0;
+	min-width: 0;
 }
 
 .padlx-pass-cards .padlx-pass-card__rows {
 	display: flex;
 	flex-direction: column;
-	margin: 0 0 var(--space-4);
+	align-self: stretch;
+	margin: 0;
 }
 
 .padlx-pass-cards .padlx-pass-card__row {
 	display: flex;
 	justify-content: space-between;
-	gap: var(--space-4);
+	gap: var(--space-6);
 	padding: var(--space-4) 0;
-	border-bottom: 1px solid var(--color-border-strong);
+	border-bottom: 1px solid var(--color-border);
 	font-size: var(--text-body);
-	line-height: 1.4;
+	line-height: 1.5;
 }
 
 .padlx-pass-cards .padlx-pass-card__row dt {
@@ -76,9 +96,11 @@
 	text-align: right;
 }
 
+/* The button keeps to the width of its label, at the foot of the card on the left. */
 .padlx-pass-cards .padlx-pass-card__button {
+	align-self: flex-start;
+	width: auto;
 	margin-top: auto;
-	width: 100%;
 }
 
 @media (max-width: 1024px) {

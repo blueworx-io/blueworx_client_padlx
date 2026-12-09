@@ -57,7 +57,7 @@ $padlx_venues  = Blocks::items(
 							<?php if ( $padlx_has_back ) : ?>
 								<div class="padlx-location__back">
 									<?php if ( '' !== $padlx_venue['address'] ) : ?>
-										<p class="padlx-body padlx-location__address"><?php echo esc_html( $padlx_venue['address'] ); ?></p>
+										<p class="padlx-eyebrow padlx-location__address"><?php echo esc_html( $padlx_venue['address'] ); ?></p>
 									<?php endif; ?>
 									<?php if ( '' !== $padlx_venue['text'] ) : ?>
 										<p class="padlx-small"><?php echo esc_html( $padlx_venue['text'] ); ?></p>

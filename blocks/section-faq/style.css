@@ -13,16 +13,29 @@
 	gap: var(--space-3);
 }
 
-.padlx-faq .padlx-faq__item {
+/* A plain rule under each question, as in Figma. The theme styles every details element as a
+   rounded card with a full border, so all of that is reset here. */
+.padlx-faq .padlx-faq__items .padlx-faq__item {
+	margin: 0;
 	padding: var(--space-4) 0;
+	border: 0;
 	border-bottom: 1px solid var(--color-border);
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
 }
 
-.padlx-faq .padlx-faq__item summary {
+.padlx-faq .padlx-faq__items .padlx-faq__item > summary {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	gap: var(--space-4);
+	margin: 0;
+	padding: 0;
+	font-family: var(--font-heading);
+	font-size: var(--text-h3);
+	font-weight: 400;
+	line-height: 1.25;
 	cursor: pointer;
 	list-style: none;
 }
@@ -45,8 +58,8 @@
 	outline-offset: 4px;
 }
 
-.padlx-faq .padlx-faq__item .padlx-small {
-	margin-top: var(--space-2);
+.padlx-faq .padlx-faq__items .padlx-faq__item > .padlx-small {
+	margin: var(--space-2) 0 0;
 }
 
 @media (max-width: 1024px) {
@@ -57,7 +70,7 @@
 }
 
 @media (max-width: 640px) {
-	.padlx-faq .padlx-faq__item summary {
+	.padlx-faq .padlx-faq__items .padlx-faq__item > summary {
 		font-size: var(--text-intro);
 		line-height: 1.35;
 	}

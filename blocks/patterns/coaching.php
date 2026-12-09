@@ -98,7 +98,7 @@ return array(
 			'locations'         => array( 'Burleigh Heads', 'Arundel' ),
 			'levelLabel'        => 'Player level',
 			'levels'            => array( 'Playtomic 0–2', 'Playtomic 2–4', 'Playtomic 4+', 'No level, no worries: book in a Playtomic session' ),
-			'levelHelp'         => 'Not sure? Choose “No level, no worries” and we’ll help you find your level.',
+			'levelHelp'         => 'Playtomic 0–2 • Playtomic 2–4 • Playtomic 4+ • No level, no worries: book in a Playtomic session',
 			'choiceLabel'       => 'Coaching',
 			'choices'           => array(
 				array( 'title' => 'Private', 'hint' => 'One-on-one' ),
@@ -109,7 +109,8 @@ return array(
 			'submitLabel'       => 'Register interest',
 			'finePrint'         => 'We’ll only use your details to get in touch about coaching.',
 			'thanksHeading'     => 'Thanks, we’ve got your details',
-			'thanksText'        => 'Ryan will be in touch within 24 hours. In the meantime, you can book a session on Playtomic.',
+			'thanksText'        => 'Ryan, our Head of Coaching, will be in touch within 24 hours to find the right session for you. We’ve also sent a confirmation to your email.',
+			'thanksNote'        => 'Keen to get on court sooner? Book a Playtomic session and we’ll help you find your level.',
 			'thanksButtonLabel' => 'Book on Playtomic',
 			'thanksButtonUrl'   => $padlx_playtomic,
 		),
