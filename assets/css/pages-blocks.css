@@ -1,0 +1,216 @@
+/*
+ * Joins the page designs (pages.css) to the markup WordPress's own blocks print: a picture sits in a
+ * figure, a button's link sits in a wrapper, and so on.
+ */
+
+/* Pictures: the class is on the figure, so the photo inside fills it. */
+.padlx-section figure[class*="__photo"] img,
+.padlx-section figure[class*="__wave"] img {
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	border-radius: inherit;
+}
+
+.padlx-section figure[class*="__logo"] img,
+.padlx-section figure[class*="__icon"] img {
+	width: 100%;
+	height: auto;
+}
+
+.padlx-section figure[class*="__photo"] {
+	overflow: hidden;
+}
+
+.padlx-coaches figure.padlx-coach__photo {
+	overflow: visible;
+}
+
+.padlx-coaches .padlx-coach__photo img {
+	object-fit: contain;
+	object-position: bottom center;
+}
+
+.padlx-image-band.padlx-section {
+	padding: 0;
+}
+
+.padlx-photo-strip.padlx-section {
+	padding: 28px;
+}
+
+/* Buttons. */
+.padlx-section .wp-block-button.wp-block-button > .wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 100%;
+	padding: var(--space-3) var(--space-6);
+	border: 1px solid var(--color-primary);
+	border-radius: var(--radius-md);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+	box-shadow: none;
+	font-family: var(--font-heading);
+	font-weight: 400;
+	font-size: var(--text-small);
+	line-height: 1;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: opacity 0.15s ease;
+}
+
+.padlx-section .wp-block-button.wp-block-button > .wp-block-button__link:hover,
+.padlx-section .wp-block-button.wp-block-button > .wp-block-button__link:focus-visible {
+	opacity: 0.88;
+}
+
+.padlx-section .wp-block-button.wp-block-button > .wp-block-button__link:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+.padlx-section .wp-block-button.is-style-outline > .wp-block-button__link {
+	background: transparent;
+	color: var(--color-text);
+}
+
+.padlx-section .wp-block-button.padlx-button--light > .wp-block-button__link {
+	border-color: var(--color-on-primary);
+	background: var(--color-on-primary);
+	color: var(--color-text);
+}
+
+/* The class is on the box around the link, which takes no colour of its own. */
+.padlx-section .wp-block-button.wp-block-button {
+	border: 0;
+	background: none;
+	padding: 0;
+}
+
+/* "View coaching →" links: the paragraph carries the class, the link inside it the arrow. */
+.padlx-section p.padlx-arrow-link {
+	margin: 0;
+}
+
+.padlx-section p.padlx-arrow-link::after {
+	content: none;
+}
+
+.padlx-section p.padlx-arrow-link a {
+	display: inline-flex;
+	gap: var(--space-3);
+	color: inherit;
+	font-weight: 400;
+	text-decoration: none;
+}
+
+.padlx-section p.padlx-arrow-link a::after {
+	content: "\2192";
+	transition: transform 0.15s ease;
+}
+
+.padlx-section p.padlx-arrow-link a:hover::after {
+	transform: translateX(3px);
+}
+
+.padlx-section p.padlx-arrow-link a:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+/* Link cards: the link covers the whole card. */
+.padlx-link-cards .padlx-link-card__link::before {
+	content: none;
+}
+
+.padlx-link-cards .padlx-link-card__link a::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+/* Rows of a label and its value, each a paragraph. */
+.padlx-feature-split .padlx-feature-split__row > p:first-child,
+.padlx-pass-cards .padlx-pass-card__row > p:first-child {
+	flex: 0 0 auto;
+	font-weight: 500;
+	color: var(--color-text);
+}
+
+.padlx-feature-split .padlx-feature-split__row > p:last-child,
+.padlx-pass-cards .padlx-pass-card__row > p:last-child {
+	text-align: right;
+	color: var(--color-text-muted);
+}
+
+.padlx-coaches .padlx-coach__facts .padlx-eyebrow {
+	color: var(--color-border-strong);
+}
+
+.padlx-coaches .padlx-coach__facts .padlx-body {
+	margin-top: var(--space-1);
+}
+
+/* The wave behind a call-to-action band. */
+.padlx-cta-band.padlx-section::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--color-bg);
+	-webkit-mask: url("../img/pages/wave-mask.png") right center / cover no-repeat;
+	mask: url("../img/pages/wave-mask.png") right center / cover no-repeat;
+	pointer-events: none;
+}
+
+.padlx-cta-band.padlx-tone--terracotta::before {
+	background: var(--color-border-strong);
+}
+
+/* Questions: what the theme puts on every details block is undone. */
+.padlx-faq .padlx-faq__items .padlx-faq__item > p {
+	margin: var(--space-2) 0 0;
+}
+
+.padlx-faq .padlx-faq__items .padlx-faq__item > summary::before {
+	content: none;
+}
+
+@media (max-width: 1024px) {
+	.padlx-cta-band.padlx-section::before {
+		opacity: 0.35;
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-photo-strip.padlx-section {
+		padding: var(--space-4) 0;
+	}
+
+	.padlx-feature-split .padlx-feature-split__row > p:last-child {
+		text-align: left;
+	}
+}
+
+/* In the editor WordPress puts an extra box inside each group. It takes no part in the layout. */
+.padlx-section .wp-block-group__inner-container,
+.padlx-header .wp-block-group__inner-container,
+.padlx-footer .wp-block-group__inner-container {
+	display: contents;
+}
+
+/* These pages run edge to edge from the header to the footer, so the theme's page margins come off. */
+main:has(> article > .entry-content > .padlx-section) {
+	max-width: none;
+	padding: 0;
+}
+
+main > article > .entry-content > .padlx-section.alignfull {
+	width: auto;
+	max-width: none;
+	margin: 0;
+}

@@ -78,6 +78,7 @@ require_once DIR . 'includes/enquiries.php';
 require_once DIR . 'includes/newsletter.php';
 require_once DIR . 'includes/vouchers.php';
 require_once DIR . 'includes/blocks.php';
+require_once DIR . 'includes/block-pages.php';
 require_once DIR . 'includes/content-fixes.php';
 
 register_activation_hook( __FILE__, __NAMESPACE__ . '\activate' );
