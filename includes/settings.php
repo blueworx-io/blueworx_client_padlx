@@ -62,6 +62,27 @@ function pass_checkout_url( $membership, $times ) {
 	return setting( 'checkout_' . $membership . '_' . $times );
 }
 
+/**
+ * The pass a SureCart price belongs to, going by the checkout links, or none when no link sells it.
+ *
+ * @param object|string $price The price, or its ID.
+ * @return array array( 'membership' => ..., 'times' => ... ), or empty.
+ */
+function pass_for_price( $price ) {
+	$id = is_object( $price ) ? (string) ( $price->id ?? '' ) : (string) $price;
+	if ( '' === $id ) {
+		return array();
+	}
+	foreach ( array_keys( passes() ) as $membership ) {
+		foreach ( array_keys( pass_times() ) as $times ) {
+			if ( false !== strpos( (string) pass_checkout_url( $membership, $times ), $id ) ) {
+				return array( 'membership' => $membership, 'times' => $times );
+			}
+		}
+	}
+	return array();
+}
+
 add_action(
 	'admin_init',
 	function () {

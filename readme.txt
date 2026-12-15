@@ -1,7 +1,7 @@
 === BlueWorx Client | PadlX ===
 Requires at least: 6.3
 Requires PHP: 7.4
-Stable tag: 1.19.0
+Stable tag: 1.19.1
 
 PadlX membership sign-up and thank-you pages, founding renewal dates, the checkout schedule, the under-18 pop-up and the documents email.
 
@@ -17,6 +17,9 @@ Founding members can be filtered on the Users screen. Checkout links, the notifi
 Membership start date (same screen): founding members who pay before the start date have their first renewal moved to one month or one year after it, so they are not billed again until a full period after opening. Nobody is charged extra. Existing founding members can be previewed and moved with one button, and every change is logged.
 
 == Changelog ==
+
+= 1.19.1 =
+* The team now gets an email when an XPass, Family or Corporate pass is paid for, saying which pass it was, with the buyer’s sign-up answers. Founding Membership emails are unchanged.
 
 = 1.19.0 =
 * A new Join PADLX page under the site's own menu and footer, selling XPass, Family and the new Corporate pass. Premier just says coming soon. The questions appear once a pass is chosen.

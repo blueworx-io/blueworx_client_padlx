@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.19.1
+
+- The team now gets an email when an XPass, Family or Corporate pass is paid for, saying which pass it was, with the buyer’s sign-up answers. Founding Membership emails are unchanged.
+
 ## 1.19.0
 
 - A new Join PADLX page under the site's own menu and footer, selling XPass, Family and the new Corporate pass. Premier just says coming soon. The questions appear once a pass is chosen.

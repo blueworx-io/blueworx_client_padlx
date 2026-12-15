@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       BlueWorx Client | PadlX
  * Description:       PadlX membership sign-up and thank-you pages, founding renewal dates, the membership schedule and tick box at checkout, the under-18 pop-up and the documents email.
- * Version:           1.19.0
+ * Version:           1.19.1
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            BlueWorx
@@ -16,7 +16,7 @@ use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.19.0';
+const VERSION = '1.19.1';
 const FILE    = __FILE__;
 
 // When the $300 wallet offer ends and founding memberships stop selling, in the site's timezone.
