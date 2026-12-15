@@ -96,7 +96,7 @@ function handle_signup() {
 	exit;
 }
 
-// Emails the team when a Founding Membership is paid for. SureCart fires this when checkout
+// Emails the team when a pass or a Founding Membership is paid for. SureCart fires this when checkout
 // finishes and again from its webhook, so each purchase is only emailed once.
 add_action(
 	'surecart/purchase_created',
@@ -104,7 +104,8 @@ add_action(
 		try {
 			$product = $purchase->product ?? '';
 			$product = is_object( $product ) ? ( $product->id ?? '' ) : (string) $product;
-			if ( empty( $purchase->id ) || Documents\FOUNDING_PRODUCT !== $product ) {
+			$pass    = pass_for_price( $purchase->price ?? '' );
+			if ( empty( $purchase->id ) || ( ! $pass && Documents\FOUNDING_PRODUCT !== $product ) ) {
 				return;
 			}
 			// Test-mode payments are never real members.
@@ -122,7 +123,11 @@ add_action(
 				return;
 			}
 
-			notify_team( $found, Documents\plan_for_price( $purchase->price ?? '' ) );
+			if ( $pass ) {
+				notify_team_of_pass( $found, $pass );
+			} else {
+				notify_team( $found, Documents\plan_for_price( $purchase->price ?? '' ) );
+			}
 		} catch ( \Throwable $e ) {
 			error_log( 'PadlX paid email failed: ' . $e->getMessage() ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
 		}
@@ -183,6 +188,52 @@ function notify_team( $customer, $plan ) {
 	wp_mail(
 		$to,
 		sprintf( 'Founding member sign-up: %s (%s)', '' === $name ? $email : $name, 'monthly' === $plan ? 'monthly' : 'annual' ),
+		$body,
+		array( 'Reply-To: ' . ( '' === $name ? '' : $name . ' ' ) . '<' . $email . '>' )
+	);
+}
+
+/**
+ * The team email for one paid pass, with the buyer's sign-up answers when they filled in the form.
+ *
+ * @param object $customer The SureCart customer.
+ * @param array  $pass     The pass paid for: array( 'membership' => ..., 'times' => ... ).
+ */
+function notify_team_of_pass( $customer, array $pass ) {
+	$to = setting( 'notify_email' );
+	if ( ! is_email( $to ) ) {
+		return;
+	}
+
+	$email  = strtolower( (string) $customer->email );
+	$user   = get_user_by( 'email', $email );
+	$values = $user ? get_user_meta( $user->ID, META_JOIN_ANSWERS, true ) : '';
+	$values = is_array( $values ) ? $values : array();
+	$label  = pass_label( $pass['membership'], $pass['times'] );
+
+	$name = trim( ( $values['first_name'] ?? (string) ( $customer->first_name ?? '' ) ) . ' ' . ( $values['last_name'] ?? (string) ( $customer->last_name ?? '' ) ) );
+	if ( '' === $name ) {
+		$name = trim( (string) ( $customer->name ?? '' ) );
+	}
+
+	$body = 'Paid for: ' . $label . "\n\n";
+	if ( $values ) {
+		// What they paid for wins over what they ticked on the form.
+		foreach ( answer_lines( array_merge( $values, $pass ) ) as $question => $answer ) {
+			$body .= $question . ': ' . $answer . "\n";
+		}
+	} else {
+		$body .= "There is no sign-up form for this email address, so we only have their checkout details.\n\n";
+		$body .= 'Name: ' . ( '' === $name ? '—' : $name ) . "\n";
+		$body .= 'Email: ' . $email . "\n";
+	}
+	if ( $user ) {
+		$body .= "\nTheir profile: " . admin_url( 'user-edit.php?user_id=' . $user->ID ) . "\n";
+	}
+
+	wp_mail(
+		$to,
+		sprintf( 'Pass sold: %s (%s)', $label, '' === $name ? $email : $name ),
 		$body,
 		array( 'Reply-To: ' . ( '' === $name ? '' : $name . ' ' ) . '<' . $email . '>' )
 	);
