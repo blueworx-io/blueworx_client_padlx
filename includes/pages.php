@@ -124,10 +124,8 @@ add_action(
 			return;
 		}
 
-		wp_enqueue_style( 'bwpx-rubik', 'https://fonts.googleapis.com/css2?family=Rubik:wght@400&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
-		wp_enqueue_style( 'bwpx-founding', URL . 'assets/css/founding.css', array( 'bwpx-rubik' ), VERSION );
-
-		wp_add_inline_style( 'bwpx-founding', font_face_css( true ) );
+		enqueue_fonts();
+		wp_enqueue_style( 'bwpx-founding', URL . 'assets/css/founding.css', array( 'padlx-fonts' ), VERSION );
 
 		if ( TEMPLATE_SIGNUP === current_template() ) {
 			wp_enqueue_script( 'bwpx-founding', URL . 'assets/js/founding.js', array(), VERSION, true );

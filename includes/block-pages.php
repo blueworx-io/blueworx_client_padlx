@@ -28,15 +28,13 @@ function page_uses_designs() {
  * inside the editor, so what people edit looks like what visitors see.
  */
 function enqueue_designs() {
-	wp_enqueue_style( 'padlx-fonts', 'https://fonts.googleapis.com/css2?family=Exo+2:ital@1&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google serves its own cache headers.
-	wp_enqueue_style( 'padlx-pages', URL . 'assets/css/pages.css', array(), VERSION );
+	enqueue_fonts();
+	wp_enqueue_style( 'padlx-pages', URL . 'assets/css/pages.css', array( 'padlx-fonts' ), VERSION );
 	wp_enqueue_style( 'padlx-pages-blocks', URL . 'assets/css/pages-blocks.css', array( 'padlx-pages' ), VERSION );
 	wp_enqueue_style( 'padlx-frame', URL . 'assets/css/frame.css', array( 'padlx-pages-blocks' ), VERSION );
 	wp_enqueue_style( 'padlx-forms', URL . 'assets/css/forms.css', array( 'padlx-pages-blocks' ), VERSION );
-	wp_add_inline_style( 'padlx-pages', font_face_css() . rubik_css() );
 }
 add_action( 'enqueue_block_assets', __NAMESPACE__ . '\enqueue_designs' );
-
 
 // The hero carries the page's main heading, so the theme's own page title stays off.
 add_filter(
@@ -45,32 +43,6 @@ add_filter(
 		return is_page() && page_uses_designs() ? false : $show;
 	}
 );
-
-/**
- * The @font-face rules for Rubik, served from the plugin. Google's copy is held back until a visitor
- * accepts cookies, so the text used to show in a stand-in font.
- *
- * @return string
- */
-function rubik_css() {
-	$css = '';
-	foreach ( rubik_files() as $weight => $url ) {
-		$css .= sprintf( "@font-face{font-family:'Rubik';src:url('%s') format('woff2');font-weight:%d;font-style:normal;font-display:swap}", esc_url_raw( $url ), $weight );
-	}
-	return $css;
-}
-
-/**
- * Rubik's files by weight.
- *
- * @return array<int,string>
- */
-function rubik_files() {
-	return array(
-		400 => URL . 'assets/fonts/rubik-400.woff2',
-		500 => URL . 'assets/fonts/rubik-500.woff2',
-	);
-}
 
 /**
  * Offers the PadlX fonts on the theme's Design screen.
