@@ -124,11 +124,11 @@ function passes() {
 		),
 		'family'    => array(
 			'name'  => 'Family',
-			'blurb' => 'Buy 5 hours of court time, get the 6th included. Peak $500 or off-peak $400. Bring up to 10 people.',
+			'blurb' => 'Buy 5 hours of court time, get the 6th included. Peak $500 or off-peak $400.',
 		) + $court_pass,
 		'corporate' => array(
 			'name'  => 'Corporate',
-			'blurb' => 'Court time for your team. Buy 5 hours, get the 6th included. Peak $500 or off-peak $400. Bring up to 10 people.',
+			'blurb' => 'Court time for your team. Buy 5 hours, get the 6th included. Peak $500 or off-peak $400.',
 		) + $court_pass,
 	);
 }

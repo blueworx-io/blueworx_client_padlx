@@ -1,7 +1,7 @@
 === BlueWorx Client | PadlX ===
 Requires at least: 6.3
 Requires PHP: 7.4
-Stable tag: 1.20.0
+Stable tag: 1.20.1
 
 PadlX membership sign-up and thank-you pages, founding renewal dates, the checkout schedule, the under-18 pop-up and the documents email.
 
@@ -17,6 +17,9 @@ Founding members can be filtered on the Users screen. Checkout links, the notifi
 Membership start date (same screen): founding members who pay before the start date have their first renewal moved to one month or one year after it, so they are not billed again until a full period after opening. Nobody is charged extra. Existing founding members can be previewed and moved with one button, and every change is logged.
 
 == Changelog ==
+
+= 1.20.1 =
+* On Join PADLX, each pass now shows its peak and off-peak prices in large numbers, without the "from, for … hours" line. "Bring up to 10 people" is gone from the Family and Corporate passes.
 
 = 1.20.0 =
 * Old founding-sale code is gone: the waitlist form, the 150-number list, the founding spots counter and the gift voucher request form (vouchers are now sold through Square). The founding waitlist stays on the settings screen to read. Founding renewal dates, the documents email and the founding paid email are unchanged.

@@ -663,6 +663,13 @@ body.bwpx-body {
 	color: var(--c-ink);
 }
 
+/* Peak and off-peak prices side by side, both large. */
+.bwpx .bwpx-plan__prices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+}
+
 .bwpx .bwpx-terms {
 	display: flex;
 	flex-direction: column;
