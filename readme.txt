@@ -1,22 +1,28 @@
 === BlueWorx Client | PadlX ===
 Requires at least: 6.3
 Requires PHP: 7.4
-Stable tag: 1.18.0
+Stable tag: 1.19.0
 
-PadlX founding member sign-up and welcome pages, founding renewal dates, the checkout schedule, the under-18 pop-up and the documents email.
+PadlX membership sign-up and thank-you pages, founding renewal dates, the checkout schedule, the under-18 pop-up and the documents email.
 
 == Description ==
 
-On activation this creates two draft pages:
+The first time it runs this creates two draft pages:
 
-* Founding Membership (/founding-membership) – the sign-up form. Answers are saved to the member's user profile (an account is created if the email doesn't match one), then the member goes to checkout with their chosen plan. The team is emailed once they have paid.
-* Welcome to the 150 (/welcome) – shown after payment, with the member's founding number once it has been added to their user profile.
+* Join PADLX (/join-padlx) – the sign-up form. Answers are saved to the member's user profile (an account is created if the email doesn't match one), then the member goes to checkout for the pass they chose.
+* Thank you (/thank-you) – shown after payment.
 
 Founding members can be filtered on the Users screen. Checkout links, the notification email and the WhatsApp link are under Users → Founding Members.
 
 Membership start date (same screen): founding members who pay before the start date have their first renewal moved to one month or one year after it, so they are not billed again until a full period after opening. Nobody is charged extra. Existing founding members can be previewed and moved with one button, and every change is logged.
 
 == Changelog ==
+
+= 1.19.0 =
+* A new Join PADLX page under the site's own menu and footer, selling XPass, Family and the new Corporate pass. Premier just says coming soon. The questions appear once a pass is chosen.
+* A new, simple thank-you page after paying, in place of the Welcome page.
+* Both arrive as drafts. Publishing one puts it to work, and the old page's address then leads to it. Turning it back into a draft brings the old page back.
+* The Family pass shows its real terms, and XPass is for Burleigh Heads only. Add the Corporate checkout links under Users → Founding Members; until then people are asked to email.
 
 = 1.18.0 =
 * Pages can now be built from WordPress's own blocks and SureForms and still match the Figma design, so the team can edit every heading, picture and button.

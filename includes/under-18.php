@@ -1,10 +1,11 @@
 <?php
 /**
- * Under-18 pop-up on the founding member sign-up form.
+ * Under-18 pop-up on the sign-up form.
  */
 
 namespace BlueWorx\PadlX\Documents;
 
+use function BlueWorx\PadlX\is_signup_page;
 use const BlueWorx\PadlX\URL;
 use const BlueWorx\PadlX\VERSION;
 
@@ -13,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		if ( ! is_singular( 'page' ) || 'bwpx-founding-signup' !== get_page_template_slug( get_queried_object_id() ) ) {
+		if ( ! is_signup_page() ) {
 			return;
 		}
 		wp_enqueue_style( 'padlx-sf', URL . 'assets/css/membership-documents.css', array(), VERSION );

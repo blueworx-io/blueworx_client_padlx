@@ -14,7 +14,7 @@ const ACTION = 'bwpx_founding_signup';
 add_action(
 	'template_redirect',
 	function () {
-		if ( isset( $_POST['bwpx_action'] ) && ACTION === $_POST['bwpx_action'] && TEMPLATE_SIGNUP === current_template() ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle_signup().
+		if ( isset( $_POST['bwpx_action'] ) && ACTION === $_POST['bwpx_action'] && is_signup_page() ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in handle_signup().
 			handle_signup();
 		}
 	},
@@ -213,7 +213,7 @@ function linked_choice() {
  */
 function form_state() {
 	$state = array(
-		'values'  => array_merge( array( 'membership' => 'xpass', 'times' => 'peak' ), linked_choice() ),
+		'values'  => array_merge( array( 'membership' => '', 'times' => 'peak' ), linked_choice() ),
 		'errors'  => array(),
 		'message' => '',
 	);

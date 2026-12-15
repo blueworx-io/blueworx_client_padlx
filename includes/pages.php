@@ -12,6 +12,12 @@ const TEMPLATE_SIGNUP  = 'bwpx-founding-signup';
 const TEMPLATE_WELCOME = 'bwpx-founding-welcome';
 const COOKIE           = 'bwpx_fm';
 
+// The block page that takes over from each old one (see join-pages.php).
+const NEW_PAGES = array(
+	'signup'  => 'join',
+	'welcome' => 'thanks',
+);
+
 function templates() {
 	return array(
 		TEMPLATE_SIGNUP  => __( 'PadlX – Membership sign-up', 'blueworx-client-padlx' ),
@@ -20,41 +26,41 @@ function templates() {
 }
 
 /**
- * Creates both pages as drafts, once.
+ * The new block page that takes over from an old one, once it is published. 0 until then.
+ *
+ * @param string $key 'signup' or 'welcome'.
+ * @return int
  */
-function activate() {
+function new_page_id( $key ) {
 	$pages = get_option( PAGES_OPTION, array() );
-	$pages = is_array( $pages ) ? $pages : array();
+	$id    = (int) ( $pages[ NEW_PAGES[ $key ] ] ?? 0 );
+	return $id && 'publish' === get_post_status( $id ) ? $id : 0;
+}
 
-	$wanted = array(
-		'signup'  => array( 'Founding Membership', 'founding-membership', TEMPLATE_SIGNUP ),
-		'welcome' => array( 'Welcome to the 150', 'welcome', TEMPLATE_WELCOME ),
-	);
-
-	foreach ( $wanted as $key => list( $title, $slug, $template ) ) {
-		if ( ! empty( $pages[ $key ] ) && get_post( $pages[ $key ] ) ) {
-			continue;
-		}
-		$id = wp_insert_post(
-			array(
-				'post_type'   => 'page',
-				'post_status' => 'draft',
-				'post_title'  => $title,
-				'post_name'   => $slug,
-			)
-		);
-		if ( $id && ! is_wp_error( $id ) ) {
-			update_post_meta( $id, '_wp_page_template', $template );
-			$pages[ $key ] = $id;
-		}
-	}
-
-	update_option( PAGES_OPTION, $pages, false );
+/**
+ * The sign-up or thank-you page in use: the new one once it is published, until then the old one.
+ *
+ * @param string $key 'signup' or 'welcome'.
+ * @return int
+ */
+function page_id( $key ) {
+	$pages = get_option( PAGES_OPTION, array() );
+	$id    = new_page_id( $key );
+	return $id ? $id : (int) ( $pages[ $key ] ?? $pages[ NEW_PAGES[ $key ] ] ?? 0 );
 }
 
 function page_url( $key ) {
-	$pages = get_option( PAGES_OPTION, array() );
-	return ! empty( $pages[ $key ] ) ? get_permalink( $pages[ $key ] ) : '';
+	$id = page_id( $key );
+	return $id ? (string) get_permalink( $id ) : '';
+}
+
+/**
+ * Whether the page being viewed holds the sign-up form.
+ *
+ * @return bool
+ */
+function is_signup_page() {
+	return is_singular( 'page' ) && ( TEMPLATE_SIGNUP === current_template() || has_block( 'padlx/join-form', get_queried_object() ) );
 }
 
 function current_template() {
@@ -87,11 +93,11 @@ add_filter(
 	99
 );
 
-// These pages are for invited members and paying customers, so keep them out of search.
+// The old pages and the thank-you page stay out of search. The Join page can be found.
 add_filter(
 	'wp_robots',
 	function ( $robots ) {
-		if ( current_template() ) {
+		if ( current_template() || ( is_page() && get_queried_object_id() === page_id( 'welcome' ) ) ) {
 			$robots['noindex']  = true;
 			$robots['nofollow'] = true;
 		}
@@ -120,14 +126,14 @@ add_filter(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		if ( ! current_template() ) {
+		if ( ! current_template() && ! is_signup_page() ) {
 			return;
 		}
 
 		enqueue_fonts();
 		wp_enqueue_style( 'bwpx-founding', URL . 'assets/css/founding.css', array( 'padlx-fonts' ), VERSION );
 
-		if ( TEMPLATE_SIGNUP === current_template() ) {
+		if ( is_signup_page() ) {
 			wp_enqueue_script( 'bwpx-founding', URL . 'assets/js/founding.js', array(), VERSION, true );
 		}
 	},
@@ -187,12 +193,11 @@ add_action(
 			return;
 		}
 
-		$user_id  = member_from_cookie();
-		$welcome  = page_url( 'welcome' );
-		$pages    = get_option( PAGES_OPTION, array() );
+		$user_id = member_from_cookie();
+		$welcome = page_url( 'welcome' );
 		// Welcomed once per sign-up: a founding member who later buys a pass is welcomed again.
 		$signed_up = max( (int) get_user_meta( $user_id, META_DATE, true ), (int) get_user_meta( $user_id, META_JOIN_DATE, true ) );
-		if ( ! $user_id || ! $welcome || (int) get_user_meta( $user_id, META_WELCOMED, true ) >= $signed_up || 'publish' !== get_post_status( $pages['welcome'] ?? 0 ) ) {
+		if ( ! $user_id || ! $welcome || (int) get_user_meta( $user_id, META_WELCOMED, true ) >= $signed_up || 'publish' !== get_post_status( page_id( 'welcome' ) ) ) {
 			return;
 		}
 
