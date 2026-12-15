@@ -176,10 +176,8 @@ function notify_team( $customer, $plan ) {
 		$number = member_number( $user->ID );
 		if ( $number ) {
 			$body .= "\nMember number: " . format_number( $number ) . "\n";
-		} elseif ( on_waiting_list( $email ) ) {
-			$body .= "\nMember number: WAITING. They registered after the first 150. Give them a free number on their user profile:\n";
 		} else {
-			$body .= "\nMember number: Not assigned yet (email not on the founding list). Add it on their user profile:\n";
+			$body .= "\nMember number: Not assigned yet. Add it on their user profile:\n";
 		}
 		$body .= admin_url( 'user-edit.php?user_id=' . $user->ID ) . "\n";
 	}

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       BlueWorx Client | PadlX
  * Description:       PadlX membership sign-up and thank-you pages, founding renewal dates, the membership schedule and tick box at checkout, the under-18 pop-up and the documents email.
- * Version:           1.19.1
+ * Version:           1.20.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            BlueWorx
@@ -16,21 +16,12 @@ use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.19.1';
+const VERSION = '1.20.0';
 const FILE    = __FILE__;
-
-// When the $300 wallet offer ends and founding memberships stop selling, in the site's timezone.
-// Sales stop at 9pm on 30 November, the day before memberships start, as the emails say.
-const OFFER_ENDS      = '2026-11-25 21:00';
-const FOUNDING_CLOSES = '2026-11-30 21:00';
 
 // SureCart Founding prices, used until others are saved in settings.
 const PRICE_ANNUAL  = '5e54565c-3d31-479a-8ebc-45264ad2d738';
 const PRICE_MONTHLY = '34d4564f-0f72-4df8-a816-ced2be4a4fb4';
-
-// SureCart checkout links with one Founding price loaded, used until other links are saved in settings.
-const CHECKOUT_ANNUAL  = 'https://padlx.com.au/checkout/?line_items%5B0%5D%5Bprice_id%5D=' . PRICE_ANNUAL . '&line_items%5B0%5D%5Bquantity%5D=1';
-const CHECKOUT_MONTHLY = 'https://padlx.com.au/checkout/?line_items%5B0%5D%5Bprice_id%5D=' . PRICE_MONTHLY . '&line_items%5B0%5D%5Bquantity%5D=1';
 
 define( __NAMESPACE__ . '\DIR', plugin_dir_path( __FILE__ ) );
 define( __NAMESPACE__ . '\URL', plugin_dir_url( __FILE__ ) );
@@ -64,7 +55,6 @@ require_once DIR . 'includes/settings.php';
 require_once DIR . 'includes/fields.php';
 require_once DIR . 'includes/members.php';
 require_once DIR . 'includes/spam.php';
-require_once DIR . 'includes/number-list.php';
 require_once DIR . 'includes/waitlist.php';
 require_once DIR . 'includes/fonts.php';
 require_once DIR . 'includes/pages.php';
@@ -76,7 +66,6 @@ require_once DIR . 'includes/under-18.php';
 require_once DIR . 'includes/documents-email.php';
 require_once DIR . 'includes/enquiries.php';
 require_once DIR . 'includes/newsletter.php';
-require_once DIR . 'includes/vouchers.php';
 require_once DIR . 'includes/blocks.php';
 require_once DIR . 'includes/block-pages.php';
 require_once DIR . 'includes/content-fixes.php';

@@ -1,6 +1,6 @@
 // The Christmas parties, Corporate events and Gift vouchers pages, built from the plugin's locked
-// sections. Each must show its sections; the event form must ask the event questions and pass the
-// answers on; and a gift voucher request must reach the team, thank the buyer and be kept.
+// sections. Each must show its sections; and the event form must ask the event questions and pass the
+// answers on.
 
 const { test, expect } = require('@playwright/test');
 const { wpPhp, readMail } = require('./helpers');
@@ -142,69 +142,13 @@ test('an event enquiry needs an email, turns away past dates, then passes every 
   expect(mail[1].message).not.toContain('Playtomic');
 });
 
-test('the Gift vouchers page keeps the voucher, total and button in step with the amount', async ({ page }) => {
+test('the Gift vouchers page shows its sections, without the old voucher request form', async ({ page }) => {
   await page.goto(vouchersUrl);
 
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.getByRole('heading', { level: 1, name: 'Give the gift of padel' })).toBeVisible();
-  for (const name of ['Send a gift voucher', 'Gifting made simple', 'Gift voucher FAQs', 'Know someone who loves the game?', 'More ways to play']) {
+  for (const name of ['Gifting made simple', 'Gift voucher FAQs']) {
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
   }
-  const amount = page.locator('.padlx-gift-voucher__amount');
-  await expect(amount).toHaveText('$100');
-  await expect(page.getByRole('button', { name: 'Request gift voucher · $100' })).toBeVisible();
-
-  await page.locator('.padlx-form__chip', { hasText: '$150' }).click();
-  await expect(amount).toHaveText('$150');
-  await page.fill('#bwpx-voucher-custom', '75');
-  await expect(amount).toHaveText('$75');
-  await expect(page.locator('.padlx-gift-voucher__total strong')).toHaveText('$75');
-  await expect(page.locator('input[name="bwpx[amount]"]:checked')).toHaveCount(0);
-
-  // The send date only shows once "On a date" is chosen.
-  await expect(page.locator('#bwpx-voucher-send_on')).toBeHidden();
-  await page.locator('.padlx-form__chip', { hasText: 'On a date' }).click();
-  await expect(page.locator('#bwpx-voucher-send_on')).toBeVisible();
-});
-
-test('a gift voucher request is checked, then reaches the team, thanks the buyer and is kept', async ({ page }) => {
-  await page.goto(vouchersUrl);
-  await page.waitForTimeout(3500);
-  await page.fill('#bwpx-voucher-custom', '5');
-  await page.fill('#bwpx-voucher-recipient_name', 'Sam');
-  await page.fill('#bwpx-voucher-from', 'Alex Smash');
-  await page.fill('#bwpx-voucher-email', 'alex@example.com');
-  await page.getByRole('button', { name: /Request gift voucher/ }).click();
-
-  await expect(page.locator('.padlx-gift-voucher .padlx-form__notice')).toBeVisible();
-  await expect(page.locator('#bwpx-voucher-recipient_email-error')).toBeVisible();
-  await expect(page.locator('.padlx-gift-voucher .padlx-form__error', { hasText: 'whole-dollar amount' })).toBeVisible();
-  await expect(page.locator('#bwpx-voucher-recipient_name')).toHaveValue('Sam');
-  expect(readEnquiries()).toHaveLength(0);
-  expect(readMail()).toHaveLength(0);
-
-  const date = nextWeek();
-  await page.waitForTimeout(3500);
-  await page.fill('#bwpx-voucher-custom', '');
-  await page.locator('.padlx-form__chip', { hasText: '$50' }).click();
-  await page.fill('#bwpx-voucher-recipient_email', 'sam@example.com');
-  await page.fill('#bwpx-voucher-message', 'Happy birthday!');
-  await page.locator('.padlx-form__chip', { hasText: 'On a date' }).click();
-  await page.fill('#bwpx-voucher-send_on', date);
-  await page.getByRole('button', { name: 'Request gift voucher · $50' }).click();
-
-  await expect(page.getByRole('heading', { name: 'Thanks, we’ve got your request' })).toBeVisible();
-  const kept = readEnquiries();
-  expect(kept).toHaveLength(1);
-  expect(kept[0]).toMatchObject({ form: 'Gift voucher request', name: 'Alex Smash', email: 'alex@example.com' });
-  expect(kept[0].details).toContain('$50 voucher for Sam <sam@example.com>');
-  expect(kept[0].details).toContain('Message: Happy birthday!');
-
-  const mail = readMail();
-  expect(mail).toHaveLength(2);
-  expect(mail[0].to).toBe('info@padlx.com.au');
-  expect(mail[0].subject).toBe('Gift voucher request: $50 from Alex Smash');
-  expect(mail[0].message).toContain('Send: On ');
-  expect(mail[1].to).toBe('alex@example.com');
-  expect(mail[1].message).toContain('$50 PADLX gift voucher request for Sam');
+  await expect(page.locator('.padlx-gift-voucher')).toHaveCount(0);
 });

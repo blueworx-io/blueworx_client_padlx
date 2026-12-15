@@ -1,6 +1,6 @@
 <?php
 /**
- * Keeps junk out of the sign-up and waitlist forms: a list of blocked emails,
+ * Keeps junk out of the sign-up forms: a list of blocked emails,
  * a check that the form wasn't sent back too fast to be a person, and an
  * optional Cloudflare Turnstile "not a robot" box.
  */
@@ -9,7 +9,7 @@ namespace BlueWorx\PadlX;
 
 defined( 'ABSPATH' ) || exit;
 
-// No person fills in even the four-field waitlist form this fast.
+// No person fills in even a short form this fast.
 const MIN_SECONDS = 3;
 
 /**

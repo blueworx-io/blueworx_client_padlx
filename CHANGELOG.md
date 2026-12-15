@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.20.0
+
+- Old founding-sale code is gone: the waitlist form, the 150-number list, the founding spots counter and the gift voucher request form (vouchers are now sold through Square). The founding waitlist stays on the settings screen to read. Founding renewal dates, the documents email and the founding paid email are unchanged.
+
 ## 1.19.1
 
 - The team now gets an email when an XPass, Family or Corporate pass is paid for, saying which pass it was, with the buyer’s sign-up answers. Founding Membership emails are unchanged.

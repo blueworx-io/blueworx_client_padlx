@@ -45,7 +45,6 @@ class Blocks {
 		'section-pass-cards',
 		'section-photo-strip',
 		'section-newsletter',
-		'section-gift-voucher',
 	);
 
 	/**

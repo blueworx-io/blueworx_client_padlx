@@ -74,21 +74,6 @@ function save_join( array $values ) {
 }
 
 /**
- * Finds the account for the sign-up email, or creates one, then saves the founding answers to it.
- */
-function save_member( array $values ) {
-	$user_id = member_account( $values );
-	if ( is_wp_error( $user_id ) ) {
-		return $user_id;
-	}
-	update_user_meta( $user_id, META_ANSWERS, $values );
-	update_user_meta( $user_id, META_PLAN, $values['plan'] );
-	update_user_meta( $user_id, META_DATE, time() );
-	assign_number_from_list( $user_id, strtolower( $values['email'] ) );
-	return $user_id;
-}
-
-/**
  * The account for the sign-up email, made if there is none.
  *
  * @return int|\WP_Error
