@@ -48,6 +48,24 @@ function sanitize_blocked_list( $raw ) {
 	return implode( "\n", array_unique( $keep ) );
 }
 
+/**
+ * Turns the same emails away from SureForms forms.
+ *
+ * @param bool  $refuse    Whether the form is already refused.
+ * @param int   $form_id   The form.
+ * @param array $form_data What was sent, keyed by field.
+ * @return bool
+ */
+function refuse_blocked_in_sureforms( $refuse, $form_id, $form_data ) {
+	foreach ( (array) $form_data as $key => $value ) {
+		if ( 0 === strpos( (string) $key, 'srfm-email-' ) && blocked_email( $value ) ) {
+			return true;
+		}
+	}
+	return $refuse;
+}
+add_filter( 'srfm_additional_restriction_check', __NAMESPACE__ . '\refuse_blocked_in_sureforms', 10, 3 );
+
 function turnstile_on() {
 	return '' !== setting( 'turnstile_site_key' ) && '' !== setting( 'turnstile_secret_key' );
 }

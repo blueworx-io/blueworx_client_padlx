@@ -1,7 +1,7 @@
 === BlueWorx Client | PadlX ===
 Requires at least: 6.3
 Requires PHP: 7.4
-Stable tag: 1.17.0
+Stable tag: 1.18.0
 
 PadlX founding member sign-up and welcome pages, founding renewal dates, the checkout schedule, the under-18 pop-up and the documents email.
 
@@ -17,6 +17,12 @@ Founding members can be filtered on the Users screen. Checkout links, the notifi
 Membership start date (same screen): founding members who pay before the start date have their first renewal moved to one month or one year after it, so they are not billed again until a full period after opening. Nobody is charged extra. Existing founding members can be previewed and moved with one button, and every change is logged.
 
 == Changelog ==
+
+= 1.18.0 =
+* Pages can now be built from WordPress's own blocks and SureForms and still match the Figma design, so the team can edit every heading, picture and button.
+* The site header and footer can be built as blocks too: the menu with its drop-downs, the phone menu, and the footer with the large logo.
+* The text fonts load from the site itself instead of Google, so visitors see the right fonts before they accept cookies.
+* Emails on the blocked list are turned away by SureForms forms as well.
 
 = 1.17.0 =
 * The live pages now match the signed-off Figma design: form labels, choice pills and FAQs no longer pick up the theme's bold text and boxes, the coach panel shows again, and the Home, pass, Premier, newsletter and "More ways to play" sections are laid out as designed.
