@@ -404,6 +404,14 @@
 	}
 }
 
+.padlx-newsletter .padlx-thanks {
+	align-items: center;
+}
+
+:is(.padlx-newsletter, #padlx) .srfm-success-box .padlx-thanks :is(h3, p) {
+	text-align: center;
+}
+
 /* The small print under a form goes once the form has been sent. */
 .padlx-enquiry-form__card:has(.srfm-success-box.srfm-active) > p {
 	display: none;

@@ -54,3 +54,15 @@ test('a blocked email is refused by SureForms forms', () => {
   expect(answer('bot@junk.example')).toBe('refused');
   expect(answer('person@example.com')).toBe('let in');
 });
+
+test('a thank-you email is skipped when no email was given', () => {
+  const sends = (email) => wpPhp(`
+    $id = wp_insert_post( array( 'post_type' => 'post', 'post_status' => 'draft', 'post_title' => 'Form stand-in' ) );
+    update_post_meta( $id, '_srfm_email_notification', array( array( 'id' => 1, 'email_to' => 'team@example.com' ), array( 'id' => 2, 'email_to' => '{form:email}' ) ) );
+    $data = array( 'srfm-email-abc-lbl-x-email' => '${email}' );
+    echo ( apply_filters( 'srfm_should_send_email', true, 1, $id, $data ) ? 'team ' : '' ) . ( apply_filters( 'srfm_should_send_email', true, 2, $id, $data ) ? 'person' : '' );
+    wp_delete_post( $id, true );
+  `);
+  expect(sends('')).toBe('team');
+  expect(sends('person@example.com')).toBe('team person');
+});

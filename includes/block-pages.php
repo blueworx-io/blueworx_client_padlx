@@ -140,3 +140,29 @@ function without_inner_box( $html, $block ) {
 }
 add_filter( 'render_block_core/group', __NAMESPACE__ . '\without_inner_box', 9, 2 );
 add_filter( 'render_block_core/group', __NAMESPACE__ . '\without_inner_box', 11, 2 );
+
+/**
+ * Skips a SureForms thank-you email when the person left their email empty. Email is optional on the
+ * coaching form, and an email with nobody to go to is logged as a failure.
+ *
+ * @param bool  $send            Whether the email is to be sent.
+ * @param int   $notification_id Which of the form's emails.
+ * @param int   $form_id         The form.
+ * @param array $form_data       What was sent, keyed by field.
+ * @return bool
+ */
+function skip_email_without_address( $send, $notification_id, $form_id, $form_data ) {
+	foreach ( (array) get_post_meta( (int) $form_id, '_srfm_email_notification', true ) as $item ) {
+		if ( (int) ( $item['id'] ?? 0 ) !== (int) $notification_id || 0 !== strpos( (string) ( $item['email_to'] ?? '' ), '{form:' ) ) {
+			continue;
+		}
+		foreach ( (array) $form_data as $key => $value ) {
+			if ( 0 === strpos( (string) $key, 'srfm-email-' ) && is_email( $value ) ) {
+				return $send;
+			}
+		}
+		return false;
+	}
+	return $send;
+}
+add_filter( 'srfm_should_send_email', __NAMESPACE__ . '\skip_email_without_address', 10, 4 );
