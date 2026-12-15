@@ -14,8 +14,6 @@ function settings() {
 	$all   = wp_parse_args(
 		is_array( $saved ) ? $saved : array(),
 		array(
-			'annual_checkout_url'  => '',
-			'monthly_checkout_url' => '',
 			'checkout_xpass_peak'           => '',
 			'checkout_xpass_off-peak'       => '',
 			'checkout_family_peak'          => '',
@@ -45,14 +43,6 @@ function settings() {
 function setting( $key ) {
 	$all = settings();
 	return isset( $all[ $key ] ) ? $all[ $key ] : '';
-}
-
-function checkout_url( $plan ) {
-	$saved = setting( 'monthly' === $plan ? 'monthly_checkout_url' : 'annual_checkout_url' );
-	if ( $saved ) {
-		return $saved;
-	}
-	return 'monthly' === $plan ? CHECKOUT_MONTHLY : CHECKOUT_ANNUAL;
 }
 
 /**
@@ -101,8 +91,6 @@ function sanitize_settings( $input ) {
 	$input = is_array( $input ) ? $input : array();
 	$date  = sanitize_text_field( $input['start_date'] ?? '' );
 	return array(
-		'annual_checkout_url'  => esc_url_raw( trim( $input['annual_checkout_url'] ?? '' ) ),
-		'monthly_checkout_url' => esc_url_raw( trim( $input['monthly_checkout_url'] ?? '' ) ),
 		'checkout_xpass_peak'           => esc_url_raw( trim( $input['checkout_xpass_peak'] ?? '' ) ),
 		'checkout_xpass_off-peak'       => esc_url_raw( trim( $input['checkout_xpass_off-peak'] ?? '' ) ),
 		'checkout_family_peak'          => esc_url_raw( trim( $input['checkout_family_peak'] ?? '' ) ),
@@ -163,8 +151,6 @@ function render_settings_page() {
 			<?php settings_fields( 'bwpx_settings' ); ?>
 			<table class="form-table" role="presentation">
 				<?php
-				$field( 'annual_checkout_url', __( 'Annual checkout link', 'blueworx-client-padlx' ), 'url', __( 'Leave blank to use the $2,519 annual Founding price.', 'blueworx-client-padlx' ) );
-				$field( 'monthly_checkout_url', __( 'Monthly checkout link', 'blueworx-client-padlx' ), 'url', __( 'Leave blank to use the $229 monthly Founding price.', 'blueworx-client-padlx' ) );
 				foreach ( passes() as $pass_key => $pass ) {
 					foreach ( pass_times() as $times_key => $times ) {
 						$field(
@@ -197,7 +183,7 @@ function render_settings_page() {
 			</table>
 
 			<h2><?php esc_html_e( 'Spam protection', 'blueworx-client-padlx' ); ?></h2>
-			<p><?php esc_html_e( 'Applies to the sign-up and waitlist forms. Forms sent back faster than a person could fill them in are always turned away.', 'blueworx-client-padlx' ); ?></p>
+			<p><?php esc_html_e( 'Applies to the sign-up forms. Forms sent back faster than a person could fill them in are always turned away.', 'blueworx-client-padlx' ); ?></p>
 			<table class="form-table" role="presentation">
 				<tr>
 					<th scope="row"><label for="bwpx-blocked_emails"><?php esc_html_e( 'Blocked emails', 'blueworx-client-padlx' ); ?></label></th>
@@ -213,8 +199,6 @@ function render_settings_page() {
 			</table>
 			<?php submit_button(); ?>
 		</form>
-
-		<?php render_number_list_form(); ?>
 
 		<?php render_waitlist_admin(); ?>
 		<?php render_enquiries_admin(); ?>

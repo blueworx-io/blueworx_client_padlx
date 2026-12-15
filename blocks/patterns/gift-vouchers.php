@@ -27,23 +27,6 @@ return array(
 		),
 	),
 	array(
-		'section-gift-voucher',
-		array(
-			'anchor'        => 'voucher',
-			'cardLabel'     => 'GIFT VOUCHER',
-			'cardText'      => 'For the love of the game.',
-			'note'          => 'Delivered by email. Redeemable at both centres on [court hire, coaching, food & drinks and the pro shop].',
-			'heading'       => 'Send a gift voucher',
-			'amounts'       => array( '50', '100', '150', '200' ),
-			'defaultAmount' => '100',
-			'submitLabel'   => 'Request gift voucher',
-			'finePrint'     => '[Voucher terms placeholder: validity, refunds.]',
-			'formName'      => 'Gift voucher request',
-			'thanksHeading' => 'Thanks, we’ve got your request',
-			'thanksText'    => 'We’ll be in touch shortly to take payment, then we’ll email the voucher. We’ve sent you a copy of your request.',
-		),
-	),
-	array(
 		'section-pathway',
 		array(
 			'eyebrow'     => 'HOW IT WORKS',

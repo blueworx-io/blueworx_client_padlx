@@ -15,17 +15,6 @@ const MU_PLUGIN = `<?php
  * Description: Written by tests/global-setup.js into the disposable test site only. Never shipped.
  */
 
-// The number of founding spots left, as set by the test. No value means SureCart is not limiting them.
-add_filter( 'bwpx_founding_spots', function ( $spots ) {
-	$test = get_option( 'bwpx_test_spots', null );
-	return null === $test ? null : (int) $test;
-} );
-
-// Founding sales stay open unless the test says they have closed.
-add_filter( 'bwpx_founding_closes', function ( $when ) {
-	return get_option( 'bwpx_test_closed' ) ? '2000-01-01 00:00' : '2099-01-01 00:00';
-} );
-
 // Keep every email the plugin sends, and send none.
 add_filter( 'pre_wp_mail', function ( $pre, $atts ) {
 	$mail   = get_option( 'bwpx_test_mail', array() );
