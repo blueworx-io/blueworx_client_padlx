@@ -20,6 +20,8 @@ function settings() {
 			'checkout_xpass_off-peak'       => '',
 			'checkout_family_peak'          => '',
 			'checkout_family_off-peak'      => '',
+			'checkout_corporate_peak'       => '',
+			'checkout_corporate_off-peak'   => '',
 			'notify_email'         => 'info@padlx.com.au',
 			'whatsapp_url'         => '',
 			'playtomic_url'        => '',
@@ -84,6 +86,8 @@ function sanitize_settings( $input ) {
 		'checkout_xpass_off-peak'       => esc_url_raw( trim( $input['checkout_xpass_off-peak'] ?? '' ) ),
 		'checkout_family_peak'          => esc_url_raw( trim( $input['checkout_family_peak'] ?? '' ) ),
 		'checkout_family_off-peak'      => esc_url_raw( trim( $input['checkout_family_off-peak'] ?? '' ) ),
+		'checkout_corporate_peak'       => esc_url_raw( trim( $input['checkout_corporate_peak'] ?? '' ) ),
+		'checkout_corporate_off-peak'   => esc_url_raw( trim( $input['checkout_corporate_off-peak'] ?? '' ) ),
 		'notify_email'         => sanitize_email( $input['notify_email'] ?? '' ),
 		'whatsapp_url'         => esc_url_raw( trim( $input['whatsapp_url'] ?? '' ) ),
 		'playtomic_url'        => esc_url_raw( trim( $input['playtomic_url'] ?? '' ) ),
@@ -112,7 +116,6 @@ add_action(
 
 function render_settings_page() {
 	$s     = settings();
-	$pages = get_option( PAGES_OPTION, array() );
 	$field = function ( $key, $label, $type = 'url', $help = '' ) use ( $s ) {
 		printf(
 			'<tr><th scope="row"><label for="bwpx-%1$s">%2$s</label></th><td><input type="%3$s" id="bwpx-%1$s" name="%4$s[%1$s]" value="%5$s" class="regular-text">%6$s</td></tr>',
@@ -130,16 +133,10 @@ function render_settings_page() {
 
 		<p><a href="<?php echo esc_url( add_query_arg( 'bwpx_founding', 1, admin_url( 'users.php' ) ) ); ?>"><?php esc_html_e( 'See all founding members', 'blueworx-client-padlx' ); ?></a></p>
 
-		<?php if ( ! empty( $pages['signup'] ) || ! empty( $pages['welcome'] ) ) : ?>
-			<p>
-				<?php if ( ! empty( $pages['signup'] ) && get_post( $pages['signup'] ) ) : ?>
-					<a href="<?php echo esc_url( get_edit_post_link( $pages['signup'] ) ); ?>"><?php esc_html_e( 'Sign-up page', 'blueworx-client-padlx' ); ?></a>
-				<?php endif; ?>
-				<?php if ( ! empty( $pages['welcome'] ) && get_post( $pages['welcome'] ) ) : ?>
-					&nbsp;·&nbsp;<a href="<?php echo esc_url( get_edit_post_link( $pages['welcome'] ) ); ?>"><?php esc_html_e( 'Welcome page', 'blueworx-client-padlx' ); ?></a>
-				<?php endif; ?>
-			</p>
-		<?php endif; ?>
+		<p>
+			<a href="<?php echo esc_url( (string) get_edit_post_link( page_id( 'signup' ) ) ); ?>"><?php esc_html_e( 'Sign-up page', 'blueworx-client-padlx' ); ?></a>
+			&nbsp;·&nbsp;<a href="<?php echo esc_url( (string) get_edit_post_link( page_id( 'welcome' ) ) ); ?>"><?php esc_html_e( 'Thank-you page', 'blueworx-client-padlx' ); ?></a>
+		</p>
 
 		<form method="post" action="options.php">
 			<?php settings_fields( 'bwpx_settings' ); ?>

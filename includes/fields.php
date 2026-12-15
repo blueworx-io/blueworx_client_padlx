@@ -92,13 +92,28 @@ function fields() {
  * here: it is shown as coming soon until its prices are set.
  */
 function passes() {
+	// Family and Corporate are the same pass under two names.
+	$court_pass = array(
+		'hours'  => 6,
+		'rows'   => array(
+			'Valid at'     => 'Burleigh Heads',
+			'Who can come' => 'Up to 10 people, 4 playing at a time',
+			'Expires'      => '12 months after purchase',
+		),
+		'note'   => 'Covers the court, not named people. No age limit, and anyone can buy it. Book up to 7 days in advance. If a booking is rained out, you aren’t charged and keep the hour. No cancellations or refunds, except where required by law.',
+		'prices' => array(
+			'peak'     => array( '$500', 'pay for 5' ),
+			'off-peak' => array( '$400', 'pay for 5' ),
+		),
+	);
+
 	return array(
-		'xpass'  => array(
+		'xpass'     => array(
 			'name'   => 'XPass',
-			'blurb'  => 'Buy 10 one-hour court slots, get 12. Peak $1,000 or off-peak $800. Use them at Burleigh Heads, and at Arundel once it opens.',
+			'blurb'  => 'Buy 10 one-hour court slots, get 12. Peak $1,000 or off-peak $800. Use them at Burleigh Heads.',
 			'hours'  => 12,
 			'rows'   => array(
-				'Valid at' => 'Burleigh Heads & Arundel (once open)',
+				'Valid at' => 'Burleigh Heads',
 				'Expires'  => '12 months after purchase',
 			),
 			'note'   => 'No refunds. Transferable. Book up to 7 days in advance.',
@@ -107,20 +122,14 @@ function passes() {
 				'off-peak' => array( '$800', 'normally $960' ),
 			),
 		),
-		'family' => array(
-			'name'   => 'Family',
-			'blurb'  => 'Buy 5 hours of family court time, get 6. Peak $500 or off-peak $400.',
-			'hours'  => 6,
-			'rows'   => array(
-				'Valid at' => 'Burleigh Heads',
-				'Term'     => '[Fixed period TBC]',
-			),
-			'note'   => '[Family terms placeholder: who’s included, booking period, term, cancellations.]',
-			'prices' => array(
-				'peak'     => array( '$500', 'pay for 5' ),
-				'off-peak' => array( '$400', 'pay for 5' ),
-			),
-		),
+		'family'    => array(
+			'name'  => 'Family',
+			'blurb' => 'Buy 5 hours of court time, get the 6th included. Peak $500 or off-peak $400. Bring up to 10 people.',
+		) + $court_pass,
+		'corporate' => array(
+			'name'  => 'Corporate',
+			'blurb' => 'Court time for your team. Buy 5 hours, get the 6th included. Peak $500 or off-peak $400. Bring up to 10 people.',
+		) + $court_pass,
 	);
 }
 

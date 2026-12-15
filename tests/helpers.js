@@ -21,21 +21,17 @@ function setClosed(closed) {
   wpPhp(`update_option('bwpx_test_closed', ${closed ? 1 : 0});`);
 }
 
-// Makes sure the Founding Membership page exists, is published and uses the sign-up template.
-// Returns its address.
-function ensureSignupPage() {
-  return wpPhp(`
+// Publishes the Join and thank-you pages the plugin made, so they take over from the old ones.
+// Returns their addresses.
+function publishJoinPages() {
+  const [join, thanks] = wpPhp(`
     $pages = get_option('bwpx_pages', array());
-    $id = ! empty($pages['signup']) ? (int) $pages['signup'] : 0;
-    if ( ! $id || ! get_post($id) ) {
-      $id = wp_insert_post(array('post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Founding Membership', 'post_name' => 'founding-membership'));
-      $pages['signup'] = $id;
-      update_option('bwpx_pages', $pages, false);
+    foreach ( array('join', 'thanks') as $key ) {
+      wp_update_post(array('ID' => $pages[$key], 'post_status' => 'publish'));
+      echo get_permalink($pages[$key]) . ' ';
     }
-    wp_update_post(array('ID' => $id, 'post_status' => 'publish'));
-    update_post_meta($id, '_wp_page_template', 'bwpx-founding-signup');
-    echo get_permalink($id);
-  `);
+  `).split(' ');
+  return { join, thanks };
 }
 
 function clearWaitlist() {
@@ -52,4 +48,4 @@ function readMail() {
   return JSON.parse(wpPhp("echo wp_json_encode( array_values( get_option('bwpx_test_mail', array()) ) );"));
 }
 
-module.exports = { wpPhp, setSpots, setClosed, ensureSignupPage, clearWaitlist, readWaitlist, readMail };
+module.exports = { wpPhp, setSpots, setClosed, publishJoinPages, clearWaitlist, readWaitlist, readMail };

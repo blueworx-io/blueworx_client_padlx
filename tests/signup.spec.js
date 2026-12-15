@@ -1,12 +1,13 @@
-// The membership sign-up page: XPass or Family, peak or off-peak, then on to that pass's checkout.
-// Premier shows as coming soon and cannot be chosen. A pass with no checkout link yet asks people
-// to email instead of losing them, and the welcome page then greets them for the pass they bought.
+// The Join page: XPass, Family or Corporate, peak or off-peak, then on to that pass's checkout.
+// Premier shows as coming soon and cannot be chosen, and the questions wait until a pass is. A pass
+// with no checkout link yet asks people to email instead of losing them. After paying they land on
+// the thank-you page, and the old pages' addresses lead to the new ones.
 
 const { test, expect } = require('@playwright/test');
-const { wpPhp, ensureSignupPage } = require('./helpers');
+const { wpPhp, publishJoinPages } = require('./helpers');
 
 let signupUrl;
-let welcomeUrl;
+let thanksUrl;
 let checkoutUrl;
 
 function setCheckout(url) {
@@ -51,19 +52,7 @@ async function fillForm(page, email) {
 }
 
 test.beforeAll(() => {
-  signupUrl = ensureSignupPage();
-  welcomeUrl = wpPhp(`
-    $pages = get_option('bwpx_pages', array());
-    $id = ! empty($pages['welcome']) ? (int) $pages['welcome'] : 0;
-    if ( ! $id || ! get_post($id) ) {
-      $id = wp_insert_post(array('post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Welcome', 'post_name' => 'welcome'));
-      $pages['welcome'] = $id;
-      update_option('bwpx_pages', $pages, false);
-    }
-    wp_update_post(array('ID' => $id, 'post_status' => 'publish'));
-    update_post_meta($id, '_wp_page_template', 'bwpx-founding-welcome');
-    echo get_permalink($id);
-  `);
+  ({ join: signupUrl, thanks: thanksUrl } = publishJoinPages());
   // A page on the test site stands in for SureCart's checkout.
   checkoutUrl = wpPhp("echo home_url('/?fake-checkout=xpass-off-peak');");
 });
@@ -73,23 +62,36 @@ test.afterAll(() => {
   forgetPerson('robin@example.com');
 });
 
-test('the page offers XPass and Family, with Premier coming soon', async ({ page }) => {
+test('the page offers three passes, with Premier coming soon', async ({ page }) => {
   await page.goto(signupUrl);
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Join PADLX' })).toBeVisible();
-  await expect(page.getByText('STRICTLY LIMITED')).toHaveCount(0);
+  await expect(page.locator('.padlx-section h1')).toHaveText('Join PADLX');
+  await expect(page.locator('.bwpx-header')).toHaveCount(0);
   await expect(page.locator('.bwpx-plan--soon')).toContainText('Coming soon');
-  await expect(page.locator('input[name="bwpx[membership]"]')).toHaveCount(2);
-  await expect(page.locator('#bwpx-membership-xpass')).toBeChecked();
-  await expect(page.locator('#bwpx-times-peak')).toBeChecked();
-  await expect(page.locator('.bwpx-sumpass--xpass-peak')).toBeVisible();
-  await expect(page.locator('.bwpx-sumpass--xpass-peak')).toContainText('$1,000');
+  await expect(page.locator('.bwpx-plan--soon')).not.toContainText('$');
+  await expect(page.locator('input[name="bwpx[membership]"]')).toHaveCount(3);
+  const words = await page.locator('.bwpx').innerText();
+  expect(words).not.toMatch(/founding|arundel opens|once it opens|\[|TBC|placeholder/i);
+});
 
-  // The summary follows the choice.
-  await page.locator('label[for], .bwpx-plan', { hasText: 'Family' }).first().click();
+test('the questions wait until a pass is chosen', async ({ page }) => {
+  await page.goto(signupUrl);
+
+  const questions = [page.getByRole('heading', { name: 'About you' }), page.getByRole('heading', { name: 'Your game' }), page.getByRole('button', { name: 'Continue to secure checkout' })];
+  for (const question of questions) await expect(question).toBeHidden();
+  await expect(page.locator('.bwpx-sumnone')).toBeVisible();
+
+  await page.locator('.bwpx-plan', { hasText: 'Corporate' }).click();
+  for (const question of questions) await expect(question).toBeVisible();
+  await expect(page.locator('.bwpx-sumnone')).toBeHidden();
+  await expect(page.locator('.bwpx-sumpass--corporate-peak')).toContainText('$500');
+
+  // The summary follows the choice, and carries the Family terms.
+  await page.locator('.bwpx-plan', { hasText: 'Family' }).click();
   await page.locator('.bwpx-choice', { hasText: 'Off-peak' }).click();
-  await expect(page.locator('.bwpx-sumpass--family-off-peak')).toBeVisible();
-  await expect(page.locator('.bwpx-sumpass--xpass-peak')).toBeHidden();
+  await expect(page.locator('.bwpx-sumpass:visible')).toHaveCount(1);
+  await expect(page.locator('.bwpx-sumpass--family-off-peak')).toContainText('Up to 10 people, 4 playing at a time');
+  await expect(page.locator('.bwpx-sumpass--family-off-peak')).toContainText('rained out');
 });
 
 test('a link from the Home page arrives with that pass chosen', async ({ page }) => {
@@ -113,7 +115,7 @@ test('with no checkout link yet, people are asked to email and nothing is saved'
   expect(joinOf('robin@example.com')).toBe('none');
 });
 
-test('a sign-up goes on to its checkout, and the welcome page greets them for that pass', async ({ page }) => {
+test('a sign-up goes on to its checkout, and paying lands on the thank-you page', async ({ page }) => {
   setCheckout(checkoutUrl);
   forgetPerson('robin@example.com');
   await page.goto(`${signupUrl}${signupUrl.includes('?') ? '&' : '?'}membership=xpass-off-peak`);
@@ -126,12 +128,49 @@ test('a sign-up goes on to its checkout, and the welcome page greets them for th
   // Saved as a pass sign-up, not as a founding member.
   expect(joinOf('robin@example.com')).toBe('xpass-off-peak|not-founding');
 
-  await page.goto(welcomeUrl);
-  await expect(page.getByRole('heading', { level: 1, name: 'Welcome to PADLX.' })).toBeVisible();
-  await expect(page.getByText('XPASS · OFF-PEAK')).toBeVisible();
-  await expect(page.getByText('robin@example.com')).toBeVisible();
-  await expect(page.getByText('10% OFF', { exact: true })).toBeVisible();
-  await expect(page.getByText('Welcome to the 150')).toHaveCount(0);
-  await expect(page.getByText('Three phases')).toHaveCount(0);
-  await expect(page.locator('a', { hasText: 'Join on WhatsApp' })).toHaveAttribute('href', 'https://chat.whatsapp.com/H15Yc88y7Dn94N2h68ICot');
+  // SureCart's own confirmation page passes them on to ours.
+  const confirmation = wpPhp(`
+    $old = get_page_by_path('order-confirmation-test');
+    if ( $old ) { wp_delete_post( $old->ID, true ); }
+    echo get_permalink( wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Paid', 'post_name' => 'order-confirmation-test', 'post_content' => '<!-- wp:surecart/order-confirmation /-->' ) ) );
+  `);
+  await page.goto(confirmation);
+  await expect(page.locator('.padlx-section h1')).toHaveText('Thank you');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  expect((await page.locator('.padlx-section').allInnerTexts()).join(' ')).not.toMatch(/mohr|whatsapp|the 150/i);
+});
+
+test('the old addresses lead to the new pages and keep the pass that was linked', async ({ page }) => {
+  // Two stand-ins for the old pages, as on a site that had them before.
+  const [oldSignup, oldWelcome] = wpPhp(`
+    $pages = get_option('bwpx_pages', array());
+    foreach ( array( 'signup' => array( 'founding-membership', 'bwpx-founding-signup' ), 'welcome' => array( 'welcome', 'bwpx-founding-welcome' ) ) as $key => $old ) {
+      $pages[$key] = wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $old[0], 'post_name' => $old[0] ) );
+      update_post_meta( $pages[$key], '_wp_page_template', $old[1] );
+      echo get_permalink( $pages[$key] ) . ' ';
+    }
+    update_option('bwpx_pages', $pages, false);
+  `).split(' ');
+  const onlyDraft = (status) => wpPhp(`$pages = get_option('bwpx_pages'); wp_update_post( array( 'ID' => $pages['join'], 'post_status' => '${status}' ) );`);
+
+  try {
+    await page.goto(`${oldSignup}${oldSignup.includes('?') ? '&' : '?'}membership=family-peak&email=a%2Bb@example.com`);
+    await expect(page.locator('.bwpx--in-page')).toBeVisible();
+    await expect(page.locator('#bwpx-membership-family')).toBeChecked();
+    await expect(page.locator('#bwpx-email')).toHaveValue('a+b@example.com');
+    await page.goto(oldWelcome);
+    await expect(page.locator('.padlx-section h1')).toHaveText('Thank you');
+
+    // With the new page back in draft, the old one is in use again.
+    onlyDraft('draft');
+    await page.goto(oldSignup);
+    await expect(page.locator('.bwpx-header')).toBeVisible();
+  } finally {
+    onlyDraft('publish');
+    wpPhp(`
+      $pages = get_option('bwpx_pages');
+      foreach ( array( 'signup', 'welcome' ) as $key ) { wp_delete_post( $pages[$key], true ); unset( $pages[$key] ); }
+      update_option('bwpx_pages', $pages, false);
+    `);
+  }
 });

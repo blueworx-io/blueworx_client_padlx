@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "padlx/join-form",
+	"title": "Membership sign-up form",
+	"category": "design",
+	"icon": "id-alt",
+	"description": "Choose a pass, answer the questions, then go to checkout. Use it once, on the Join page.",
+	"textdomain": "blueworx-client-padlx",
+	"attributes": {
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [ "full" ]
+	},
+	"editorScript": "file:./edit.js",
+	"render": "file:./render.php"
+}

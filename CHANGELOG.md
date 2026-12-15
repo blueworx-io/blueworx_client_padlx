@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.19.0
+
+- A new Join PADLX page under the site's own menu and footer, selling XPass, Family and the new Corporate pass. Premier just says coming soon. The questions appear once a pass is chosen.
+- A new, simple thank-you page after paying, in place of the Welcome page.
+- Both arrive as drafts. Publishing one puts it to work, and the old page's address then leads to it. Turning it back into a draft brings the old page back.
+- The Family pass shows its real terms, and XPass is for Burleigh Heads only. Add the Corporate checkout links under Users → Founding Members; until then people are asked to email.
+
 ## 1.18.0
 
 - Pages can now be built from WordPress's own blocks and SureForms and still match the Figma design, so the team can edit every heading, picture and button.

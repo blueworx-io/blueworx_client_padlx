@@ -712,6 +712,10 @@
 	border-top: 1px solid var(--color-on-primary);
 }
 
+.padlx-pathway .padlx-pathway__step a {
+	color: inherit;
+}
+
 .padlx-pathway .padlx-pathway__note {
 	display: flex;
 	align-items: center;

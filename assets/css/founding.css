@@ -1099,10 +1099,6 @@ body.bwpx-body {
 
 /* Membership sign-up: Premier (coming soon) beside the passes, peak or off-peak, and the summary for the pass chosen. */
 
-.bwpx .bwpx-plans--three {
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .bwpx .bwpx-plan--soon {
 	cursor: default;
 }
@@ -1129,7 +1125,9 @@ body.bwpx-body {
 .bwpx:has(#bwpx-membership-xpass:checked):has(#bwpx-times-peak:checked) .bwpx-sumpass--xpass-peak,
 .bwpx:has(#bwpx-membership-xpass:checked):has(#bwpx-times-off-peak:checked) .bwpx-sumpass--xpass-off-peak,
 .bwpx:has(#bwpx-membership-family:checked):has(#bwpx-times-peak:checked) .bwpx-sumpass--family-peak,
-.bwpx:has(#bwpx-membership-family:checked):has(#bwpx-times-off-peak:checked) .bwpx-sumpass--family-off-peak {
+.bwpx:has(#bwpx-membership-family:checked):has(#bwpx-times-off-peak:checked) .bwpx-sumpass--family-off-peak,
+.bwpx:has(#bwpx-membership-corporate:checked):has(#bwpx-times-peak:checked) .bwpx-sumpass--corporate-peak,
+.bwpx:has(#bwpx-membership-corporate:checked):has(#bwpx-times-off-peak:checked) .bwpx-sumpass--corporate-off-peak {
 	display: flex;
 }
 
@@ -1138,14 +1136,37 @@ body.bwpx-body {
 	border: 2px solid var(--c-highlight);
 }
 
-@media (max-width: 760px) {
-	.bwpx .bwpx-plans--three {
+@media (max-width: 420px) {
+	.bwpx .bwpx-cards--two {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
-@media (max-width: 420px) {
-	.bwpx .bwpx-cards--two {
-		grid-template-columns: minmax(0, 1fr);
+/* The questions wait until a pass is chosen. A browser too old for :has() shows them from the start. */
+
+.bwpx:not(:has(.bwpx-plan .bwpx-choice__input:checked)) .bwpx-step--later,
+.bwpx:has(.bwpx-plan .bwpx-choice__input:checked) .bwpx-sumnone {
+	display: none;
+}
+
+.bwpx .bwpx-sumnone {
+	padding-right: 48px;
+}
+
+/* The form inside a page with the site's own header and footer: its edges line up with the other sections. */
+
+.bwpx--in-page .bwpx-main {
+	max-width: calc(1200px + 2 * var(--gutter));
+	margin: 0 auto;
+	padding-top: 64px;
+}
+
+@media (max-width: 760px) {
+	.bwpx.bwpx--in-page {
+		--gutter: 20px;
+	}
+
+	.bwpx--in-page .bwpx-main {
+		padding-top: 40px;
 	}
 }
