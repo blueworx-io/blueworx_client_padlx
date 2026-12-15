@@ -2,7 +2,7 @@
 /**
  * Where the Aero Matics heading font is served from.
  *
- * The font files are not part of the plugin. The site's copy went missing, so headings fell back
+ * Rubik and Exo 2 are part of the plugin (assets/fonts). Aero Matics is licensed, so its files are not. The site's copy went missing, so headings fell back
  * to Rubik. This finds the files wherever they are: in the plugin's assets/fonts folder if they
  * have been added there, otherwise in the media library (uploaded under any month), otherwise at
  * the old August 2026 address. It also lets administrators upload .woff and .woff2 files.
@@ -79,6 +79,39 @@ function font_face_css( $italic = false ) {
 		);
 	}
 	return $css;
+}
+
+/**
+ * Rubik's files by weight.
+ *
+ * @return array<int,string>
+ */
+function rubik_files() {
+	return array(
+		400 => URL . 'assets/fonts/rubik-400.woff2',
+		500 => URL . 'assets/fonts/rubik-500.woff2',
+	);
+}
+
+/**
+ * Loads every PadlX font from this site. Rubik and Exo 2 used to come from Google, which the cookie
+ * banner holds back until a visitor accepts, so people saw a stand-in font first.
+ */
+function enqueue_fonts() {
+	if ( wp_style_is( 'padlx-fonts', 'registered' ) ) {
+		wp_enqueue_style( 'padlx-fonts' );
+		return;
+	}
+
+	$css = font_face_css( true );
+	foreach ( rubik_files() as $weight => $url ) {
+		$css .= sprintf( "@font-face{font-family:'Rubik';src:url('%s') format('woff2');font-weight:%d;font-style:normal;font-display:swap}", esc_url_raw( $url ), $weight );
+	}
+	$css .= sprintf( "@font-face{font-family:'Exo 2';src:url('%s') format('woff2');font-weight:400;font-style:italic;font-display:swap}", esc_url_raw( URL . 'assets/fonts/exo-2-italic.woff2' ) );
+
+	wp_register_style( 'padlx-fonts', false, array(), VERSION );
+	wp_enqueue_style( 'padlx-fonts' );
+	wp_add_inline_style( 'padlx-fonts', $css );
 }
 
 // Let administrators upload the font files to the media library.

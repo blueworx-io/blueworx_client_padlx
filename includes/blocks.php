@@ -131,14 +131,13 @@ class Blocks {
 
 	/**
 	 * The PadlX fonts, on pages built from the sections and in the editor. Aero Matics comes from
-	 * font_base_url(); Rubik and Exo 2 from Google Fonts.
+	 * font_base_url(); Rubik and Exo 2 from the plugin.
 	 */
 	public static function enqueue_fonts() {
 		if ( ! is_admin() && ! self::page_has_sections() ) {
 			return;
 		}
-		wp_enqueue_style( 'padlx-fonts', 'https://fonts.googleapis.com/css2?family=Exo+2:ital@1&family=Rubik:wght@400;500&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google serves its own cache headers.
-		wp_add_inline_style( 'padlx-fonts', \BlueWorx\PadlX\font_face_css() );
+		\BlueWorx\PadlX\enqueue_fonts();
 	}
 
 	/**

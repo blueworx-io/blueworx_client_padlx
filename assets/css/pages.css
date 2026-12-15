@@ -1,0 +1,2525 @@
+/*
+ * The PadlX page designs, for pages built from WordPress's own blocks: groups, headings, paragraphs,
+ * pictures, buttons and questions, each carrying one of these class names. Values come from the PadlX
+ * Figma file's Design system (aRj6y9KTB7HLUxyggpKc2J).
+ */
+
+/* Colours, fonts, sizes and spaces. */
+/*
+ * The theme's named colours, fonts, sizes and spaces, for as long as the site is not yet on the
+ * BlueWorx theme. Sections only ever use these names (var(--color-primary) and friends) and never
+ * type a colour, font or size of their own, so moving the site to the theme means deleting this file.
+ *
+ * It is the only place in the plugin that defines them. Scoped to the sections themselves (and
+ * :where keeps specificity at zero) so nothing reaches the rest of the site, and the theme's own
+ * values win once it is installed. Values come from the PadlX Figma file's Design system
+ * (aRj6y9KTB7HLUxyggpKc2J). Names marked "not yet in Figma" are ones the designs use as fixed
+ * values; the theme needs them too.
+ */
+:where(.padlx-section, .padlx-header, .padlx-footer) {
+	--color-primary: #612b16;
+	--color-on-primary: #f3ede1;
+	--color-text: #612b16;
+	--color-text-muted: #835c3a;
+	--color-bg: #f3ede1;
+	--color-surface: #efe7d8;
+	--color-accent: #d9b48f;
+	--color-accent-tint: #efe6d8;
+	--color-border-strong: #a0734c;
+	--color-border: #612b16;
+	--color-placeholder: #835c3a;
+	--color-dark-raised: #221f20;
+	--color-on-photo: #fff;
+
+	/* Not yet in Figma: the panel colours of the link cards and call-to-action bands. */
+	--color-tone-olive: #647042;
+	--color-tone-navy: #1f2f50;
+
+	/* The flat shade over the homepage hero photo: the theme's "overlay". */
+	--overlay: rgba(20, 15, 13, 0.42);
+
+	/* Not yet in Figma: the shading laid over photos so words on them stay readable. */
+	--color-shade-strong: rgba(0, 0, 0, 0.78);
+	--color-shade: rgba(0, 0, 0, 0.25);
+	--color-shade-faint: rgba(0, 0, 0, 0.08);
+
+	--font-heading: "Aero Matics", "Rubik", sans-serif;
+	--font-body: "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	--font-lede: "Exo 2", "Rubik", sans-serif;
+
+	--text-display: 48px;
+	--text-h1: 48px;
+	--text-h2: 48px;
+	--text-h3: 28px;
+	--text-lead: 24px;
+	--text-intro: 18px;
+	--text-body: 16px;
+	--text-small: 14px;
+	--text-caption: 12px;
+
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-6: 24px;
+	--space-8: 32px;
+	--space-12: 48px;
+	--space-16: 64px;
+	--space-24: 96px;
+
+	--radius-sm: 5px;
+	--radius-md: 10px;
+	--radius-lg: 15px;
+	--radius-full: 999px;
+
+	--width-page: 1200px;
+	--gutter: 120px;
+	--section-space: 96px;
+}
+
+/* Smaller screens: the page edges and the gap between sections shrink, and so do the big headings. */
+@media (max-width: 1024px) {
+	:where(.padlx-section, .padlx-header, .padlx-footer) {
+		--gutter: 48px;
+		--section-space: 72px;
+		--text-display: 44px;
+		--text-h1: 44px;
+		--text-h2: 40px;
+	}
+}
+
+@media (max-width: 640px) {
+	:where(.padlx-section, .padlx-header, .padlx-footer) {
+		--gutter: 20px;
+		--section-space: 56px;
+		--text-display: 36px;
+		--text-h1: 36px;
+		--text-h2: 32px;
+		--text-h3: 24px;
+		--text-lead: 20px;
+		--text-intro: 16px;
+	}
+}
+
+/* WordPress adds its own gaps between blocks. The design sets every gap itself. Kept weak, so the rules below win. */
+.padlx-section.padlx-section :where(.wp-block-group, .wp-block-image, .wp-block-buttons, .wp-block-button, .wp-block-details, p, ul, li, h1, h2, h3) {
+	margin: 0;
+}
+
+.padlx-section.padlx-section .padlx-section__inner {
+	margin: 0 auto;
+}
+
+/* What every section shares. */
+/*
+ * What every PadlX section shares: the page edges, the heading and text styles, buttons, tags and
+ * arrow links. Loaded ahead of each section's own stylesheet. Only the theme's names are used here
+ * (assets/theme-names.css until the site is on the BlueWorx theme).
+ */
+
+.padlx-section {
+	box-sizing: border-box;
+	position: relative;
+	margin-block: 0;
+	padding: var(--section-space) var(--gutter);
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--text-body);
+	line-height: 1.5;
+}
+
+.padlx-section *,
+.padlx-section *::before,
+.padlx-section *::after {
+	box-sizing: border-box;
+}
+
+.padlx-section__inner {
+	position: relative;
+	max-width: var(--width-page);
+	margin: 0 auto;
+}
+
+/* Text styles, named after the Figma text styles. */
+.padlx-section .padlx-display,
+.padlx-section .padlx-h1,
+.padlx-section .padlx-h2,
+.padlx-section .padlx-h3 {
+	margin: 0;
+	font-family: var(--font-heading);
+	font-weight: 400;
+	letter-spacing: 0;
+	color: inherit;
+	text-transform: none;
+}
+
+.padlx-section .padlx-display {
+	font-size: var(--text-display);
+	line-height: 1.05;
+}
+
+.padlx-section .padlx-h1 {
+	font-size: var(--text-h1);
+	line-height: 1.1;
+}
+
+.padlx-section .padlx-h2 {
+	font-size: var(--text-h2);
+	line-height: 1.15;
+}
+
+.padlx-section .padlx-h3 {
+	font-size: var(--text-h3);
+	line-height: 1.25;
+}
+
+.padlx-section .padlx-body,
+.padlx-section .padlx-small,
+.padlx-section .padlx-intro {
+	margin: 0;
+	font-family: var(--font-body);
+	font-weight: 400;
+}
+
+.padlx-section .padlx-body {
+	font-size: var(--text-body);
+	line-height: 1.5;
+}
+
+.padlx-section .padlx-intro {
+	font-size: var(--text-intro);
+	line-height: 1.5;
+}
+
+.padlx-section .padlx-small {
+	font-size: var(--text-small);
+	line-height: 1.45;
+}
+
+.padlx-section .padlx-lede {
+	margin: 0;
+	font-family: var(--font-lede);
+	font-style: italic;
+	font-weight: 400;
+	font-size: var(--text-lead);
+	line-height: 1.4;
+}
+
+.padlx-section .padlx-muted {
+	color: var(--color-text-muted);
+}
+
+.padlx-section .padlx-eyebrow {
+	margin: 0;
+	font-family: var(--font-heading);
+	font-weight: 400;
+	font-size: var(--text-small);
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* A small rounded label, as on photos ("NOW OPEN"). */
+.padlx-section .padlx-tag {
+	display: inline-flex;
+	align-self: flex-start;
+	margin: 0;
+	padding: var(--space-1) var(--space-3);
+	border-radius: var(--radius-full);
+	background: var(--color-border-strong);
+	color: var(--color-on-primary);
+	font-family: var(--font-heading);
+	font-size: var(--text-caption);
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* A section's accent: its buttons, cards and chosen answers in olive, navy or charcoal instead of brown. */
+.padlx-section.padlx-accent--olive {
+	--color-primary: var(--color-tone-olive);
+}
+
+.padlx-section.padlx-accent--navy {
+	--color-primary: var(--color-tone-navy);
+}
+
+.padlx-section.padlx-accent--charcoal {
+	--color-primary: var(--color-dark-raised);
+}
+
+/* Buttons: Primary is a brown fill, Secondary a brown outline, On photo a cream fill. */
+.padlx-section .padlx-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-4);
+	margin: 0;
+}
+
+.padlx-section .padlx-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--space-3) var(--space-6);
+	border: 1px solid var(--color-primary);
+	border-radius: var(--radius-md);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+	font-family: var(--font-heading);
+	font-weight: 400;
+	font-size: var(--text-small);
+	line-height: 1;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: opacity 0.15s ease;
+}
+
+.padlx-section .padlx-button:hover,
+.padlx-section .padlx-button:focus-visible {
+	opacity: 0.88;
+}
+
+.padlx-section .padlx-button:focus-visible,
+.padlx-section .padlx-arrow-link:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+.padlx-section .padlx-button--outline {
+	background: transparent;
+	color: var(--color-text);
+}
+
+.padlx-section .padlx-button--light {
+	border-color: var(--color-on-primary);
+	background: var(--color-on-primary);
+	color: var(--color-text);
+}
+
+/* "BOOK ON PLAYTOMIC →" links on cards. */
+.padlx-section .padlx-arrow-link {
+	display: inline-flex;
+	gap: var(--space-3);
+	color: inherit;
+	font-family: var(--font-heading);
+	font-size: var(--text-small);
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
+.padlx-section .padlx-arrow-link::after {
+	content: "\2192";
+	transition: transform 0.15s ease;
+}
+
+.padlx-section .padlx-arrow-link:hover::after {
+	transform: translateX(3px);
+}
+
+.padlx-section img {
+	display: block;
+	max-width: 100%;
+}
+
+/* Words for screen readers only. */
+.padlx-section .padlx-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+	.padlx-section .padlx-buttons {
+		flex-direction: column;
+		align-items: stretch;
+	}
+}
+
+/* Page hero: a full-width photo, shaded from the left so the words stay readable. */
+
+.padlx-page-hero.padlx-section {
+	display: flex;
+	align-items: flex-end;
+	min-height: 640px;
+	padding-top: 160px;
+	padding-bottom: var(--space-24);
+	overflow: hidden;
+	background: var(--color-dark-raised);
+	color: var(--color-on-photo);
+}
+
+.padlx-page-hero .padlx-page-hero__photo {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+.padlx-page-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: linear-gradient(90deg, var(--color-shade-strong) 0%, var(--color-shade) 65%, var(--color-shade-faint) 100%);
+	pointer-events: none;
+}
+
+.padlx-page-hero .padlx-page-hero__inner {
+	z-index: 2;
+	width: 100%;
+}
+
+.padlx-page-hero .padlx-page-hero__content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+	max-width: 640px;
+}
+
+@media (max-width: 640px) {
+	.padlx-page-hero.padlx-section {
+		min-height: 560px;
+		padding-top: 128px;
+		padding-bottom: var(--space-12);
+	}
+
+	.padlx-page-hero::before {
+		background: linear-gradient(0deg, var(--color-shade-strong) 0%, var(--color-shade) 70%, var(--color-shade-faint) 100%);
+	}
+}
+
+/* Brand hero: a full photo under a flat shade, with the logo, heading, a line and buttons centred. */
+
+.padlx-brand-hero {
+	display: flex;
+	align-items: center;
+	min-height: 860px;
+	overflow: hidden;
+	background: var(--color-dark-raised);
+	color: var(--color-on-primary);
+	isolation: isolate;
+}
+
+.padlx-brand-hero .padlx-brand-hero__photo {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.padlx-brand-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--overlay);
+}
+
+.padlx-brand-hero .padlx-brand-hero__inner {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-8);
+	width: 100%;
+	text-align: center;
+}
+
+.padlx-brand-hero .padlx-brand-hero__logo {
+	width: 520px;
+	max-width: 100%;
+	height: auto;
+}
+
+.padlx-brand-hero .padlx-brand-hero__tag {
+	text-transform: uppercase;
+}
+
+.padlx-brand-hero .padlx-buttons {
+	justify-content: center;
+}
+
+@media (max-width: 1024px) {
+	.padlx-brand-hero {
+		min-height: 640px;
+	}
+
+	.padlx-brand-hero .padlx-brand-hero__logo {
+		width: 400px;
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-brand-hero {
+		min-height: 560px;
+	}
+
+	.padlx-brand-hero .padlx-brand-hero__inner {
+		gap: var(--space-6);
+	}
+
+	.padlx-brand-hero .padlx-brand-hero__logo {
+		width: 260px;
+	}
+
+	.padlx-brand-hero .padlx-brand-hero__tag {
+		font-size: var(--text-intro);
+	}
+}
+
+/* Photo band: one photo, edge to edge, in the design's wide shape. */
+
+.padlx-image-band {
+	padding: 0;
+	background: var(--color-dark-raised);
+}
+
+.padlx-image-band .padlx-image-band__photo {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1440 / 664;
+	object-fit: cover;
+}
+
+@media (max-width: 640px) {
+	.padlx-image-band .padlx-image-band__photo {
+		aspect-ratio: 4 / 3;
+	}
+}
+
+/* Benefit cards: a centred intro, then four brown cards in a row. Two a row on tablets, one on phones. */
+
+.padlx-benefit-cards .padlx-benefit-cards__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-12);
+}
+
+.padlx-benefit-cards .padlx-benefit-cards__intro {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-4);
+	max-width: 760px;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.padlx-benefit-cards .padlx-benefit-cards__cards {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--space-6);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.padlx-benefit-cards .padlx-benefit-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	min-height: 353px;
+	margin: 0;
+	padding: var(--space-8) var(--space-6);
+	border-radius: var(--radius-md);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+}
+
+/* The small round mark in each card's top corner. */
+.padlx-benefit-cards .padlx-benefit-card::after {
+	content: "";
+	position: absolute;
+	top: var(--space-3);
+	right: var(--space-3);
+	width: 22px;
+	height: 22px;
+	border-radius: var(--radius-full);
+	background: var(--color-on-primary);
+}
+
+.padlx-benefit-cards .padlx-benefit-card__icon {
+	width: 80px;
+	height: 64px;
+	margin-bottom: var(--space-2);
+}
+
+@media (max-width: 1024px) {
+	.padlx-benefit-cards .padlx-benefit-cards__cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.padlx-benefit-cards .padlx-benefit-card {
+		min-height: 0;
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-benefit-cards .padlx-benefit-cards__inner {
+		gap: var(--space-8);
+	}
+
+	.padlx-benefit-cards .padlx-benefit-cards__cards {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-4);
+	}
+}
+
+/* Programme grid: an intro split, then four brown cards in a row (two on tablet, one on mobile). */
+
+.padlx-programme-grid .padlx-section__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-12);
+}
+
+.padlx-programme-grid .padlx-programme-grid__intro {
+	display: grid;
+	grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+	align-items: end;
+	gap: var(--space-16);
+}
+
+.padlx-programme-grid .padlx-programme-grid__cards {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--space-6);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.padlx-programme-grid .padlx-programme-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	min-height: 300px;
+	margin: 0;
+	padding: var(--space-6);
+	border-radius: var(--radius-md);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+}
+
+.padlx-programme-grid .padlx-programme-card__detail {
+	align-self: flex-start;
+	margin: 0;
+	padding: var(--space-1) var(--space-3);
+	border: 1px solid var(--color-on-primary);
+	border-radius: var(--radius-lg);
+	font-size: var(--text-caption);
+	line-height: 1.3;
+}
+
+.padlx-programme-grid .padlx-programme-card__links {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-3);
+	margin-top: auto;
+	padding-top: var(--space-6);
+	color: var(--color-accent);
+}
+
+/* On the olive cards the design lightens the links to the cream tint. */
+.padlx-programme-grid.padlx-accent--olive .padlx-programme-card__links {
+	color: var(--color-accent-tint);
+}
+
+/* Regular weight, as in the design: the theme makes every link medium. */
+.padlx-programme-grid .padlx-programme-card__links .padlx-arrow-link {
+	font-weight: 400;
+}
+
+@media (max-width: 1024px) {
+	.padlx-programme-grid .padlx-programme-grid__intro {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-4);
+	}
+
+	.padlx-programme-grid .padlx-programme-grid__cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-programme-grid .padlx-programme-grid__cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.padlx-programme-grid .padlx-programme-card {
+		min-height: 0;
+	}
+}
+
+/* Pathway: dark band, three numbered levels with a rule above each, and an outlined note. */
+
+.padlx-pathway.padlx-section {
+	background: var(--color-dark-raised);
+	color: var(--color-on-primary);
+}
+
+.padlx-pathway .padlx-section__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-12);
+}
+
+.padlx-pathway .padlx-pathway__intro {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+.padlx-pathway .padlx-pathway__eyebrow,
+.padlx-pathway .padlx-pathway__number {
+	color: var(--color-accent);
+}
+
+.padlx-pathway .padlx-pathway__text {
+	max-width: 640px;
+}
+
+.padlx-pathway .padlx-pathway__steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-8);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.padlx-pathway .padlx-pathway__step {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	margin: 0;
+	padding-top: var(--space-6);
+	border-top: 1px solid var(--color-on-primary);
+}
+
+.padlx-pathway .padlx-pathway__note {
+	display: flex;
+	align-items: center;
+	gap: var(--space-6);
+	padding: var(--space-6) var(--space-8);
+	border: 1px solid var(--color-on-primary);
+	border-radius: var(--radius-md);
+}
+
+.padlx-pathway .padlx-pathway__note .padlx-body {
+	flex: 1 1 auto;
+}
+
+@media (max-width: 1024px) {
+	.padlx-pathway .padlx-pathway__steps {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-6);
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-pathway .padlx-pathway__note {
+		flex-direction: column;
+		align-items: stretch;
+		padding: var(--space-6);
+	}
+}
+
+/* Feature split: a square photo beside the words, with ruled rows of details. Stacks on small screens. */
+
+.padlx-feature-split.padlx-section {
+	background: var(--color-surface);
+}
+
+.padlx-feature-split .padlx-feature-split__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+	align-items: center;
+	gap: var(--space-16);
+}
+
+.padlx-feature-split .padlx-feature-split__photo {
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	border-radius: var(--radius-md);
+	object-fit: cover;
+}
+
+.padlx-feature-split .padlx-feature-split__content {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-6);
+}
+
+.padlx-feature-split .padlx-feature-split__rows {
+	width: 100%;
+	margin: 0;
+}
+
+.padlx-feature-split .padlx-feature-split__row {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-6);
+	padding: var(--space-4) 0;
+	border-bottom: 1px solid var(--color-border);
+	font-size: var(--text-body);
+	line-height: 1.5;
+}
+
+.padlx-feature-split .padlx-feature-split__row dt {
+	flex: 0 0 auto;
+	font-weight: 500;
+	color: var(--color-text);
+}
+
+.padlx-feature-split .padlx-feature-split__row dd {
+	margin: 0;
+	text-align: right;
+	color: var(--color-text-muted);
+}
+
+@media (max-width: 1024px) {
+	.padlx-feature-split .padlx-feature-split__inner {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-8);
+	}
+
+	.padlx-feature-split .padlx-feature-split__photo {
+		aspect-ratio: 16 / 10;
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-feature-split .padlx-feature-split__row {
+		flex-direction: column;
+		gap: var(--space-1);
+	}
+
+	.padlx-feature-split .padlx-feature-split__row dd {
+		text-align: left;
+	}
+}
+
+/* Coaches: one card per coach, the brand panel on the left and their details on the right. */
+
+.padlx-coaches .padlx-section__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+.padlx-coaches .padlx-coaches__head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--space-6);
+	margin-bottom: var(--space-6);
+}
+
+.padlx-coaches .padlx-coach {
+	display: grid;
+	grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+	overflow: hidden;
+	border-radius: var(--radius-md);
+	background: var(--color-surface);
+}
+
+/*
+ * The theme centres anything inside an <article> at reading width with auto side margins. In a grid
+ * that shrinks the brand panel, which only holds absolutely placed pictures, to nothing.
+ */
+.padlx-coaches .padlx-coach > .padlx-coach__visual,
+.padlx-coaches .padlx-coach > .padlx-coach__info {
+	max-width: none;
+	margin: 0;
+}
+
+.padlx-coaches .padlx-coach__visual {
+	position: relative;
+	min-height: 460px;
+	overflow: hidden;
+	background: var(--color-primary);
+	color: var(--color-on-photo);
+}
+
+.padlx-coaches .padlx-coach__wave {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: center;
+}
+
+.padlx-coaches .padlx-coach__logo {
+	position: absolute;
+	top: 36px;
+	left: var(--space-8);
+	width: 170px;
+	height: auto;
+}
+
+.padlx-coaches .padlx-coach__label {
+	position: absolute;
+	top: 40px;
+	right: var(--space-8);
+}
+
+.padlx-coaches .padlx-coach__quote {
+	position: absolute;
+	top: 176px;
+	left: var(--space-8);
+	z-index: 1;
+	width: 240px;
+	text-transform: uppercase;
+}
+
+.padlx-coaches .padlx-coach__photo {
+	position: absolute;
+	right: var(--space-8);
+	bottom: 0;
+	width: 46%;
+	height: 85%;
+	object-fit: contain;
+	object-position: bottom center;
+}
+
+.padlx-coaches .padlx-coach__info {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: var(--space-3);
+	padding: 40px var(--space-12);
+}
+
+.padlx-coaches .padlx-coach__role,
+.padlx-coaches .padlx-coach__facts dt {
+	color: var(--color-border-strong);
+}
+
+.padlx-coaches .padlx-coach__name {
+	padding-bottom: var(--space-3);
+	border-bottom: 1px solid var(--color-border-strong);
+	text-transform: uppercase;
+}
+
+.padlx-coaches .padlx-coach__facts {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-4);
+	margin: 0;
+	padding-top: var(--space-2);
+}
+
+.padlx-coaches .padlx-coach__facts dd {
+	margin: var(--space-1) 0 0;
+}
+
+@media (max-width: 1024px) {
+	.padlx-coaches .padlx-coach {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.padlx-coaches .padlx-coach__info {
+		padding: var(--space-8);
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-coaches .padlx-coaches__head {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.padlx-coaches .padlx-coach__visual {
+		min-height: 380px;
+	}
+
+	.padlx-coaches .padlx-coach__logo {
+		left: var(--space-6);
+		width: 120px;
+	}
+
+	.padlx-coaches .padlx-coach__label {
+		display: none;
+	}
+
+	.padlx-coaches .padlx-coach__quote {
+		top: 96px;
+		left: var(--space-6);
+		width: 45%;
+		font-size: var(--text-intro);
+	}
+
+	.padlx-coaches .padlx-coach__photo {
+		right: 0;
+		width: 55%;
+	}
+
+	.padlx-coaches .padlx-coach__info {
+		padding: var(--space-6);
+	}
+
+	.padlx-coaches .padlx-coach__facts {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Venue tiles: photo tiles shaded towards the bottom, words sitting at the foot. */
+
+.padlx-venue-tiles .padlx-section__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-8);
+}
+
+.padlx-venue-tiles .padlx-venue-tiles__tiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: var(--space-6);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.padlx-venue-tiles .padlx-venue-tile {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	min-height: 400px;
+	margin: 0;
+	padding: var(--space-8);
+	overflow: hidden;
+	border-radius: var(--radius-md);
+	background: var(--color-dark-raised);
+	color: var(--color-on-photo);
+}
+
+.padlx-venue-tiles .padlx-venue-tile__photo {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+.padlx-venue-tiles .padlx-venue-tile::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, var(--color-shade-faint) 0%, var(--color-shade) 50%, var(--color-shade-strong) 100%);
+	pointer-events: none;
+}
+
+.padlx-venue-tiles .padlx-venue-tile__words {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+
+@media (max-width: 640px) {
+	.padlx-venue-tiles .padlx-venue-tile {
+		min-height: 300px;
+		padding: var(--space-6);
+	}
+}
+
+/*
+ * Locations: a dark band with a centred intro and a row of photo cards. On wide screens that can
+ * point, a card with details turns over to show them; everywhere else the details sit under the photo.
+ */
+
+.padlx-locations {
+	background: var(--color-dark-raised);
+	color: var(--color-on-primary);
+}
+
+.padlx-locations .padlx-locations__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-12);
+}
+
+.padlx-locations .padlx-locations__intro {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-4);
+	text-align: center;
+}
+
+.padlx-locations .padlx-locations__intro .padlx-buttons {
+	justify-content: center;
+	margin-top: var(--space-4);
+}
+
+.padlx-locations .padlx-locations__cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--space-6);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.padlx-locations .padlx-location {
+	margin: 0;
+	border-radius: var(--radius-md);
+}
+
+.padlx-locations .padlx-location:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+.padlx-locations .padlx-location__card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.padlx-locations .padlx-location__front {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	min-height: 420px;
+	padding: 28px;
+	overflow: hidden;
+	border-radius: var(--radius-md);
+	background: var(--color-primary);
+	color: var(--color-on-photo);
+	isolation: isolate;
+}
+
+.padlx-locations .padlx-location__photo {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+/* The fade at the foot of the photo so the name stays readable. */
+.padlx-locations .padlx-location__front::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(180deg, transparent 40%, var(--color-shade-strong) 100%);
+}
+
+.padlx-locations .padlx-location__words {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-3);
+}
+
+.padlx-locations .padlx-location__status {
+	padding: var(--space-1) var(--space-3);
+	border-radius: var(--radius-full);
+	background: var(--color-text-muted);
+	color: var(--color-on-primary);
+	white-space: nowrap;
+}
+
+/* The back: the address as a small capitals label, then even 16px steps all the way down. */
+.padlx-locations .padlx-location__back {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	padding: 28px;
+	border-radius: 0 0 var(--radius-md) var(--radius-md);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+}
+
+.padlx-locations .padlx-location--turns .padlx-location__front {
+	border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.padlx-locations .padlx-location__rows {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	margin: 0;
+}
+
+.padlx-locations .padlx-location__address {
+	font-weight: 400;
+}
+
+.padlx-locations .padlx-location__row {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.padlx-locations .padlx-location__row dd {
+	margin: 0;
+}
+
+/* Wide screens with a pointer: the card turns over. */
+@media (min-width: 1025px) and (hover: hover) {
+	.padlx-locations .padlx-location {
+		perspective: 1600px;
+	}
+
+	.padlx-locations .padlx-location__card {
+		display: block;
+		height: 520px;
+		transition: transform 0.6s ease;
+		transform-style: preserve-3d;
+	}
+
+	.padlx-locations .padlx-location__front,
+	.padlx-locations .padlx-location__back {
+		position: absolute;
+		inset: 0;
+		backface-visibility: hidden;
+		border-radius: var(--radius-md);
+	}
+
+	.padlx-locations .padlx-location--turns .padlx-location__front {
+		border-radius: var(--radius-md);
+	}
+
+	.padlx-locations .padlx-location__front {
+		min-height: 0;
+	}
+
+	.padlx-locations .padlx-location__back {
+		overflow-y: auto;
+		transform: rotateY(180deg);
+	}
+
+	.padlx-locations .padlx-location--turns:hover .padlx-location__card,
+	.padlx-locations .padlx-location--turns:focus-within .padlx-location__card {
+		transform: rotateY(180deg);
+	}
+}
+
+@media (min-width: 1025px) and (hover: hover) and (prefers-reduced-motion: reduce) {
+	.padlx-locations .padlx-location__card {
+		transition: none;
+	}
+}
+
+@media (max-width: 1024px) {
+	.padlx-locations .padlx-locations__cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-locations .padlx-locations__inner {
+		gap: var(--space-8);
+	}
+
+	.padlx-locations .padlx-locations__cards {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-4);
+	}
+
+	.padlx-locations .padlx-location__front {
+		min-height: 340px;
+		padding: var(--space-6);
+	}
+
+	.padlx-locations .padlx-location__back {
+		padding: var(--space-6);
+	}
+}
+
+/* Membership feature: the photo with its price on the left, the membership on the right. Stacks on smaller screens. */
+
+.padlx-membership-feature .padlx-membership-feature__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 620px) minmax(0, 1fr);
+	align-items: center;
+	gap: var(--space-12);
+}
+
+.padlx-membership-feature .padlx-membership-feature__media {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	gap: var(--space-4);
+	min-height: 700px;
+	padding: var(--space-6);
+	overflow: hidden;
+	border-radius: var(--radius-md);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+	isolation: isolate;
+}
+
+.padlx-membership-feature .padlx-membership-feature__photo {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+/* The fade towards the foot of the photo, under the small print. */
+.padlx-membership-feature .padlx-membership-feature__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(180deg, transparent 0%, var(--color-shade-faint) 55%, var(--color-shade-strong) 100%);
+}
+
+/* The price runs full width along the foot of the photo, just above the small print. */
+.padlx-membership-feature .padlx-membership-feature__price {
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+	gap: var(--space-1);
+	padding: 20px;
+	border: 1px solid var(--color-on-primary);
+	border-radius: var(--radius-sm);
+	background: var(--color-primary);
+}
+
+.padlx-membership-feature .padlx-membership-feature__note {
+	align-self: center;
+	max-width: 100%;
+}
+
+.padlx-membership-feature .padlx-membership-feature__words {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-4);
+}
+
+.padlx-membership-feature .padlx-membership-feature__words .padlx-h3 {
+	margin-top: var(--space-4);
+}
+
+.padlx-membership-feature .padlx-membership-feature__list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.padlx-membership-feature .padlx-membership-feature__list li {
+	position: relative;
+	margin: 0;
+	padding-left: 30px;
+}
+
+/* The round tick before each line. */
+.padlx-membership-feature .padlx-membership-feature__list li::before {
+	content: "\2713";
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	border-radius: var(--radius-full);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+	font-size: var(--text-caption);
+	line-height: 1;
+}
+
+.padlx-membership-feature .padlx-membership-feature__more {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+.padlx-membership-feature .padlx-membership-feature__more summary {
+	cursor: pointer;
+	list-style: none;
+}
+
+.padlx-membership-feature .padlx-membership-feature__more summary::-webkit-details-marker {
+	display: none;
+}
+
+.padlx-membership-feature .padlx-membership-feature__more summary::after {
+	content: " +";
+}
+
+.padlx-membership-feature .padlx-membership-feature__more[open] summary::after {
+	content: " \2212";
+}
+
+.padlx-membership-feature .padlx-membership-feature__more[open] summary {
+	margin-bottom: var(--space-3);
+}
+
+.padlx-membership-feature .padlx-membership-feature__more summary:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+.padlx-membership-feature .padlx-buttons {
+	margin-top: var(--space-4);
+}
+
+@media (max-width: 1024px) {
+	.padlx-membership-feature .padlx-membership-feature__inner {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-8);
+	}
+
+	.padlx-membership-feature .padlx-membership-feature__media {
+		min-height: 520px;
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-membership-feature .padlx-membership-feature__media {
+		min-height: 440px;
+		padding: var(--space-6);
+	}
+}
+
+/* Figma sets the "Coming soon" price title at 38px on desktop, smaller than the usual h2. */
+.padlx-membership-feature__price .padlx-h2 {
+	font-size: clamp(28px, 2.64vw, 38px);
+}
+
+/* Pass cards: the intro on the left, price cards on the right. The cards take the other cream. Stacks on smaller screens. */
+
+.padlx-pass-cards--surface {
+	background: var(--color-surface);
+}
+
+.padlx-pass-cards .padlx-pass-cards__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+	align-items: center;
+	gap: var(--space-16);
+}
+
+.padlx-pass-cards .padlx-pass-cards__intro {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+/* The eyebrow and the words under the heading are in the lighter brown. */
+.padlx-pass-cards .padlx-pass-cards__intro .padlx-eyebrow,
+.padlx-pass-cards .padlx-pass-cards__intro .padlx-body {
+	color: var(--color-text-muted);
+}
+
+.padlx-pass-cards .padlx-pass-cards__cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: var(--space-6);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.padlx-pass-cards .padlx-pass-card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-4);
+	margin: 0;
+	padding: var(--space-8);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	background: var(--color-bg);
+}
+
+.padlx-pass-cards--bg .padlx-pass-card {
+	background: var(--color-surface);
+}
+
+/* The price with its note beside it, the note wrapping in the space left over. */
+.padlx-pass-cards .padlx-pass-card__price {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: baseline;
+	align-self: stretch;
+	gap: var(--space-3);
+	margin: 0;
+}
+
+.padlx-pass-cards .padlx-pass-card__price > .padlx-h2 {
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+.padlx-pass-cards .padlx-pass-card__price > .padlx-small {
+	flex: 1 1 0;
+	min-width: 0;
+}
+
+.padlx-pass-cards .padlx-pass-card__rows {
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+	margin: 0;
+}
+
+.padlx-pass-cards .padlx-pass-card__row {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-6);
+	padding: var(--space-4) 0;
+	border-bottom: 1px solid var(--color-border);
+	font-size: var(--text-body);
+	line-height: 1.5;
+}
+
+.padlx-pass-cards .padlx-pass-card__row dt {
+	font-weight: 500;
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+.padlx-pass-cards .padlx-pass-card__row dd {
+	margin: 0;
+	text-align: right;
+}
+
+/* The button keeps to the width of its label, at the foot of the card on the left. */
+.padlx-pass-cards .padlx-pass-card__button {
+	align-self: flex-start;
+	width: auto;
+	margin-top: auto;
+}
+
+@media (max-width: 1024px) {
+	.padlx-pass-cards .padlx-pass-cards__inner {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-8);
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-pass-cards .padlx-pass-card {
+		padding: var(--space-6);
+	}
+}
+
+/* Photo strip: photos sharing one row on a dark band. On phones the row scrolls sideways. */
+
+.padlx-photo-strip {
+	padding: 28px;
+	background: var(--color-dark-raised);
+}
+
+.padlx-photo-strip .padlx-photo-strip__row {
+	display: flex;
+	gap: var(--space-4);
+}
+
+.padlx-photo-strip .padlx-photo-strip__row:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+.padlx-photo-strip .padlx-photo-strip__photo {
+	flex: 1 1 0;
+	min-width: 0;
+	height: 368px;
+	object-fit: cover;
+}
+
+@media (max-width: 1024px) {
+	.padlx-photo-strip .padlx-photo-strip__photo {
+		height: 260px;
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-photo-strip {
+		padding: var(--space-4) 0;
+	}
+
+	.padlx-photo-strip .padlx-photo-strip__row {
+		padding: 0 var(--space-4);
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scroll-padding: 0 var(--space-4);
+	}
+
+	.padlx-photo-strip .padlx-photo-strip__photo {
+		flex: 0 0 75%;
+		height: 280px;
+		scroll-snap-align: start;
+	}
+}
+
+/* FAQ: heading and lede on the left, ruled questions on the right with + and – toggles. */
+
+.padlx-faq .padlx-faq__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+	align-items: start;
+	gap: var(--space-16);
+}
+
+.padlx-faq .padlx-faq__side {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+
+/* A plain rule under each question, as in Figma. The theme styles every details element as a
+   rounded card with a full border, so all of that is reset here. */
+.padlx-faq .padlx-faq__items .padlx-faq__item {
+	margin: 0;
+	padding: var(--space-4) 0;
+	border: 0;
+	border-bottom: 1px solid var(--color-border);
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+.padlx-faq .padlx-faq__items .padlx-faq__item > summary {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--space-4);
+	margin: 0;
+	padding: 0;
+	font-family: var(--font-heading);
+	font-size: var(--text-h3);
+	font-weight: 400;
+	line-height: 1.25;
+	cursor: pointer;
+	list-style: none;
+}
+
+.padlx-faq .padlx-faq__item summary::-webkit-details-marker {
+	display: none;
+}
+
+.padlx-faq .padlx-faq__item summary::after {
+	content: "+";
+	flex: 0 0 auto;
+}
+
+.padlx-faq .padlx-faq__item[open] summary::after {
+	content: "\2013";
+}
+
+.padlx-faq .padlx-faq__item summary:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 4px;
+}
+
+.padlx-faq .padlx-faq__items .padlx-faq__item > .padlx-small {
+	margin: var(--space-2) 0 0;
+}
+
+@media (max-width: 1024px) {
+	.padlx-faq .padlx-faq__inner {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-8);
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-faq .padlx-faq__items .padlx-faq__item > summary {
+		font-size: var(--text-intro);
+		line-height: 1.35;
+	}
+}
+
+/* Call-to-action band: a coloured panel with the brand wave sweeping in from the right. */
+
+.padlx-cta-band.padlx-section {
+	overflow: hidden;
+	padding-top: var(--gutter);
+	padding-bottom: var(--gutter);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+}
+
+.padlx-cta-band.padlx-tone--olive {
+	background: var(--color-tone-olive);
+}
+
+.padlx-cta-band.padlx-tone--navy {
+	background: var(--color-tone-navy);
+}
+
+.padlx-cta-band.padlx-tone--charcoal {
+	background: var(--color-dark-raised);
+}
+
+/* The wave is a see-through shape filled with the stripe colour: tan on terracotta, cream on the rest. */
+.padlx-cta-band .padlx-cta-band__wave {
+	position: absolute;
+	inset: 0;
+	background: var(--color-bg);
+	-webkit-mask: url("../img/pages/wave-mask.png") right center / cover no-repeat;
+	mask: url("../img/pages/wave-mask.png") right center / cover no-repeat;
+	pointer-events: none;
+}
+
+.padlx-cta-band.padlx-tone--terracotta .padlx-cta-band__wave {
+	background: var(--color-border-strong);
+}
+
+.padlx-cta-band .padlx-cta-band__inner {
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-6);
+}
+
+.padlx-cta-band .padlx-cta-band__inner .padlx-body {
+	max-width: 560px;
+}
+
+/* Tablets and phones: the wave reaches behind the words, so it fades back. */
+@media (max-width: 1024px) {
+	.padlx-cta-band .padlx-cta-band__wave {
+		opacity: 0.35;
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-cta-band.padlx-section {
+		padding-top: var(--space-16);
+		padding-bottom: var(--space-16);
+	}
+
+	.padlx-cta-band .padlx-cta-band__inner .padlx-buttons {
+		align-self: stretch;
+	}
+}
+
+/* Link cards: a photo on the left, a coloured panel on the right; the whole card is the link. */
+
+.padlx-link-cards .padlx-section__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-8);
+}
+
+.padlx-link-cards .padlx-link-cards__cards {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-6);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.padlx-link-cards .padlx-link-card {
+	position: relative;
+	display: flex;
+	min-height: 240px;
+	margin: 0;
+	overflow: hidden;
+	border-radius: var(--radius-md);
+	background: var(--color-tone-olive);
+	color: var(--color-on-primary);
+}
+
+.padlx-link-cards .padlx-link-card.padlx-tone--terracotta {
+	background: var(--color-primary);
+}
+
+.padlx-link-cards .padlx-link-card.padlx-tone--navy {
+	background: var(--color-tone-navy);
+}
+
+.padlx-link-cards .padlx-link-card.padlx-tone--charcoal {
+	background: var(--color-dark-raised);
+}
+
+.padlx-link-cards .padlx-link-card.padlx-tone--tan {
+	background: var(--color-border-strong);
+}
+
+/* The photo fills a 220px strip down the left and never sets the card's height, whatever its shape. */
+.padlx-link-cards .padlx-link-card__photo {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 220px;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+.padlx-link-cards .padlx-link-card__words {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	justify-content: center;
+	gap: var(--space-2);
+	min-width: 0;
+	padding: var(--space-8);
+}
+
+.padlx-link-cards .padlx-link-card__photo + .padlx-link-card__words {
+	margin-left: 220px;
+}
+
+/* Regular weight, as in the design: the theme makes every link medium. */
+.padlx-link-cards .padlx-link-card__link {
+	font-weight: 400;
+}
+
+/* The link stretches over the whole card, so anywhere on it can be clicked. */
+.padlx-link-cards .padlx-link-card__link::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.padlx-link-cards .padlx-link-card:focus-within {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+	.padlx-link-cards .padlx-link-cards__cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-link-cards .padlx-link-card {
+		flex-direction: column;
+	}
+
+	.padlx-link-cards .padlx-link-card__photo {
+		position: static;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+	}
+
+	.padlx-link-cards .padlx-link-card__photo + .padlx-link-card__words {
+		margin-left: 0;
+	}
+
+	.padlx-link-cards .padlx-link-card__words {
+		padding: var(--space-6);
+	}
+}
+
+/* Newsletter: a centred heading and line, an underlined name and email sign-up, then a row of outline buttons. */
+
+.padlx-newsletter {
+	background: var(--color-surface);
+}
+
+/* A slimmer band than other sections: 64px above and below in the design. */
+.padlx-section.padlx-newsletter {
+	padding-block: min(var(--space-16), var(--section-space));
+}
+
+.padlx-newsletter .padlx-newsletter__inner {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-6);
+	text-align: center;
+}
+
+.padlx-newsletter .padlx-newsletter__signup {
+	width: 100%;
+	scroll-margin-top: var(--space-24);
+}
+
+.padlx-newsletter .padlx-newsletter__form {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-3);
+	margin: 0;
+}
+
+.padlx-newsletter .padlx-newsletter__fields {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: var(--space-4);
+}
+
+/* The theme styles every label, input and button; these keep the design's slim underline fields. */
+.padlx-newsletter .padlx-newsletter__field {
+	display: block;
+	margin: 0;
+	font-size: inherit;
+	font-weight: 400;
+}
+
+.padlx-newsletter .padlx-newsletter__fields .padlx-button {
+	min-height: 0;
+}
+
+.padlx-newsletter .padlx-newsletter__field--name {
+	width: 200px;
+}
+
+.padlx-newsletter .padlx-newsletter__field--email {
+	width: 300px;
+}
+
+/* Underline-only fields, as in the design. */
+.padlx-newsletter .padlx-newsletter__input {
+	display: block;
+	width: 100%;
+	height: 36px;
+	min-height: 0;
+	padding: 0;
+	border: 0;
+	border-bottom: 1px solid var(--color-border);
+	border-radius: 0;
+	background: transparent;
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--text-small);
+	line-height: 1.45;
+	text-align: left;
+}
+
+span.padlx-newsletter__input {
+	color: var(--color-placeholder);
+}
+
+.padlx-newsletter .padlx-newsletter__input::placeholder {
+	color: var(--color-placeholder);
+	opacity: 1;
+}
+
+.padlx-newsletter .padlx-newsletter__input:focus {
+	border-bottom-color: var(--color-primary);
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+.padlx-newsletter .padlx-newsletter__input[aria-invalid="true"] {
+	border-bottom-width: 2.5px;
+}
+
+.padlx-newsletter .padlx-newsletter__notice {
+	font-weight: 500;
+}
+
+.padlx-newsletter .padlx-newsletter__links {
+	justify-content: center;
+	margin-top: 0;
+}
+
+@media (max-width: 640px) {
+	.padlx-newsletter .padlx-newsletter__fields {
+		flex-direction: column;
+		align-items: stretch;
+		width: 100%;
+	}
+
+	.padlx-newsletter .padlx-newsletter__field--name,
+	.padlx-newsletter .padlx-newsletter__field--email {
+		width: 100%;
+	}
+
+	/* 16px on phones so the browser does not zoom in when the field is tapped. */
+	.padlx-newsletter .padlx-newsletter__input {
+		font-size: var(--text-body);
+	}
+}
+
+/* Enquiry form: the intro on the left, the form on a card on the right. */
+
+.padlx-enquiry-form .padlx-enquiry-form__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+	align-items: start;
+	gap: var(--space-16);
+}
+
+.padlx-enquiry-form .padlx-enquiry-form__intro {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+
+.padlx-enquiry-form .padlx-enquiry-form__card {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--space-6);
+	margin: 0;
+	padding: var(--space-12);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+}
+
+.padlx-enquiry-form .padlx-enquiry-form__thanks {
+	align-items: flex-start;
+	gap: var(--space-4);
+}
+
+/* The round tick above the thank-you heading. */
+.padlx-enquiry-form .padlx-enquiry-form__tick {
+	display: block;
+	flex: 0 0 auto;
+	width: 48px;
+	height: 48px;
+}
+
+.padlx-enquiry-form .padlx-enquiry-form__tick rect {
+	fill: var(--color-primary);
+}
+
+.padlx-enquiry-form .padlx-enquiry-form__tick path {
+	stroke: var(--color-on-primary);
+}
+
+.padlx-enquiry-form .padlx-form__row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-4);
+}
+
+.padlx-enquiry-form .padlx-form__field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+/* Labels are Figma's UI/Label: 12px regular. The theme makes every label semibold with a gap under
+   it, so the weight and margin are set here too. */
+.padlx-enquiry-form .padlx-form .padlx-form__label {
+	display: block;
+	margin: 0;
+	padding: 0;
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--text-caption);
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+/* A legend sits outside its fieldset's flex layout, so the gap under it is a margin. */
+.padlx-enquiry-form .padlx-form legend.padlx-form__label {
+	margin-bottom: var(--space-2);
+}
+
+.padlx-enquiry-form .padlx-form__input {
+	width: 100%;
+	height: 48px;
+	padding: var(--space-3);
+	border: 1.5px solid var(--color-border-strong);
+	border-radius: var(--radius-sm);
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--text-body);
+	line-height: 1.5;
+}
+
+.padlx-enquiry-form .padlx-form__input::placeholder {
+	color: var(--color-placeholder);
+	opacity: 1;
+}
+
+.padlx-enquiry-form .padlx-form__input:focus {
+	border-color: var(--color-primary);
+	outline: 2px solid var(--color-accent);
+	outline-offset: 1px;
+}
+
+.padlx-enquiry-form .padlx-form__input[aria-invalid="true"] {
+	border-color: var(--color-primary);
+	border-width: 2.5px;
+}
+
+.padlx-enquiry-form .padlx-form__select {
+	padding-right: var(--space-12);
+	appearance: none;
+	background-image: url("../img/chevron-down.svg");
+	background-repeat: no-repeat;
+	background-position: right var(--space-4) center;
+}
+
+/* The event message box. */
+.padlx-enquiry-form textarea.padlx-form__input,
+.padlx-enquiry-form .padlx-form__textarea {
+	min-height: 104px;
+	resize: vertical;
+}
+
+/* Single-choice pills and cards: the radio button is hidden and the whole label is the choice. */
+.padlx-enquiry-form .padlx-form__chips,
+.padlx-enquiry-form .padlx-form__cards {
+	display: grid;
+	gap: var(--space-3);
+}
+
+.padlx-enquiry-form .padlx-form__chips {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+/* Equal-width pills with the words on the left, as in Figma. A pill too narrow for its words wraps
+   to the next line instead of squashing. */
+.padlx-enquiry-form .padlx-form__chips .padlx-form__chip {
+	flex: 1 1 0;
+	justify-content: flex-start;
+	text-align: left;
+	white-space: nowrap;
+}
+
+.padlx-enquiry-form .padlx-form__cards {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* The pills and cards are labels, so the theme's semibold label style is undone here. */
+.padlx-enquiry-form .padlx-form .padlx-form__chip,
+.padlx-enquiry-form .padlx-form .padlx-form__choice {
+	position: relative;
+	display: flex;
+	margin: 0;
+	font-family: var(--font-body);
+	font-weight: 400;
+	cursor: pointer;
+	border: 1.5px solid var(--color-border-strong);
+	background: var(--color-bg);
+	color: var(--color-text);
+}
+
+.padlx-enquiry-form .padlx-form__chip input,
+.padlx-enquiry-form .padlx-form__choice input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.padlx-enquiry-form .padlx-form__chip {
+	align-items: center;
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-full);
+	font-size: var(--text-body);
+	line-height: 1.5;
+}
+
+.padlx-enquiry-form .padlx-form .padlx-form__chip:has(input:checked) {
+	border: 2.5px solid var(--color-primary);
+	background: var(--color-accent-tint);
+	font-weight: 500;
+}
+
+.padlx-enquiry-form .padlx-form__choice {
+	flex-direction: column;
+	gap: var(--space-2);
+	min-height: 84px;
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-md);
+}
+
+.padlx-enquiry-form .padlx-form__choice-title {
+	font-weight: 400;
+	font-size: var(--text-body);
+	line-height: 1.5;
+}
+
+.padlx-enquiry-form .padlx-form__choice-hint {
+	font-weight: 400;
+	color: var(--color-text-muted);
+	font-size: var(--text-small);
+	line-height: 1.45;
+}
+
+.padlx-enquiry-form .padlx-form__choice:has(input:checked) {
+	border-color: var(--color-primary);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+}
+
+.padlx-enquiry-form .padlx-form__choice:has(input:checked) .padlx-form__choice-hint {
+	color: var(--color-on-primary);
+}
+
+.padlx-enquiry-form .padlx-form__chip:focus-within,
+.padlx-enquiry-form .padlx-form__choice:focus-within {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+.padlx-enquiry-form .padlx-form__error,
+.padlx-enquiry-form .padlx-form__notice {
+	margin: 0;
+	color: var(--color-text);
+	font-size: var(--text-small);
+	font-weight: 500;
+	line-height: 1.45;
+}
+
+.padlx-enquiry-form .padlx-form__notice {
+	padding: var(--space-3) var(--space-4);
+	border-left: 3px solid var(--color-text);
+	background: var(--color-bg);
+}
+
+.padlx-enquiry-form .padlx-form__submit {
+	display: flex;
+	align-items: center;
+	gap: var(--space-6);
+}
+
+@media (max-width: 1024px) {
+	.padlx-enquiry-form .padlx-enquiry-form__inner {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-8);
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-enquiry-form .padlx-enquiry-form__card {
+		padding: var(--space-6);
+	}
+
+	.padlx-enquiry-form .padlx-form__row,
+	.padlx-enquiry-form .padlx-form__cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.padlx-enquiry-form .padlx-form__submit {
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--space-3);
+	}
+}
+
+/* Gift voucher: the voucher preview on the left, the request form on a card on the right. */
+
+.padlx-gift-voucher .padlx-gift-voucher__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+	align-items: start;
+	gap: var(--space-16);
+}
+
+.padlx-gift-voucher .padlx-gift-voucher__preview {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+
+/* The voucher itself: charcoal, logo at the top, the amount at the bottom. */
+.padlx-gift-voucher .padlx-gift-voucher__card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	min-height: 300px;
+	padding: 40px;
+	border-radius: var(--radius-lg);
+	background: var(--color-dark-raised);
+	color: var(--color-on-primary);
+}
+
+.padlx-gift-voucher .padlx-gift-voucher__logo {
+	width: 160px;
+	height: auto;
+	margin-bottom: auto;
+}
+
+.padlx-gift-voucher .padlx-gift-voucher__card .padlx-eyebrow {
+	margin-top: var(--space-12);
+	color: var(--color-accent);
+}
+
+.padlx-gift-voucher .padlx-gift-voucher__amount {
+	margin: 0;
+	font-family: var(--font-heading);
+	font-size: var(--text-display);
+	line-height: 1.05;
+}
+
+.padlx-gift-voucher .padlx-gift-voucher__form {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: var(--space-6);
+	margin: 0;
+	padding: var(--space-12);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+}
+
+.padlx-gift-voucher .padlx-gift-voucher__thanks {
+	align-items: flex-start;
+}
+
+/* Fields, as on the enquiry form. */
+.padlx-gift-voucher .padlx-form__row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-4);
+}
+
+.padlx-gift-voucher .padlx-form__field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+/* Labels are Figma's UI/Label: 12px regular. The theme makes every label semibold with a gap under
+   it, so the weight and margin are set here too. */
+.padlx-gift-voucher .padlx-form .padlx-form__label {
+	display: block;
+	margin: 0;
+	padding: 0;
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--text-caption);
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+/* A legend sits outside its fieldset's flex layout, so the gap under it is a margin. */
+.padlx-gift-voucher .padlx-form legend.padlx-form__label {
+	margin-bottom: var(--space-2);
+}
+
+.padlx-gift-voucher .padlx-form__input {
+	box-sizing: border-box;
+	width: 100%;
+	height: 48px;
+	padding: var(--space-3);
+	border: 1.5px solid var(--color-border-strong);
+	border-radius: var(--radius-sm);
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-body);
+	font-size: var(--text-body);
+	line-height: 1.5;
+}
+
+.padlx-gift-voucher textarea.padlx-form__input,
+.padlx-gift-voucher .padlx-form__textarea {
+	height: auto;
+	min-height: 104px;
+	resize: vertical;
+}
+
+.padlx-gift-voucher .padlx-form__input::placeholder {
+	color: var(--color-placeholder);
+	opacity: 1;
+}
+
+.padlx-gift-voucher .padlx-form__input:focus {
+	border-color: var(--color-dark-raised);
+	outline: 2px solid var(--color-accent);
+	outline-offset: 1px;
+}
+
+.padlx-gift-voucher .padlx-form__input[aria-invalid="true"] {
+	border-color: var(--color-text);
+	border-width: 2.5px;
+}
+
+/* The typed amount, with a dollar sign in front. */
+.padlx-gift-voucher .padlx-gift-voucher__dollar {
+	position: relative;
+}
+
+.padlx-gift-voucher .padlx-gift-voucher__dollar::before {
+	content: "$";
+	position: absolute;
+	top: 50%;
+	left: var(--space-3);
+	color: var(--color-placeholder);
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.padlx-gift-voucher .padlx-gift-voucher__dollar .padlx-form__input {
+	padding-left: var(--space-8);
+}
+
+/* Single-choice pills: the radio button is hidden and the whole label is the choice. */
+.padlx-gift-voucher .padlx-form__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+}
+
+/* The pills are labels, so the theme's semibold label style is undone here: regular, and medium
+   once chosen, as in Figma. */
+.padlx-gift-voucher .padlx-form .padlx-form__chip {
+	position: relative;
+	display: flex;
+	flex: 1 1 0;
+	align-items: center;
+	min-width: 72px;
+	margin: 0;
+	padding: var(--space-3) var(--space-4);
+	border: 1.5px solid var(--color-border-strong);
+	border-radius: var(--radius-full);
+	background: var(--color-bg);
+	color: var(--color-text);
+	cursor: pointer;
+	font-family: var(--font-body);
+	font-size: var(--text-body);
+	font-weight: 400;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+.padlx-gift-voucher .padlx-form__chip input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.padlx-gift-voucher .padlx-form .padlx-form__chip:has(input:checked),
+.padlx-gift-voucher .padlx-form .padlx-form__chip.is-chosen {
+	border: 2.5px solid var(--color-dark-raised);
+	background: var(--color-accent-tint);
+	font-weight: 500;
+}
+
+.padlx-gift-voucher .padlx-form__chip:focus-within {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+/* The send date shows only once "On a date" is chosen. */
+.padlx-gift-voucher .padlx-gift-voucher__date {
+	display: none;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin-top: var(--space-3);
+}
+
+.padlx-gift-voucher .padlx-form__field:has(input[value="date"]:checked) .padlx-gift-voucher__date,
+.padlx-gift-voucher .padlx-gift-voucher__date:has([aria-invalid="true"]) {
+	display: flex;
+}
+
+.padlx-gift-voucher .padlx-form__error,
+.padlx-gift-voucher .padlx-form__notice {
+	margin: 0;
+	color: var(--color-text);
+	font-size: var(--text-small);
+	font-weight: 500;
+	line-height: 1.45;
+}
+
+.padlx-gift-voucher .padlx-form__notice {
+	padding: var(--space-3) var(--space-4);
+	border-left: 3px solid var(--color-text);
+	background: var(--color-bg);
+}
+
+/* Total, then a full-width charcoal button and the terms. */
+.padlx-gift-voucher .padlx-gift-voucher__submit {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding-top: var(--space-3);
+	border-top: 1px solid var(--color-border-strong);
+}
+
+.padlx-gift-voucher .padlx-gift-voucher__total {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0;
+	color: var(--color-text-muted);
+	line-height: 1.45;
+}
+
+.padlx-gift-voucher .padlx-gift-voucher__total span {
+	font-size: var(--text-intro);
+	font-weight: 500;
+}
+
+.padlx-gift-voucher .padlx-gift-voucher__total strong {
+	font-size: var(--text-lead);
+	font-weight: 600;
+}
+
+.padlx-gift-voucher .padlx-gift-voucher__submit .padlx-button {
+	width: 100%;
+	padding-block: 15px;
+	border-color: var(--color-dark-raised);
+	background: var(--color-dark-raised);
+}
+
+@media (max-width: 1024px) {
+	.padlx-gift-voucher .padlx-gift-voucher__inner {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-8);
+	}
+
+	.padlx-gift-voucher .padlx-gift-voucher__preview {
+		max-width: 480px;
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-gift-voucher .padlx-gift-voucher__card {
+		min-height: 220px;
+		padding: var(--space-6);
+	}
+
+	.padlx-gift-voucher .padlx-gift-voucher__form {
+		padding: var(--space-6);
+	}
+
+	.padlx-gift-voucher .padlx-form__row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.padlx-gift-voucher .padlx-form .padlx-form__chips .padlx-form__chip {
+		flex-basis: calc(50% - var(--space-3));
+	}
+}

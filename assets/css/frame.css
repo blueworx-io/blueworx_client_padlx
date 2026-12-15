@@ -1,0 +1,339 @@
+/*
+ * The site header and footer, for the Spectra header and the shared footer block. From the Figma
+ * components "Site header" and "Site footer · Minimal".
+ */
+
+/* Header: a cream bar with a brown rule. */
+.padlx-header {
+	box-sizing: border-box;
+	position: relative;
+	z-index: 20;
+	width: 100%;
+	margin: 0;
+	padding: 22px var(--gutter);
+	border-bottom: 1px solid var(--color-border);
+	background: var(--color-bg);
+	color: var(--color-text);
+}
+
+.padlx-header *,
+.padlx-footer * {
+	box-sizing: border-box;
+}
+
+.padlx-header.padlx-header :where(.wp-block-group, .wp-block-image, .wp-block-buttons, .wp-block-button, p),
+.padlx-footer.padlx-footer :where(.wp-block-group, .wp-block-image, p) {
+	margin: 0;
+}
+
+.padlx-header .padlx-header__inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-12);
+	max-width: var(--width-page);
+	margin: 0 auto;
+}
+
+.padlx-header .padlx-header__brand {
+	flex: 0 0 auto;
+}
+
+.padlx-header .padlx-header__logo,
+.padlx-header .padlx-header__logo img {
+	display: block;
+	width: 180px;
+	height: auto;
+	margin: 0;
+}
+
+.padlx-header .padlx-header__logo.padlx-header__logo--light {
+	display: none;
+}
+
+.padlx-header .padlx-header__side {
+	display: flex;
+	align-items: center;
+	gap: var(--space-8);
+}
+
+.padlx-header .wp-block-navigation,
+.padlx-header .wp-block-navigation .wp-block-navigation-item__content,
+.padlx-header .padlx-header__account {
+	font-family: var(--font-heading);
+	font-size: var(--text-small);
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.padlx-header .wp-block-navigation,
+.padlx-header .wp-block-navigation .wp-block-navigation__container {
+	flex-wrap: nowrap;
+	gap: var(--space-8);
+}
+
+.padlx-header .wp-block-navigation a,
+.padlx-header .padlx-header__account a {
+	padding: 0;
+	color: inherit;
+	text-decoration: none;
+}
+
+.padlx-header .wp-block-navigation a:hover,
+.padlx-header .padlx-header__account a {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.padlx-header a:focus-visible,
+.padlx-header button:focus-visible,
+.padlx-footer a:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+.padlx-header .padlx-header__book .wp-block-button__link.wp-block-button__link {
+	display: inline-flex;
+	padding: var(--space-3) var(--space-6);
+	border: 1px solid var(--color-primary);
+	border-radius: var(--radius-md);
+	background: var(--color-primary);
+	color: var(--color-on-primary);
+	font-family: var(--font-heading);
+	font-size: var(--text-small);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* The drop-down panels. */
+@media (min-width: 1101px) {
+	.padlx-header .wp-block-navigation .wp-block-navigation-submenu .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		top: calc(100% + 24px);
+		left: 50%;
+		min-width: 0;
+		width: max-content;
+		border: 0;
+		border-radius: var(--radius-md);
+		background: var(--color-surface);
+		color: var(--color-text);
+		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+		transform: translateX(-50%);
+		gap: var(--space-8);
+		flex-direction: row;
+		align-items: flex-start;
+	}
+
+	.padlx-header .wp-block-navigation .wp-block-navigation-submenu:hover > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container,
+	.padlx-header .wp-block-navigation .wp-block-navigation-submenu[aria-expanded="true"] > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container,
+	.padlx-header .wp-block-navigation .wp-block-navigation-submenu:has(> button[aria-expanded="true"]) > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		padding: var(--space-8);
+	}
+
+	/* Keeps the panel open while the pointer crosses the gap to it. */
+	.padlx-header .wp-block-navigation__submenu-container::before {
+		content: "";
+		position: absolute;
+		top: -26px;
+		right: 0;
+		left: 0;
+		height: 26px;
+	}
+
+	.padlx-header .wp-block-navigation__submenu-container > .wp-block-navigation-item {
+		width: 220px;
+	}
+
+	.padlx-header .wp-block-navigation__submenu-container .wp-block-navigation-item__content.wp-block-navigation-item__content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-2);
+		padding: 0;
+		white-space: normal;
+	}
+}
+
+.padlx-header .wp-block-navigation .wp-block-navigation-item__description {
+	display: block;
+	font-family: var(--font-body);
+	font-size: var(--text-small);
+	line-height: 1.45;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--color-text-muted);
+}
+
+/* Over a photo: the bar is see-through and everything on it is cream. */
+@media (min-width: 1101px) {
+	body:has(.entry-content > .padlx-page-hero:first-child, .entry-content > .padlx-brand-hero:first-child) .padlx-header {
+		position: absolute;
+		right: 0;
+		left: 0;
+		border-bottom: 0;
+		background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.02) 100%);
+		color: var(--color-on-primary);
+	}
+
+	body:has(.entry-content > .padlx-page-hero:first-child, .entry-content > .padlx-brand-hero:first-child) .padlx-header .padlx-header__logo--light {
+		display: block;
+	}
+
+	body:has(.entry-content > .padlx-page-hero:first-child, .entry-content > .padlx-brand-hero:first-child) .padlx-header .padlx-header__logo--dark {
+		display: none;
+	}
+
+	body:has(.entry-content > .padlx-page-hero:first-child, .entry-content > .padlx-brand-hero:first-child) .padlx-header .padlx-header__book .wp-block-button__link.wp-block-button__link {
+		border-color: var(--color-on-primary);
+		background: var(--color-on-primary);
+		color: var(--color-text);
+	}
+}
+
+/* Tablets and phones: the menu folds behind the menu button. */
+@media (max-width: 1100px) {
+	.padlx-header {
+		padding-block: var(--space-4);
+	}
+
+	.padlx-header .padlx-header__side {
+		gap: var(--space-4);
+	}
+
+	.padlx-header .padlx-header__nav {
+		order: 3;
+	}
+
+	.padlx-header .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+
+	.padlx-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+
+	.padlx-header .wp-block-navigation.wp-block-navigation.wp-block-navigation .wp-block-navigation__responsive-container.is-menu-open {
+		padding: var(--space-6) var(--gutter);
+		background: var(--color-bg);
+		color: var(--color-text);
+	}
+
+	.padlx-header .is-menu-open .wp-block-navigation__container,
+	.padlx-header .is-menu-open .wp-block-navigation-item {
+		align-items: flex-start;
+		gap: var(--space-6);
+	}
+
+	.padlx-header .is-menu-open .wp-block-navigation-item {
+		gap: var(--space-4);
+		white-space: normal;
+	}
+
+	.padlx-header .is-menu-open .wp-block-navigation-item__content.wp-block-navigation-item__content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-1);
+		font-size: var(--text-body);
+		white-space: normal;
+	}
+
+	.padlx-header .is-menu-open .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		gap: var(--space-4);
+		padding: 0 0 0 var(--space-4);
+		border: 0;
+		background: transparent;
+	}
+}
+
+@media (max-width: 640px) {
+	.padlx-header .padlx-header__logo,
+	.padlx-header .padlx-header__logo img {
+		width: 130px;
+	}
+
+	.padlx-header .padlx-header__account {
+		display: none;
+	}
+
+	.padlx-header .padlx-header__book .wp-block-button__link.wp-block-button__link {
+		padding: 10px var(--space-4);
+	}
+}
+
+/* Only wide screens have "My account" beside the menu; phones get it inside the menu. */
+@media (min-width: 641px) {
+	.padlx-header .padlx-header__account-mobile {
+		display: none;
+	}
+}
+
+/* Footer: charcoal, the logo across the middle and one line of small print under a rule. */
+.padlx-footer {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding: var(--space-section, 96px) var(--gutter);
+	background: var(--color-dark-raised);
+	color: var(--color-on-primary);
+	font-family: var(--font-body);
+	font-size: var(--text-small);
+	line-height: 1.45;
+}
+
+.padlx-footer .padlx-footer__inner {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-section, 96px);
+	max-width: var(--width-page);
+	margin: 0 auto;
+}
+
+.padlx-footer .padlx-footer__logo,
+.padlx-footer .padlx-footer__logo img {
+	display: block;
+	width: 100%;
+	max-width: 888px;
+	height: auto;
+	margin: 0 auto;
+}
+
+.padlx-footer .padlx-footer__bottom :is(ul, nav, p) {
+	margin: 0;
+}
+
+.padlx-footer a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.padlx-footer a:hover {
+	text-decoration: underline;
+}
+
+.padlx-footer .padlx-footer__bottom {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding-top: var(--space-6);
+	border-top: 1px solid var(--color-on-primary);
+}
+
+@media (max-width: 640px) {
+	.padlx-footer,
+	.padlx-footer .padlx-footer__inner {
+		gap: var(--space-12);
+	}
+
+	.padlx-footer {
+		padding-block: var(--space-16) var(--space-8);
+	}
+
+	.padlx-footer .padlx-footer__bottom {
+		flex-direction: column;
+	}
+}

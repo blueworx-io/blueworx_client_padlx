@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.18.0
+
+- Pages can now be built from WordPress's own blocks and SureForms and still match the Figma design, so the team can edit every heading, picture and button.
+- The site header and footer can be built as blocks too: the menu with its drop-downs, the phone menu, and the footer with the large logo.
+- The text fonts load from the site itself instead of Google, so visitors see the right fonts before they accept cookies.
+- Emails on the blocked list are turned away by SureForms forms as well.
+
 ## 1.17.0
 
 - The live pages now match the signed-off Figma design: form labels, choice pills and FAQs no longer pick up the theme's bold text and boxes, the coach panel shows again, and the Home, pass, Premier, newsletter and "More ways to play" sections are laid out as designed.
