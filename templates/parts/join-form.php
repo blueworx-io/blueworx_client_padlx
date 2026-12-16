@@ -43,9 +43,13 @@ $time       = isset( $times[ Form\value( $state, 'times' ) ] ) ? Form\value( $st
 								</span>
 								<span class="bwpx-plan__name bwpx-eyebrow"><?php echo esc_html( $pass['name'] ); ?></span>
 							</span>
-							<span class="bwpx-plan__price">
-								<span class="bwpx-h2"><?php echo esc_html( $pass['prices']['off-peak'][0] ); ?></span>
-								<span class="bwpx-small bwpx-muted">from, for <?php echo esc_html( $pass['hours'] ); ?> hours</span>
+							<span class="bwpx-plan__prices">
+								<?php foreach ( pass_times() as $price_key => $price_time ) : ?>
+									<span class="bwpx-plan__price">
+										<span class="bwpx-h2"><?php echo esc_html( $pass['prices'][ $price_key ][0] ); ?></span>
+										<span class="bwpx-small bwpx-muted"><?php echo esc_html( $price_time[0] ); ?></span>
+									</span>
+								<?php endforeach; ?>
 							</span>
 							<span class="bwpx-small bwpx-muted"><?php echo esc_html( $pass['blurb'] ); ?></span>
 						</span>

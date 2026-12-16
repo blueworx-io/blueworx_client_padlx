@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.20.1
+
+- On Join PADLX, each pass now shows its peak and off-peak prices in large numbers, without the "from, for … hours" line. "Bring up to 10 people" is gone from the Family and Corporate passes.
+
 ## 1.20.0
 
 - Old founding-sale code is gone: the waitlist form, the 150-number list, the founding spots counter and the gift voucher request form (vouchers are now sold through Square). The founding waitlist stays on the settings screen to read. Founding renewal dates, the documents email and the founding paid email are unchanged.
