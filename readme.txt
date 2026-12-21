@@ -1,7 +1,7 @@
 === BlueWorx Client | PadlX ===
 Requires at least: 6.3
 Requires PHP: 7.4
-Stable tag: 1.20.3
+Stable tag: 1.20.4
 
 PadlX membership sign-up and thank-you pages, founding renewal dates, the checkout schedule, the under-18 pop-up and the documents email.
 
@@ -18,7 +18,7 @@ Membership start date (same screen): founding members who pay before the start d
 
 == Changelog ==
 
-= 1.20.3 =
+= 1.20.4 =
 * The Founding Membership page shows again at its own address instead of sending visitors to Join PADLX.
 
 = 1.20.2 =

@@ -140,7 +140,7 @@ test('a sign-up goes on to its checkout, and paying lands on the thank-you page'
   expect((await page.locator('.padlx-section').allInnerTexts()).join(' ')).not.toMatch(/mohr|whatsapp|the 150/i);
 });
 
-test('the old addresses lead to the new pages and keep the pass that was linked', async ({ page }) => {
+test('the old welcome address leads to the new page, and the Founding Membership page shows on its own', async ({ page }) => {
   // Two stand-ins for the old pages, as on a site that had them before.
   const [oldSignup, oldWelcome] = wpPhp(`
     $pages = get_option('bwpx_pages', array());
@@ -154,14 +154,14 @@ test('the old addresses lead to the new pages and keep the pass that was linked'
   const onlyDraft = (status) => wpPhp(`$pages = get_option('bwpx_pages'); wp_update_post( array( 'ID' => $pages['join'], 'post_status' => '${status}' ) );`);
 
   try {
-    await page.goto(`${oldSignup}${oldSignup.includes('?') ? '&' : '?'}membership=family-peak&email=a%2Bb@example.com`);
-    await expect(page.locator('.bwpx--in-page')).toBeVisible();
-    await expect(page.locator('#bwpx-membership-family')).toBeChecked();
-    await expect(page.locator('#bwpx-email')).toHaveValue('a+b@example.com');
+    // The Founding Membership page is shared again, so it stays where it is even with Join PADLX published.
+    await page.goto(oldSignup);
+    expect(page.url()).toBe(oldSignup);
+    await expect(page.locator('.bwpx-header')).toBeVisible();
     await page.goto(oldWelcome);
     await expect(page.locator('.padlx-section h1')).toHaveText('Thank you');
 
-    // With the new page back in draft, the old one is in use again.
+    // With the new page in draft, the old one is still in use.
     onlyDraft('draft');
     await page.goto(oldSignup);
     await expect(page.locator('.bwpx-header')).toBeVisible();

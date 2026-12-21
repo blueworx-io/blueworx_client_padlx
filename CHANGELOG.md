@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.20.3
+## 1.20.4
 
 - The Founding Membership page shows again at its own address instead of sending visitors to Join PADLX.
 
