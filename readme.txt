@@ -1,7 +1,7 @@
 === BlueWorx Client | PadlX ===
 Requires at least: 6.3
 Requires PHP: 7.4
-Stable tag: 1.20.2
+Stable tag: 1.20.4
 
 PadlX membership sign-up and thank-you pages, founding renewal dates, the checkout schedule, the under-18 pop-up and the documents email.
 
@@ -17,6 +17,9 @@ Founding members can be filtered on the Users screen. Checkout links, the notifi
 Membership start date (same screen): founding members who pay before the start date have their first renewal moved to one month or one year after it, so they are not billed again until a full period after opening. Nobody is charged extra. Existing founding members can be previewed and moved with one button, and every change is logged.
 
 == Changelog ==
+
+= 1.20.4 =
+* The Founding Membership page shows again at its own address instead of sending visitors to Join PADLX.
 
 = 1.20.2 =
 * Updated the shared page lock to 1.2.1. A client login can still change words, photos, links and lists, and show or hide a section. On Spectra sections it can no longer change the design, or widen a narrow section by accident. The editor now offers clients only standard, Spectra, SureForms and the site’s own blocks.
