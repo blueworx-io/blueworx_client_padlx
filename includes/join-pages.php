@@ -13,9 +13,9 @@ namespace BlueWorx\PadlX;
 defined( 'ABSPATH' ) || exit;
 
 // Addresses the old pages used, in emails and adverts as well as on the site.
+// The Founding Membership page is shared on its own again, so it is no longer sent to Join PADLX.
 const OLD_ADDRESSES = array(
-	'founding-membership' => 'signup',
-	'welcome'             => 'welcome',
+	'welcome' => 'welcome',
 );
 
 add_action(
@@ -90,6 +90,9 @@ function old_page_asked_for() {
 	}
 	$pages = get_option( PAGES_OPTION, array() );
 	foreach ( array_keys( NEW_PAGES ) as $key ) {
+		if ( 'signup' === $key ) {
+			continue;
+		}
 		if ( ! empty( $pages[ $key ] ) && is_page( (int) $pages[ $key ] ) ) {
 			return $key;
 		}
