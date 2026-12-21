@@ -88,6 +88,22 @@ function fields() {
 }
 
 /**
+ * The questions on the Founding Membership page: the same as for a pass, with a payment plan in place of
+ * the pass and its times.
+ */
+function founding_fields() {
+	$all = fields();
+	unset( $all['membership'], $all['times'] );
+	$all['plan'] = array(
+		'label'    => 'Payment plan',
+		'type'     => 'choice',
+		'required' => true,
+		'options'  => array( 'annual', 'monthly' ),
+	);
+	return $all;
+}
+
+/**
  * What can be bought on the sign-up page, with the words and prices it shows. Premier is not
  * here: it is shown as coming soon until its prices are set.
  */

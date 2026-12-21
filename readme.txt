@@ -1,7 +1,7 @@
 === BlueWorx Client | PadlX ===
 Requires at least: 6.3
 Requires PHP: 7.4
-Stable tag: 1.20.4
+Stable tag: 1.20.5
 
 PadlX membership sign-up and thank-you pages, founding renewal dates, the checkout schedule, the under-18 pop-up and the documents email.
 
@@ -17,6 +17,9 @@ Founding members can be filtered on the Users screen. Checkout links, the notifi
 Membership start date (same screen): founding members who pay before the start date have their first renewal moved to one month or one year after it, so they are not billed again until a full period after opening. Nobody is charged extra. Existing founding members can be previewed and moved with one button, and every change is logged.
 
 == Changelog ==
+
+= 1.20.5 =
+* The Founding Membership page has its founding sign-up form back, for members you invite. People choose annual ($2,519) or monthly ($229) and go on to the Founding Membership checkout. There is no closing date or spot limit, and the old opening dates are gone. Join PADLX is unchanged.
 
 = 1.20.4 =
 * The Founding Membership page shows again at its own address instead of sending visitors to Join PADLX.

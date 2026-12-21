@@ -53,6 +53,23 @@ function pass_checkout_url( $membership, $times ) {
 }
 
 /**
+ * The SureCart checkout link for the Founding Membership, annual or monthly.
+ */
+function founding_checkout_url( $plan ) {
+	$price = setting( 'monthly' === $plan ? 'monthly_price_id' : 'annual_price_id' );
+	if ( '' === $price ) {
+		$price = 'monthly' === $plan ? PRICE_MONTHLY : PRICE_ANNUAL;
+	}
+	return add_query_arg(
+		array(
+			'line_items[0][price_id]' => rawurlencode( $price ),
+			'line_items[0][quantity]' => 1,
+		),
+		home_url( '/checkout/' )
+	);
+}
+
+/**
  * The pass a SureCart price belongs to, going by the checkout links, or none when no link sells it.
  *
  * @param object|string $price The price, or its ID.

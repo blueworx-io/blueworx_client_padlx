@@ -35,10 +35,13 @@ function handle_signup() {
 		exit;
 	}
 
+	// The old sign-up page is the Founding Membership page; Join PADLX sells the passes.
+	$founding = TEMPLATE_SIGNUP === current_template();
+
 	$raw    = isset( $_POST['bwpx'] ) && is_array( $_POST['bwpx'] ) ? $_POST['bwpx'] : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cleaned per field below.
 	$values = array();
 	$errors = array();
-	foreach ( fields() as $key => $field ) {
+	foreach ( ( $founding ? founding_fields() : fields() ) as $key => $field ) {
 		list( $value, $error ) = clean_field( $field, $raw[ $key ] ?? '' );
 		$values[ $key ]        = $value;
 		if ( $error ) {
@@ -64,6 +67,16 @@ function handle_signup() {
 		exit;
 	}
 
+	if ( $founding ) {
+		$user_id = save_founding( $values );
+		if ( is_wp_error( $user_id ) ) {
+			wp_safe_redirect( add_query_arg( 'bwpx', 'failed', $back ) . '#bwpx-form' );
+			exit;
+		}
+		set_member_cookie( $user_id );
+		go_to_checkout( founding_checkout_url( $values['plan'] ), $values );
+	}
+
 	// Until a pass has a checkout link, nobody can pay for it here: say so rather than lose them at a dead end.
 	$checkout = pass_checkout_url( $values['membership'], $values['times'] );
 	if ( '' === $checkout ) {
@@ -82,7 +95,13 @@ function handle_signup() {
 	}
 
 	set_member_cookie( $user_id );
+	go_to_checkout( $checkout, $values );
+}
 
+/**
+ * Sends the person on to checkout with their name and email filled in.
+ */
+function go_to_checkout( $checkout, array $values ) {
 	$checkout = add_query_arg(
 		array(
 			'email'      => rawurlencode( $values['email'] ),
