@@ -1,6 +1,6 @@
 {
   "name": "blueworx-client-padlx",
-  "version": "1.20.4",
+  "version": "1.20.5",
   "private": true,
   "description": "BlueWorx Client | PadlX — site plugin.",
   "scripts": {

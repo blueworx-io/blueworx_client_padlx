@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.20.5
+
+- The Founding Membership page has its founding sign-up form back, for members you invite. People choose annual ($2,519) or monthly ($229) and go on to the Founding Membership checkout. There is no closing date or spot limit, and the old opening dates are gone. Join PADLX is unchanged.
+
 ## 1.20.4
 
 - The Founding Membership page shows again at its own address instead of sending visitors to Join PADLX.

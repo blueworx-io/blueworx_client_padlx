@@ -74,6 +74,22 @@ function save_join( array $values ) {
 }
 
 /**
+ * Saves a founding sign-up to the account for its email, making the account if there is none.
+ *
+ * @return int|\WP_Error
+ */
+function save_founding( array $values ) {
+	$user_id = member_account( $values );
+	if ( is_wp_error( $user_id ) ) {
+		return $user_id;
+	}
+	update_user_meta( $user_id, META_ANSWERS, $values );
+	update_user_meta( $user_id, META_PLAN, $values['plan'] );
+	update_user_meta( $user_id, META_DATE, time() );
+	return $user_id;
+}
+
+/**
  * The account for the sign-up email, made if there is none.
  *
  * @return int|\WP_Error

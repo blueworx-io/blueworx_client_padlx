@@ -1,7 +1,8 @@
 // The Join page: XPass, Family or Corporate, peak or off-peak, then on to that pass's checkout.
 // Premier shows as coming soon and cannot be chosen, and the questions wait until a pass is. A pass
 // with no checkout link yet asks people to email instead of losing them. After paying they land on
-// the thank-you page, and the old pages' addresses lead to the new ones.
+// the thank-you page. The old welcome address leads to the new one, and the old sign-up address is
+// the Founding Membership page, shared by invitation.
 
 const { test, expect } = require('@playwright/test');
 const { wpPhp, publishJoinPages } = require('./helpers');
@@ -157,7 +158,20 @@ test('the old welcome address leads to the new page, and the Founding Membership
     // The Founding Membership page is shared again, so it stays where it is even with Join PADLX published.
     await page.goto(oldSignup);
     expect(page.url()).toBe(oldSignup);
-    await expect(page.locator('.bwpx-header')).toBeVisible();
+    await expect(page.locator('.bwpx-intro__title')).toHaveText('You reserved it. Now make it yours.');
+    await expect(page.locator('#bwpx-membership-xpass')).toHaveCount(0);
+
+    // A founding sign-up is saved as a founding member and goes on to the Founding Membership checkout.
+    forgetPerson('robin@example.com');
+    await page.waitForTimeout(3500);
+    await fillForm(page, 'robin@example.com');
+    await page.locator('label.bwpx-plan:has(#bwpx-plan-monthly)').click();
+    await page.getByRole('button', { name: 'Continue to secure checkout' }).click();
+    await page.waitForURL(/34d4564f-0f72-4df8-a816-ced2be4a4fb4/);
+    expect(page.url()).toContain('email=robin%40example.com');
+    expect(joinOf('robin@example.com')).toBe('|founding');
+    forgetPerson('robin@example.com');
+
     await page.goto(oldWelcome);
     await expect(page.locator('.padlx-section h1')).toHaveText('Thank you');
 
